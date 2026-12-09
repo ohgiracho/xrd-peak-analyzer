@@ -77,7 +77,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "scope_full_short": "전체 오픈 광물 DB",
         "scope_unified_short": "통합 DB",
         "scope_full_note": "전체 DB는 첫 실행 때 약 120 MB의 JSON을 읽습니다. 화학계·원소 필터와 함께 사용하면 무관한 규산염 광물을 차단할 수 있습니다.",
-        "scope_unified_note": "배터리 선별 + AMCSD·RRUFF 오픈 광물 통합 DB를 사용합니다. 주기율표 원소 필터를 함께 쓰면 정확도와 속도가 높아집니다.",
+        "scope_unified_note": "Materials Project · COD 무기물 + 배터리 선별 + AMCSD·RRUFF 통합 DB(약 5.7만 상)를 사용합니다. 주기율표 원소 필터를 함께 쓰면 정확도와 속도가 높아집니다.",
         "sb_chem": "화학계 · 원소 필터",
         "chem_preset": "화학계 프리셋",
         "chem_all": "전체 원소",
@@ -310,6 +310,34 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "pt_apply": "적용",
         "pt_clear": "전체 초기화",
         "pt_cancel": "취소",
+        # ---- reference-first completeness gate ----
+        "completeness_mode": "후보 완전성 검사",
+        "comp_strict": "엄격 (기본값)",
+        "comp_balanced": "균형",
+        "comp_relaxed": "완화 (검사 끔)",
+        "comp_help": (
+            "측정한 2θ 범위 안에 있는 기준 상의 주요 피크(I ≥ 20% 또는 최강 피크)가 실제 패턴에 없으면 "
+            "후보에서 뺍니다. 엄격은 주요 피크 75% 이상과 최강 피크가 필요하고, 균형은 기준을 낮추며, "
+            "완화는 이 검사를 끕니다."
+        ),
+        "comp_rejected_caption": (
+            "'{mode}' 완전성 검사에서 측정 범위({lo}–{hi}°) 안의 주요 기준 피크가 빠진 부분 일치 후보 "
+            "{n}개를 제외했습니다."
+        ),
+        "primary_select_label": "잔여 피크 계산에 쓸 주 상 선택",
+        # ---- primary / impurity sections ----
+        "h_primary_section": "주 상 후보",
+        "h_impurity_section": "불순물 상 후보 · 잔여 피크 전용 탐색",
+        "h_residual_peaks": "잔여 피크 (주 상 제외 후)",
+        "impurity_summary_with_res": (
+            "주 상 **{primary}**에 배정된 피크 {n_primary}개를 빼고 남은 잔여 피크 {n_res}개만으로 "
+            "불순물 상을 따로 검색했습니다 (잔여 피크 최댓값 = 100%로 재정규화)."
+        ),
+        "impurity_no_residual": "주 상을 빼고 남는 잔여 피크가 없습니다. 모든 매칭 피크가 주 상으로 설명됩니다.",
+        "impurity_none_after_gate": "잔여 피크를 설명하면서 완전성 검사를 통과한 불순물 상이 없습니다.",
+        "missing_major_note": "측정 범위 안에서 관측되지 않은 주요 기준 피크: {peaks}",
+        "overlay_role_primary": "[주 상]",
+        "overlay_role_impurity": "[불순물]",
     },
     "en": {
         "page_title": "XRD Peak Analyzer — Battery Materials Screening",
@@ -371,7 +399,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "scope_full_short": "Full Open Mineral DB",
         "scope_unified_short": "Unified DB",
         "scope_full_note": "First Full-DB run parses ~120 MB of JSON; pair with the chemistry filter to block unrelated silicate minerals.",
-        "scope_unified_note": "Uses the unified Battery Curated + AMCSD/RRUFF open mineral DB. Pair with the Periodic Table filter for faster, cleaner matching.",
+        "scope_unified_note": "Uses the unified Materials Project + COD inorganic + Battery Curated + AMCSD/RRUFF DB (~57k phases). Pair with the Periodic Table filter for faster, cleaner matching.",
         "sb_chem": "Chemistry / Element Filter",
         "chem_preset": "Chemistry preset",
         "chem_all": "All Elements",
@@ -592,6 +620,32 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "pt_apply": "Apply",
         "pt_clear": "Clear all",
         "pt_cancel": "Cancel",
+        "completeness_mode": "Candidate Completeness",
+        "comp_strict": "Strict (Default)",
+        "comp_balanced": "Balanced",
+        "comp_relaxed": "Relaxed (gate off)",
+        "comp_help": (
+            "Rejects a candidate when its major reference peaks (I ≥ 20% or the strongest peak) inside the "
+            "measured 2θ range are missing from the pattern. Strict needs ≥ 75% of major peaks plus the "
+            "strongest one, Balanced is looser, Relaxed turns the check off."
+        ),
+        "comp_rejected_caption": (
+            "The '{mode}' completeness check excluded {n} partial match(es) missing major reference peaks "
+            "inside the measured range ({lo}–{hi}°)."
+        ),
+        "primary_select_label": "Primary phase used for residual subtraction",
+        "h_primary_section": "Primary Phase Candidates",
+        "h_impurity_section": "Impurity Phase Candidates · Residual-Only Search",
+        "h_residual_peaks": "Residual Peaks (after primary subtraction)",
+        "impurity_summary_with_res": (
+            "Subtracted {n_primary} peak(s) assigned to the primary **{primary}** and searched impurity phases "
+            "against the remaining {n_res} residual peak(s) only (re-normalized to the strongest residual = 100%)."
+        ),
+        "impurity_no_residual": "No residual peaks remain after subtracting the primary phase — every matching peak is explained.",
+        "impurity_none_after_gate": "No impurity phase explains the residual peaks while passing the completeness check.",
+        "missing_major_note": "Major reference peaks not observed inside the measured range: {peaks}",
+        "overlay_role_primary": "[Primary]",
+        "overlay_role_impurity": "[Impurity]",
     },
 }
 
@@ -640,6 +694,9 @@ _COLUMN_RENAMES: dict[str, dict[str, str]] = {
         "a (A)": "a (Å)",
         "c (A)": "c (Å)",
         "Mean FWHM (deg)": "Mean FWHM (°)",
+        "Residual Peaks": "Residual 2θ (°)",
+        "Orig Rel.I (%)": "Orig. Rel. I (%)",
+        "Residual Rel.I (%)": "Residual Rel. I (%)",
     },
     "ko": {
         "Rank": "순위",
@@ -672,6 +729,14 @@ _COLUMN_RENAMES: dict[str, dict[str, str]] = {
         "c (A)": "c (Å)",
         "Mean FWHM (deg)": "평균 FWHM (°)",
         "Mean Scherrer D (nm)": "평균 Scherrer D (nm)",
+        "Phase ID": "상 ID",
+        "Major Peaks": "주요 피크 일치",
+        "Missing Major": "누락 주요 피크",
+        "Residual Peaks": "잔여 피크 2θ (°)",
+        "Overlapped": "주 상과 겹친 피크",
+        "Orig Rel.I (%)": "원 상대 강도 (%)",
+        "Residual Rel.I (%)": "잔여 상대 강도 (%)",
+        "Assigned Impurity": "배정된 불순물 (hkl)",
     },
 }
 
@@ -716,7 +781,7 @@ def role_label(role: str, lang: str | None) -> str:
     return ROLE_LABELS[normalize_lang(lang)].get(role, role)
 
 
-_STATUS_KO = {"Shifted": "이동", "Aligned": "정렬"}
+_STATUS_KO = {"Shifted": "이동", "Aligned": "정렬", "Impurity": "불순물", "Unexplained": "미설명"}
 _NOT_MATCHED_RE = re.compile(r"^Not matched vs (.+)$")
 
 
@@ -798,6 +863,10 @@ _WARNING_PATTERNS_KO: list[tuple[re.Pattern[str], str]] = [
      "신뢰 기준을 통과한 상 후보가 없습니다. 가장 가까운 저신뢰 후보는 {0} (점수 {1}, 일치 피크 {2}개)입니다."),
     (re.compile(r"^Excluded (\d+) peak\(s\) near masked 2theta position\(s\) (.+) deg before phase matching\.$"),
      "상 매칭 전에 제외 위치({1}°) 근처의 피크 {0}개를 뺐습니다."),
+    (re.compile(r"^All (\d+) partial match\(es\) were excluded by the '(\w+)' completeness check because key "
+                r"reference peaks were missing in (-?[\d.]+)–(-?[\d.]+) deg\..*$"),
+     "부분 일치 후보 {0}개가 모두 '{1}' 완전성 검사에서 제외되었습니다. 측정 범위 {2}–{3}° 안의 주요 기준 "
+     "피크가 패턴에 없었기 때문입니다. 후보 완전성 검사를 균형/완화로 바꾸거나 허용 오차를 넓혀 보세요."),
 ]
 
 

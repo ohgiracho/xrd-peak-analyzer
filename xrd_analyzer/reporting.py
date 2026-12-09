@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from .models import AnalysisReport, PhaseMatch
-from .view_model import format_peak_hints
+from .view_model import format_peak_hints, resolve_active_primary
 
 
 def _format_formula(formula: str | None) -> str:
@@ -32,6 +32,19 @@ def _format_alignment_lines(phase_match: PhaseMatch, limit: int = 6) -> list[str
     return lines
 
 
+def _format_major(phase_match: PhaseMatch) -> str:
+    if not phase_match.major_ref_total:
+        return "major peaks n/a"
+    return f"major peaks {phase_match.major_ref_matched}/{phase_match.major_ref_total}"
+
+
+def _format_missing_major(phase_match: PhaseMatch, limit: int = 5) -> str:
+    return ", ".join(
+        f"{peak.two_theta:.2f} ({peak.relative_intensity:.0f}%)"
+        for peak in phase_match.missing_major_peaks[:limit]
+    )
+
+
 def _format_phase_header(title: str, phase_match: PhaseMatch) -> list[str]:
     phase = phase_match.phase
     lines = [
@@ -39,8 +52,11 @@ def _format_phase_header(title: str, phase_match: PhaseMatch) -> list[str]:
         f"- {phase.name}{_format_formula(phase.formula)} | "
         f"score {phase_match.score:.3f} | "
         f"coverage {phase_match.coverage:.3f} | "
-        f"observed support {phase_match.observed_support:.3f}",
+        f"observed support {phase_match.observed_support:.3f} | "
+        f"{_format_major(phase_match)}",
     ]
+    if phase_match.missing_major_peaks:
+        lines.append(f"- missing major reference peaks in range: {_format_missing_major(phase_match)}")
     if phase.notes:
         lines.append(f"- note: {phase.notes}")
     return lines
@@ -98,43 +114,70 @@ def format_report(report: AnalysisReport) -> str:
     lines.append("Observed peak hints:")
     lines.extend(_format_peak_hint_summary(report))
 
+    mode = report.metadata.get("completeness_mode", params.get("completeness_mode", "strict"))
+    obs_range = report.metadata.get("obs_range")
     lines.append("")
-    if report.phase_matches:
-        primary_match = report.phase_matches[0]
-        lines.extend(_format_phase_header("Primary phase candidate:", primary_match))
-        lines.extend(_format_alignment_lines(primary_match))
-    else:
-        lines.append("Primary phase candidate:")
-        lines.append("- No candidate phases were found.")
+    range_text = f" | measured range {obs_range[0]:.2f}-{obs_range[1]:.2f} deg" if obs_range else ""
+    lines.append(
+        f"Candidate completeness: {mode}{range_text} | "
+        f"rejected primary {int(report.metadata.get('completeness_rejected_count') or 0)}, "
+        f"rejected impurity {int(report.metadata.get('impurity_completeness_rejected_count') or 0)}"
+    )
 
     lines.append("")
-    lines.append("Possible secondary phases / impurities:")
-    if report.impurity_phase_matches:
+    primary_match = resolve_active_primary(report)
+    if primary_match is not None:
+        lines.extend(_format_phase_header("Primary phase candidate (Stage 1):", primary_match))
+        lines.extend(_format_alignment_lines(primary_match))
+    else:
+        lines.append("Primary phase candidate (Stage 1):")
+        lines.append("- No candidate phases were found.")
+
+    residual_peaks = report.metadata.get("residual_peaks")
+    if residual_peaks is None:
         primary_positions = (
-            [alignment.observed_two_theta for alignment in report.phase_matches[0].matched_peaks]
-            if report.phase_matches
+            [alignment.observed_two_theta for alignment in primary_match.matched_peaks]
+            if primary_match
             else []
         )
+        residual_peaks = [
+            peak for peak in report.matching_peaks
+            if all(abs(peak.two_theta - value) > tolerance for value in primary_positions)
+        ]
+    lines.append("")
+    lines.append(
+        f"Residual peaks after primary subtraction: {len(residual_peaks)}"
+        + (
+            " (" + ", ".join(f"{peak.two_theta:.2f}" for peak in residual_peaks[:10]) + ")"
+            if residual_peaks
+            else ""
+        )
+    )
+
+    lines.append("")
+    lines.append("Impurity phase candidates (Stage 2, residual-only search):")
+    if report.impurity_phase_matches:
         for phase_match in report.impurity_phase_matches:
             phase = phase_match.phase
-            unique_peaks = [
-                alignment
-                for alignment in phase_match.matched_peaks
-                if all(abs(alignment.observed_two_theta - value) > tolerance for value in primary_positions)
-            ]
-            unique_peak_text = ", ".join(
-                f"{alignment.observed_two_theta:.2f}"
-                for alignment in unique_peaks[:4]
+            residual_text = ", ".join(
+                f"{alignment.observed_two_theta:.2f}" for alignment in phase_match.matched_peaks[:6]
             )
             lines.append(
                 f"- {phase.name}{_format_formula(phase.formula)} | "
                 f"score {phase_match.score:.3f} | "
-                f"matched peaks {len(phase_match.matched_peaks)}"
+                f"coverage {phase_match.coverage:.3f} | "
+                f"{_format_major(phase_match)} | "
+                f"residual hits {len(phase_match.matched_peaks)} | "
+                f"overlapped with primary {len(phase_match.overlapped_primary_peaks)}"
             )
-            if unique_peak_text:
-                lines.append(f"  unique supporting peaks: {unique_peak_text}")
+            if residual_text:
+                lines.append(f"  residual supporting peaks: {residual_text}")
+            if phase_match.missing_major_peaks:
+                lines.append(f"  missing major reference peaks: {_format_missing_major(phase_match)}")
+    elif not residual_peaks:
+        lines.append("- No residual peaks remain after subtracting the primary phase.")
     else:
-        lines.append("- No clear impurity candidates were separated from the main phase.")
+        lines.append("- No impurity phase explains the residual peaks while passing the completeness check.")
 
     lines.append("")
     lines.append("Unexplained strong peaks:")
@@ -148,14 +191,15 @@ def format_report(report: AnalysisReport) -> str:
         lines.append("- None among the major matching peaks.")
 
     lines.append("")
-    lines.append("Other top candidate phases:")
+    lines.append("Primary phase candidates (Stage 1, completeness-gated):")
     for index, phase_match in enumerate(report.phase_matches, start=1):
         phase = phase_match.phase
         lines.append(
             f"{index}. {phase.name}{_format_formula(phase.formula)} | "
             f"score {phase_match.score:.3f} | "
             f"coverage {phase_match.coverage:.3f} | "
-            f"observed support {phase_match.observed_support:.3f}"
+            f"observed support {phase_match.observed_support:.3f} | "
+            f"{_format_major(phase_match)}"
         )
 
     return "\n".join(lines)

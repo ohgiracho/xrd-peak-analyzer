@@ -237,11 +237,36 @@ class UpgradedFeaturesTest(unittest.TestCase):
             scope="all",
             exclude_jade_exports=True,
         )
-        self.assertGreater(len(phases), 20_000)
+        self.assertGreater(len(phases), 40_000)
         names = {ph.name for ph in phases}
         self.assertIn("NCM622-layered", names)
         self.assertIn("MoS2-2H (Molybdenite)", names)
         self.assertNotIn(JADE_EXPORT_FILENAME, {p.name for p in sources})
+        # Precomputed element index & JSON-safe serialization via models._json_dict_factory
+        self.assertTrue(any(ph.phase_id.startswith("mp_") for ph in phases))
+        self.assertTrue(any(ph.phase_id.startswith("cod_") for ph in phases))
+        self.assertEqual(json.loads(json.dumps(phases[0].to_dict()))["phase_id"], phases[0].phase_id)
+
+    def test_mp_and_cod_libraries_cover_battery_catalyst_and_hydrates(self) -> None:
+        mp_path = DATA_DIR / "reference_library.mp_inorganic.json.gz"
+        cod_path = DATA_DIR / "reference_library.cod_inorganic.json.gz"
+        self.assertTrue(mp_path.exists(), msg="Missing Materials Project compressed library")
+        self.assertTrue(cod_path.exists(), msg="Missing COD compressed library")
+
+        phases, _ = load_reference_library(
+            path=DATA_DIR,
+            wavelength=1.5406,
+            scope="all",
+            exclude_jade_exports=True,
+        )
+        formulas = {(ph.formula or "").replace(" ", "") for ph in phases}
+        for target in ("LiFePO4", "LiCoO2", "MoS2", "RuO2", "Ni3S2"):
+            self.assertIn(target, formulas, msg=f"Missing key formula {target}")
+        self.assertTrue(
+            any("H2O" in (ph.formula or "") or ("H" in ph.elements and "O" in ph.elements and "Na" in ph.elements)
+                for ph in phases if ph.phase_id.startswith("cod_")),
+            msg="Expected hydrated/hydroxide Na-O-H phases from COD",
+        )
 
     def test_broad_fallback_triggers_for_dense_noisy_peaks(self) -> None:
         dense_noisy = [

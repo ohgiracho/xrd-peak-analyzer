@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Iterable
 
 from .battery_metrics import analyze_layered_oxide
-from .matching import build_peak_interpretations, rank_phases
+from .matching import build_peak_interpretations, rank_impurity_phases, rank_phases
 from .models import AnalysisReport, Measurement, Peak, PeakAlignment, Phase, PhaseMatch
 from .parser import parse_txt_content, parse_txt_file
 from .peak_detection import (
@@ -19,6 +19,155 @@ from .reference_db import (
     is_exotic_ambient_unlikely,
     load_reference_library,
 )
+
+
+COMPLETENESS_MODES = ("strict", "balanced", "relaxed")
+DEFAULT_COMPLETENESS_MODE = "strict"
+MAJOR_REFERENCE_INTENSITY = 20.0
+MAX_IMPURITY_CANDIDATES = 5
+
+
+def _normalize_completeness_mode(mode: str | None) -> str:
+    if mode is None:
+        return DEFAULT_COMPLETENESS_MODE
+    normalized = str(mode).strip().lower()
+    if normalized not in COMPLETENESS_MODES:
+        raise ValueError(
+            f"Unsupported completeness_mode '{mode}'. Choose one of: {', '.join(COMPLETENESS_MODES)}."
+        )
+    return normalized
+
+
+def _passes_completeness_gate(phase_match: PhaseMatch, mode: str, experimental_peak_count: int) -> bool:
+    """Reference-first gate: major in-range reference peaks of a candidate must be present.
+
+    ``matched_peaks`` + ``overlapped_primary_peaks`` both count as "present" (the latter only exists
+    for Stage-2 impurity matches whose peak hides under an already-assigned primary peak).
+    ``experimental_peak_count`` is reserved for count-aware rules; single-peak noise for Stage 2 is
+    handled by ``_is_reliable_impurity_match``.
+    """
+    if mode == "relaxed":
+        return True
+    if phase_match.in_range_ref_count == 0:
+        return False
+
+    covered_ref_count = len(phase_match.matched_peaks) + len(phase_match.overlapped_primary_peaks)
+    covered_ratio = covered_ref_count / phase_match.in_range_ref_count
+    total = phase_match.major_ref_total
+    matched = phase_match.major_ref_matched
+
+    if mode == "strict":
+        if not phase_match.strongest_ref_matched:
+            return False
+        if phase_match.coverage < 0.60:
+            return False
+        if total >= 4 and matched / total < 0.75:
+            return False
+        if total == 3 and matched < 2:
+            return False
+        if total == 2 and not (matched == 2 or (matched == 1 and phase_match.coverage >= 0.70)):
+            return False
+        if total == 1 and matched != 1:
+            return False
+        if phase_match.in_range_ref_count >= 8 and covered_ratio < 0.35:
+            return False
+        return True
+
+    # balanced
+    if not phase_match.strongest_ref_matched:
+        return False
+    if phase_match.coverage < 0.45:
+        return False
+    if total >= 3 and matched / total < 0.55:
+        return False
+    if phase_match.in_range_ref_count >= 10 and covered_ratio < 0.25:
+        return False
+    return True
+
+
+def _phase_identity(phase: Phase) -> tuple[str, str]:
+    return (phase.name.strip().lower(), (phase.formula or "").strip().lower())
+
+
+def _deduplicate_phase_matches(matches: list[PhaseMatch]) -> list[PhaseMatch]:
+    """Keep the best-scoring card per (name, formula) so duplicate DB cards don't eat top-N slots."""
+    best: dict[tuple[str, str], PhaseMatch] = {}
+    order: list[tuple[str, str]] = []
+    for match in matches:
+        key = _phase_identity(match.phase)
+        if key not in best:
+            best[key] = match
+            order.append(key)
+        elif match.score > best[key].score:
+            best[key] = match
+    return [best[key] for key in order]
+
+
+def _compute_obs_range(
+    measurement: Measurement,
+    matching_peaks: list[Peak],
+    tolerance: float,
+) -> tuple[float, float]:
+    """Measured 2theta window: full profile span, or listed peaks padded by max(2 deg, tolerance)."""
+    if measurement.kind == "profile" and measurement.raw_points:
+        xs = [pt[0] for pt in measurement.raw_points]
+        return (min(xs), max(xs))
+    positions = [peak.two_theta for peak in (measurement.peaks or matching_peaks)]
+    if not positions:
+        positions = [peak.two_theta for peak in matching_peaks]
+    pad = max(2.0, tolerance)
+    return (min(positions) - pad, max(positions) + pad)
+
+
+def _renormalize_peaks(peaks: list[Peak]) -> list[Peak]:
+    """Copies of ``peaks`` with the strongest one re-normalized to 100 % (raw intensity kept)."""
+    if not peaks:
+        return []
+    max_i = max(peak.intensity for peak in peaks)
+    if max_i <= 0:
+        return list(peaks)
+    return [
+        Peak(
+            two_theta=peak.two_theta,
+            intensity=peak.intensity,
+            relative_intensity=round(peak.intensity / max_i * 100.0, 2),
+            d_spacing=peak.d_spacing,
+            source=peak.source,
+        )
+        for peak in peaks
+    ]
+
+
+def _is_reliable_impurity_match(phase_match: PhaseMatch, residual_count: int) -> bool:
+    residual_hits = len(phase_match.matched_peaks)
+    if residual_hits < 1 or phase_match.score < 0.25:
+        return False
+    if residual_count >= 2:
+        if residual_hits >= 2:
+            return True
+        return (
+            phase_match.major_ref_total <= 2
+            and phase_match.strongest_ref_matched
+            and phase_match.coverage >= 0.65
+            and len(phase_match.overlapped_primary_peaks) >= 1
+        )
+    # Exactly one residual peak: only an otherwise-complete phase may claim it.
+    return (
+        phase_match.strongest_ref_matched
+        and phase_match.coverage >= 0.65
+        and phase_match.major_ref_matched >= max(1, phase_match.major_ref_total - 1)
+    )
+
+
+def _unique_by_phase_id(matches: Iterable[PhaseMatch]) -> list[PhaseMatch]:
+    seen: set[str] = set()
+    unique: list[PhaseMatch] = []
+    for match in matches:
+        if match.phase.phase_id in seen:
+            continue
+        seen.add(match.phase.phase_id)
+        unique.append(match)
+    return unique
 
 
 def _is_reliable_phase_match(phase_match: PhaseMatch, experimental_peak_count: int) -> bool:
@@ -128,7 +277,7 @@ def _filter_phases(
             continue
 
         if required_elements or allowed_elements or excluded_elements:
-            els = extract_elements(phase.formula, phase.name)
+            els = getattr(phase, "elements", None) or extract_elements(phase.formula, phase.name)
             if not els:
                 continue
             if required_elements and not required_elements.issubset(els):
@@ -174,20 +323,7 @@ def _mask_peaks(
         else:
             active.append(peak)
 
-    if active:
-        max_i = max(peak.intensity for peak in active)
-        if max_i > 0:
-            active = [
-                Peak(
-                    two_theta=peak.two_theta,
-                    intensity=peak.intensity,
-                    relative_intensity=round(peak.intensity / max_i * 100.0, 2),
-                    d_spacing=peak.d_spacing,
-                    source=peak.source,
-                )
-                for peak in active
-            ]
-    return active, excluded
+    return _renormalize_peaks(active), excluded
 
 
 def _execute_analysis_pipeline(
@@ -212,7 +348,10 @@ def _execute_analysis_pipeline(
     instrumental_fwhm_deg: float,
     excluded_peak_positions: Iterable[float] | None = None,
     excluded_peak_tolerance: float | None = None,
+    completeness_mode: str = DEFAULT_COMPLETENESS_MODE,
+    selected_primary_phase_id: str | None = None,
 ) -> AnalysisReport:
+    completeness_mode = _normalize_completeness_mode(completeness_mode)
     background_values: list[float] = []
     if measurement.kind == "profile":
         if subtract_background and len(measurement.raw_points) >= 30:
@@ -276,33 +415,91 @@ def _execute_analysis_pipeline(
             "Try relaxing the element filter or switching to Full DB."
         )
 
+    obs_range = _compute_obs_range(measurement, matching_peaks, tolerance)
+
+    # ---- Stage 1: primary candidates (reference-first completeness gate) ----
     raw_phase_matches = rank_phases(
         experimental_peaks=matching_peaks,
         phases=phases,
         tolerance=tolerance,
         min_relative_intensity=min_relative_intensity,
+        obs_range=obs_range,
+        major_reference_intensity=MAJOR_REFERENCE_INTENSITY,
     )
-    phase_matches = [
+    reliable_raw = [
         phase_match
         for phase_match in raw_phase_matches
         if _is_reliable_phase_match(phase_match, experimental_peak_count=len(matching_peaks))
     ]
-    interpretation_phase_count = min(max(top_phase_count, 25), len(raw_phase_matches))
-    peak_interpretations = build_peak_interpretations(
-        experimental_peaks=matching_peaks,
-        phase_matches=raw_phase_matches,
-        top_phase_count=interpretation_phase_count,
-        interpretation_tolerance=min(max(tolerance + 0.15, tolerance), 0.45),
-    )
+    gated_matches = [
+        phase_match
+        for phase_match in reliable_raw
+        if _passes_completeness_gate(
+            phase_match, mode=completeness_mode, experimental_peak_count=len(matching_peaks)
+        )
+    ]
+    completeness_rejected_count = len(reliable_raw) - len(gated_matches)
+    phase_matches = _deduplicate_phase_matches(gated_matches)
+    shown_phase_matches = phase_matches[:top_phase_count]
 
-    primary_phase_match = phase_matches[0] if phase_matches else None
-    impurity_phase_matches = _select_impurity_matches(
-        phase_matches=phase_matches,
-        primary=primary_phase_match,
-        tolerance=tolerance,
-    )
+    active_primary: PhaseMatch | None = None
+    if selected_primary_phase_id:
+        active_primary = next(
+            (pm for pm in shown_phase_matches if pm.phase.phase_id == selected_primary_phase_id),
+            None,
+        )
+    if active_primary is None and phase_matches:
+        active_primary = phase_matches[0]
+    active_primary_id = active_primary.phase.phase_id if active_primary else None
+
+    # ---- Stage 2: impurity search on the residual (primary-subtracted) peaks only ----
+    primary_obs_positions = _alignment_positions(active_primary) if active_primary else []
+    if active_primary is not None:
+        residual_peaks = [
+            peak
+            for peak in matching_peaks
+            if not _is_close_to_any(peak.two_theta, primary_obs_positions, tolerance)
+        ]
+    else:
+        residual_peaks = list(matching_peaks)
+
+    impurity_phase_matches: list[PhaseMatch] = []
+    impurity_completeness_rejected_count = 0
+    if active_primary is not None and residual_peaks:
+        norm_residual_peaks = _renormalize_peaks(residual_peaks)
+        primary_identity = _phase_identity(active_primary.phase)
+        impurity_pool = [
+            phase
+            for phase in phases
+            if phase.phase_id != active_primary_id and _phase_identity(phase) != primary_identity
+        ]
+        raw_impurity_matches = rank_impurity_phases(
+            residual_peaks=norm_residual_peaks,
+            all_observed_peaks=matching_peaks,
+            primary_positions=primary_obs_positions,
+            phases=impurity_pool,
+            tolerance=tolerance,
+            min_relative_intensity=min_relative_intensity,
+            obs_range=obs_range,
+            major_reference_intensity=MAJOR_REFERENCE_INTENSITY,
+        )
+        reliable_impurities = [
+            match
+            for match in raw_impurity_matches
+            if _is_reliable_impurity_match(match, residual_count=len(norm_residual_peaks))
+        ]
+        gated_impurities = [
+            match
+            for match in reliable_impurities
+            if _passes_completeness_gate(
+                match, mode=completeness_mode, experimental_peak_count=len(norm_residual_peaks)
+            )
+        ]
+        impurity_completeness_rejected_count = len(reliable_impurities) - len(gated_impurities)
+        impurity_phase_matches = _deduplicate_phase_matches(gated_impurities)[:MAX_IMPURITY_CANDIDATES]
+
     supported_positions = _collect_supported_positions(
-        primary=primary_phase_match,
+        primary=active_primary,
         impurity_matches=impurity_phase_matches,
     )
     unexplained_peaks = _select_unexplained_peaks(
@@ -310,6 +507,23 @@ def _execute_analysis_pipeline(
         supported_positions=supported_positions,
         tolerance=tolerance,
     )
+
+    # Peak hints: gate-passing primary + impurity candidates first, then raw nearest candidates.
+    priority_matches = _unique_by_phase_id(
+        ([active_primary] if active_primary else []) + shown_phase_matches + impurity_phase_matches
+    )
+    interpretation_pool = _unique_by_phase_id(priority_matches + raw_phase_matches)
+    interpretation_phase_count = min(
+        max(top_phase_count, 25, len(priority_matches)), len(interpretation_pool)
+    )
+    peak_interpretations = build_peak_interpretations(
+        experimental_peaks=matching_peaks,
+        phase_matches=interpretation_pool,
+        top_phase_count=interpretation_phase_count,
+        interpretation_tolerance=min(max(tolerance + 0.15, tolerance), 0.45),
+        priority_phase_ids=[pm.phase.phase_id for pm in priority_matches],
+    )
+    primary_phase_match = active_primary
 
     fwhm_metrics = (
         compute_peak_fwhm_and_scherrer(
@@ -356,6 +570,13 @@ def _execute_analysis_pipeline(
         warnings.append(
             "Top phase names should be treated as nearest library candidates, not as confirmed phase IDs."
         )
+    if not phase_matches and completeness_rejected_count > 0:
+        warnings.append(
+            f"All {completeness_rejected_count} partial match(es) were excluded by the "
+            f"'{completeness_mode}' completeness check because key reference peaks were missing in "
+            f"{obs_range[0]:.1f}–{obs_range[1]:.1f} deg. Try switching Candidate Completeness to "
+            "Balanced/Relaxed or widening tolerance."
+        )
     if not phase_matches and raw_phase_matches:
         fallback_phase_match = raw_phase_matches[0]
         warnings.append(
@@ -382,6 +603,9 @@ def _execute_analysis_pipeline(
         "instrumental_fwhm_deg": instrumental_fwhm_deg,
         "excluded_peak_positions": excl_positions,
         "excluded_peak_tolerance": mask_tol,
+        "completeness_mode": completeness_mode,
+        "major_reference_intensity": MAJOR_REFERENCE_INTENSITY,
+        "selected_primary_phase_id": selected_primary_phase_id,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
@@ -390,7 +614,7 @@ def _execute_analysis_pipeline(
         measurement_kind=measurement.kind,
         wavelength=wavelength,
         detected_peaks=detected_peaks,
-        phase_matches=phase_matches[:top_phase_count],
+        phase_matches=shown_phase_matches,
         peak_interpretations=peak_interpretations,
         raw_profile_points=list(measurement.raw_points),
         matching_peaks=matching_peaks,
@@ -408,6 +632,12 @@ def _execute_analysis_pipeline(
             "peak_fwhm_metrics": fwhm_metrics,
             "excluded_peaks": excluded_peaks,
             "warnings": warnings,
+            "obs_range": [round(obs_range[0], 3), round(obs_range[1], 3)],
+            "completeness_mode": completeness_mode,
+            "completeness_rejected_count": completeness_rejected_count,
+            "impurity_completeness_rejected_count": impurity_completeness_rejected_count,
+            "selected_primary_phase_id": active_primary_id,
+            "residual_peaks": residual_peaks,
         },
     )
     report.metadata["battery_diagnostics"] = analyze_layered_oxide(report)
@@ -436,6 +666,8 @@ def run_analysis(
     instrumental_fwhm_deg: float = 0.08,
     excluded_peak_positions: Iterable[float] | None = None,
     excluded_peak_tolerance: float | None = None,
+    completeness_mode: str = DEFAULT_COMPLETENESS_MODE,
+    selected_primary_phase_id: str | None = None,
 ) -> AnalysisReport:
     measurement = parse_txt_file(
         path=input_path,
@@ -464,6 +696,8 @@ def run_analysis(
         instrumental_fwhm_deg=instrumental_fwhm_deg,
         excluded_peak_positions=excluded_peak_positions,
         excluded_peak_tolerance=excluded_peak_tolerance,
+        completeness_mode=completeness_mode,
+        selected_primary_phase_id=selected_primary_phase_id,
     )
 
 
@@ -490,6 +724,8 @@ def run_analysis_from_text(
     instrumental_fwhm_deg: float = 0.08,
     excluded_peak_positions: Iterable[float] | None = None,
     excluded_peak_tolerance: float | None = None,
+    completeness_mode: str = DEFAULT_COMPLETENESS_MODE,
+    selected_primary_phase_id: str | None = None,
 ) -> AnalysisReport:
     measurement = parse_txt_content(
         text=text,
@@ -519,4 +755,6 @@ def run_analysis_from_text(
         instrumental_fwhm_deg=instrumental_fwhm_deg,
         excluded_peak_positions=excluded_peak_positions,
         excluded_peak_tolerance=excluded_peak_tolerance,
+        completeness_mode=completeness_mode,
+        selected_primary_phase_id=selected_primary_phase_id,
     )

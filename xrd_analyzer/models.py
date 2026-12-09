@@ -13,6 +13,13 @@ def two_theta_to_d_spacing(two_theta: float, wavelength: float) -> float:
     return wavelength / (2.0 * sin_theta)
 
 
+def _json_dict_factory(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    return {
+        k: (sorted(v) if isinstance(v, frozenset) else v)
+        for k, v in pairs
+    }
+
+
 @dataclass(slots=True)
 class Peak:
     two_theta: float
@@ -22,7 +29,7 @@ class Peak:
     source: str
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return asdict(self, dict_factory=_json_dict_factory)
 
 
 @dataclass(slots=True)
@@ -43,7 +50,7 @@ class ReferencePeak:
     d_spacing: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return asdict(self, dict_factory=_json_dict_factory)
 
 
 @dataclass(slots=True)
@@ -54,9 +61,10 @@ class Phase:
     category: str | None = None
     notes: str | None = None
     peaks: list[ReferencePeak] = field(default_factory=list)
+    elements: frozenset[str] = field(default_factory=frozenset)
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return asdict(self, dict_factory=_json_dict_factory)
 
 
 @dataclass(slots=True)
@@ -75,7 +83,7 @@ class PeakAlignment:
     confidence: float
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return asdict(self, dict_factory=_json_dict_factory)
 
 
 @dataclass(slots=True)
@@ -86,9 +94,18 @@ class PhaseMatch:
     observed_support: float
     matched_peaks: list[PeakAlignment] = field(default_factory=list)
     unmatched_reference_peaks: list[ReferencePeak] = field(default_factory=list)
+    # ---- Reference-first completeness (evaluated inside the measured 2theta range only) ----
+    in_range_ref_count: int = 0
+    major_ref_total: int = 0
+    major_ref_matched: int = 0
+    strongest_ref_matched: bool = True
+    missing_major_peaks: list[ReferencePeak] = field(default_factory=list)
+    # Impurity search only: reference peaks hidden under an already-assigned primary peak.
+    overlapped_primary_peaks: list[ReferencePeak] = field(default_factory=list)
+    role: str = "primary"  # "primary" | "impurity"
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return asdict(self, dict_factory=_json_dict_factory)
 
 
 @dataclass(slots=True)
@@ -97,7 +114,7 @@ class PeakInterpretation:
     candidate_matches: list[PeakAlignment] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return asdict(self, dict_factory=_json_dict_factory)
 
 
 @dataclass(slots=True)
@@ -115,4 +132,4 @@ class AnalysisReport:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return asdict(self, dict_factory=_json_dict_factory)

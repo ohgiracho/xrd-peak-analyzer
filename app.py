@@ -15,7 +15,7 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
-from xrd_analyzer.analysis import run_analysis_from_text
+from xrd_analyzer.analysis import COMPLETENESS_MODES, run_analysis_from_text
 from xrd_analyzer.battery_metrics import compare_reports
 from xrd_analyzer.models import AnalysisReport
 from xrd_analyzer.paths import default_reference_path
@@ -31,7 +31,12 @@ from xrd_analyzer.periodic_table import (
 )
 from xrd_analyzer.reference_db import JADE_EXPORT_FILENAME
 from xrd_analyzer.reporting import format_report
-from xrd_analyzer.view_model import build_dashboard_view_model, export_html_report, export_peaks_csv
+from xrd_analyzer.view_model import (
+    build_dashboard_view_model,
+    export_html_report,
+    export_peaks_csv,
+    resolve_active_primary,
+)
 from xrd_analyzer.web_charts import (
     PLOTLY_CONFIG,
     build_candidate_bar_figure,
@@ -139,7 +144,7 @@ def decode_upload(raw: bytes) -> str:
 
 
 @st.cache_data(show_spinner=False, max_entries=48)
-def cached_analysis(text: str, source_name: str, params: dict[str, Any], _schema: str = "v5") -> AnalysisReport:
+def cached_analysis(text: str, source_name: str, params: dict[str, Any], _schema: str = "v7") -> AnalysisReport:
     return run_analysis_from_text(text=text, source_name=source_name, reference_path=REFERENCE_PATH, **params)
 
 
@@ -382,6 +387,14 @@ def render_sidebar(lang: str) -> dict[str, Any]:
         st.session_state["_scr"] = screening_key
         sp = SCREENING_PRESETS[screening_key]
 
+        comp_opts = list(COMPLETENESS_MODES)
+        completeness_mode = st.selectbox(
+            t(lang, "completeness_mode"), comp_opts, index=_canon_idx(comp_opts, "_comp", "strict"),
+            key=f"completeness_mode_{lang}", format_func=lambda v: t(lang, f"comp_{v}"),
+            help=t(lang, "comp_help"),
+        )
+        st.session_state["_comp"] = completeness_mode
+
         wl_opts = list(WAVELENGTHS)
         wl_key = st.selectbox(
             t(lang, "wavelength"), wl_opts, index=_canon_idx(wl_opts, "_wl", wl_opts[0]),
@@ -444,6 +457,7 @@ def render_sidebar(lang: str) -> dict[str, Any]:
         exclude_jade_exports=bool(exclude_jade),
         scherrer_k=float(scherrer_k),
         instrumental_fwhm_deg=float(instr_fwhm),
+        completeness_mode=str(completeness_mode),
     )
     sb.caption(t(lang, "sb_footer"))
     return {"mode": mode, "inputs": inputs, "params": params, "scope": "all",
@@ -509,25 +523,51 @@ def render_readout(report: AnalysisReport, vm: dict[str, Any], lang: str) -> Non
 
 
 # =============================================================================== diffraction section
-def overlay_options(report: AnalysisReport) -> list[tuple[str, str]]:
-    seen: dict[str, str] = {}
-    for pm in list(report.phase_matches) + list(report.impurity_phase_matches):
-        if pm.phase.phase_id not in seen:
-            formula = f" [{pm.phase.formula}]" if pm.phase.formula else ""
-            seen[pm.phase.phase_id] = f"{pm.phase.name}{formula}"
-    return list(seen.items())
+def overlay_options(report: AnalysisReport, lang: str = "ko") -> list[tuple[str, str, str]]:
+    """(phase_id, tagged label, role) — active primary first, other primaries, then Stage-2 impurities.
+
+    A phase found by the residual-only search is tagged as an impurity even if it also appeared as a
+    lower-ranked primary candidate, because that is how it explains the pattern right now.
+    """
+    active = resolve_active_primary(report)
+    active_id = active.phase.phase_id if active else None
+    impurity_ids = {pm.phase.phase_id for pm in report.impurity_phase_matches} - {active_id}
+
+    ordered: list[tuple[Any, str]] = []
+    if active is not None:
+        ordered.append((active, "primary"))
+    ordered += [(pm, "primary") for pm in report.phase_matches if pm.phase.phase_id not in impurity_ids]
+    ordered += [(pm, "impurity") for pm in report.impurity_phase_matches]
+
+    seen: dict[str, tuple[str, str]] = {}
+    for pm, role in ordered:
+        pid = pm.phase.phase_id
+        if pid in seen:
+            continue
+        formula = f" [{pm.phase.formula}]" if pm.phase.formula else ""
+        tag = t(lang, f"overlay_role_{role}")
+        seen[pid] = (f"{tag} {pm.phase.name}{formula}", role)
+    return [(pid, label, role) for pid, (label, role) in seen.items()]
+
+
+def default_overlay_ids(options: list[tuple[str, str, str]]) -> list[str]:
+    primaries = [pid for pid, _, role in options if role == "primary"]
+    impurities = [pid for pid, _, role in options if role == "impurity"]
+    if impurities:
+        return primaries[:2] + impurities[:1]
+    return primaries[:3]
 
 
 def render_diffraction(report: AnalysisReport, state_key: str, lang: str) -> None:
     st.markdown(f"### {t(lang, 'diff_title')}")
-    options = overlay_options(report)
-    labels = dict(options)
+    options = overlay_options(report, lang)
+    labels = {pid: label for pid, label, _ in options}
     is_profile = bool(report.raw_profile_points)
 
     # Row 1 — full-width overlay picker, so phase tags are never truncated.
     selected = st.multiselect(
-        t(lang, "overlay"), [pid for pid, _ in options],
-        default=[pid for pid, _ in options[:3]], format_func=lambda pid: labels.get(pid, pid),
+        t(lang, "overlay"), [pid for pid, _, _ in options],
+        default=default_overlay_ids(options), format_func=lambda pid: labels.get(pid, pid),
         max_selections=5, key=f"overlay_{state_key}", width="stretch",
     )
     # Row 2 — one horizontal toolbar: Y scale | curve | baseline.
@@ -667,24 +707,69 @@ def render_peak_mask_controls(report: AnalysisReport, sample_key: str, lang: str
 
 
 # =============================================================================== tabs
-def render_phase_tab(report: AnalysisReport, vm: dict[str, Any], lang: str) -> None:
+def primary_state_key(sample_key: str) -> str:
+    return f"_primary_sel_{sample_key}"
+
+
+def get_selected_primary(sample_key: str) -> str | None:
+    value = st.session_state.get(primary_state_key(sample_key))
+    return value if isinstance(value, str) and value else None
+
+
+def _store_primary_choice(sample_key: str, widget_key: str) -> None:
+    """on_change: persist the chosen primary so the next run recomputes the Stage-2 residual search."""
+    value = st.session_state.get(widget_key)
+    if value:
+        st.session_state[primary_state_key(sample_key)] = value
+    else:
+        st.session_state.pop(primary_state_key(sample_key), None)
+
+
+def _progress_config(lang: str, keys: tuple[str, ...]) -> dict[str, Any]:
+    return {
+        col(lang, key): st.column_config.ProgressColumn(col(lang, key), min_value=0, max_value=1, format="%.3f")
+        for key in keys
+    }
+
+
+def _comp_mode_name(mode: str, lang: str) -> str:
+    return t(lang, f"comp_{mode}").split(" (")[0]
+
+
+def render_primary_section(report: AnalysisReport, vm: dict[str, Any], lang: str, sample_key: str) -> None:
+    st.markdown(f"### {t(lang, 'h_primary_section')}")
+    rejected = int(vm.get("completeness_rejected_count") or 0)
     left, right = st.columns([1.25, 1.0])
     with left:
         st.markdown(f"#### {t(lang, 'h_ranked')}")
         if vm["candidate_rows"]:
             rows = [{k: v for k, v in r.items() if k != "Phase ID"} for r in vm["candidate_rows"]]
-            progress = {
-                col(lang, key): st.column_config.ProgressColumn(col(lang, key), min_value=0, max_value=1, format="%.3f")
-                for key in ("Score", "Coverage", "Obs. Support")
-            }
-            st.dataframe(pretty_df(rows, lang), hide_index=True, width="stretch", column_config=progress)
+            st.dataframe(pretty_df(rows, lang), hide_index=True, width="stretch",
+                         column_config=_progress_config(lang, ("Score", "Coverage", "Obs. Support")))
         else:
             quiet_note(t(lang, "no_candidate"), "no_candidate")
+        if rejected > 0:
+            obs_range = report.metadata.get("obs_range") or [0.0, 0.0]
+            st.caption(t(lang, "comp_rejected_caption", mode=_comp_mode_name(vm.get("completeness_mode", "strict"), lang),
+                         n=rejected, lo=f"{obs_range[0]:.1f}", hi=f"{obs_range[1]:.1f}"))
     with right:
         st.markdown(f"#### {t(lang, 'h_score_cmp')}")
         st.plotly_chart(build_candidate_bar_figure(report, lang=lang), width="stretch", config=PLOTLY_CONFIG)
 
     primary = vm["primary"]
+    if len(report.phase_matches) > 1 and primary is not None:
+        ids = [pm.phase.phase_id for pm in report.phase_matches]
+        names = {
+            pm.phase.phase_id: f"#{i} {pm.phase.name}" + (f" [{pm.phase.formula}]" if pm.phase.formula else "")
+            for i, pm in enumerate(report.phase_matches, start=1)
+        }
+        widget_key = f"primary_select|{sample_key}|{lang}|{','.join(ids)}"
+        st.selectbox(
+            t(lang, "primary_select_label"), ids, index=ids.index(primary.phase.phase_id),
+            format_func=lambda pid: names.get(pid, pid), key=widget_key,
+            on_change=_store_primary_choice, args=(sample_key, widget_key),
+        )
+
     if primary is not None:
         st.markdown(f"#### {t(lang, 'h_matched', name=primary.phase.name)}")
         rows = [
@@ -702,14 +787,47 @@ def render_phase_tab(report: AnalysisReport, vm: dict[str, Any], lang: str) -> N
             for a in primary.matched_peaks
         ]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        if primary.missing_major_peaks:
+            missing = ", ".join(
+                f"{p.two_theta:.2f}°" + (f" {format_hkl(p.hkl)}" if format_hkl(p.hkl) else "")
+                + f" ({p.relative_intensity:.0f}%)"
+                for p in primary.missing_major_peaks[:6]
+            )
+            st.caption(t(lang, "missing_major_note", peaks=missing))
 
-    c1, c2 = st.columns(2)
+
+def render_impurity_section(report: AnalysisReport, vm: dict[str, Any], lang: str) -> None:
+    st.markdown(f"### {t(lang, 'h_impurity_section')}")
+    primary = vm["primary"]
+    if primary is None:
+        quiet_note(t(lang, "no_candidate"), "impurity_no_primary")
+        return
+
+    residual_rows = vm.get("residual_peak_rows") or []
+    st.caption(t(lang, "impurity_summary_with_res", primary=primary.phase.name,
+                 n_primary=len(primary.matched_peaks), n_res=len(residual_rows)))
+    if not residual_rows:
+        st.success(t(lang, "impurity_no_residual"))
+        return
+
+    st.markdown(f"#### {t(lang, 'h_residual_peaks')}")
+    st.dataframe(
+        pretty_df(residual_rows, lang), hide_index=True, width="stretch",
+        column_config={
+            col(lang, "Orig Rel.I (%)"): st.column_config.NumberColumn(format="%.1f"),
+            col(lang, "Residual Rel.I (%)"): st.column_config.NumberColumn(format="%.1f"),
+        },
+    )
+
+    c1, c2 = st.columns([1.35, 1.0])
     with c1:
         st.markdown(f"#### {t(lang, 'h_impurity')}")
         if vm["impurity_rows"]:
-            st.dataframe(pretty_df(vm["impurity_rows"], lang), hide_index=True, width="stretch")
+            rows = [{k: v for k, v in r.items() if k != "Phase ID"} for r in vm["impurity_rows"]]
+            st.dataframe(pretty_df(rows, lang), hide_index=True, width="stretch",
+                         column_config=_progress_config(lang, ("Score", "Coverage")))
         else:
-            st.success(t(lang, "impurity_none"))
+            quiet_note(t(lang, "impurity_none_after_gate"), "impurity_none")
     with c2:
         st.markdown(f"#### {t(lang, 'h_unexplained')}")
         if vm["unexplained_peaks"]:
@@ -722,6 +840,12 @@ def render_phase_tab(report: AnalysisReport, vm: dict[str, Any], lang: str) -> N
             )
         else:
             st.success(t(lang, "unexplained_none"))
+
+
+def render_phase_tab(report: AnalysisReport, vm: dict[str, Any], lang: str, sample_key: str = "") -> None:
+    render_primary_section(report, vm, lang, sample_key)
+    st.divider()
+    render_impurity_section(report, vm, lang)
 
     st.markdown(f"#### {t(lang, 'h_warnings')}")
     for warning in vm["warnings"]:
@@ -882,9 +1006,18 @@ def main() -> None:
     with st.spinner(spinner_msg):
         for label, text in cfg["inputs"]:
             masked = get_masked_positions(label)  # per-sample peak masks (session state)
-            params = {**cfg["params"], "excluded_peak_positions": masked}
+            params = {
+                **cfg["params"],
+                "excluded_peak_positions": masked,
+                "selected_primary_phase_id": get_selected_primary(label),
+            }
             try:
-                reports.append(cached_analysis(text, label, params))
+                rep = cached_analysis(text, label, params)
+                # Drop a stale choice (e.g. filters changed and that candidate no longer passes).
+                chosen = get_selected_primary(label)
+                if chosen and chosen not in {pm.phase.phase_id for pm in rep.phase_matches}:
+                    st.session_state.pop(primary_state_key(label), None)
+                reports.append(rep)
                 labels.append(label)
             except ValueError as exc:
                 if masked:
@@ -917,7 +1050,10 @@ def main() -> None:
     focus_label = labels[focus_idx]
     # Mask signature in the overlay key: candidate phases change when peaks are masked/restored.
     mask_sig = ",".join(f"{v:.2f}" for v in get_masked_positions(focus_label))
-    state_key = f"{focus_label}|{cfg['params']['library_scope']}|{mask_sig}"
+    active_sig = report.metadata.get("selected_primary_phase_id") or ""
+    state_key = (
+        f"{focus_label}|{cfg['params']['library_scope']}|{cfg['params']['completeness_mode']}|{mask_sig}|{active_sig}"
+    )
     if cfg["mode"] == MODE_COMPARE:
         tab_cmp, tab_phase, tab_bat = st.tabs(
             [t(lang, "tab_compare"), t(lang, "tab_focus_phase"), t(lang, "tab_focus_battery")]
@@ -927,7 +1063,7 @@ def main() -> None:
         with tab_phase:
             render_diffraction(report, state_key, lang)
             render_peak_mask_controls(report, focus_label, lang)
-            render_phase_tab(report, vm, lang)
+            render_phase_tab(report, vm, lang, focus_label)
             st.divider()
             render_peaks_tab(report, vm, lang)
         with tab_bat:
@@ -939,7 +1075,7 @@ def main() -> None:
             [t(lang, "tab_phase"), t(lang, "tab_peaks"), t(lang, "tab_battery"), t(lang, "tab_compare")]
         )
         with tab_phase:
-            render_phase_tab(report, vm, lang)
+            render_phase_tab(report, vm, lang, focus_label)
         with tab_peaks:
             render_peaks_tab(report, vm, lang)
         with tab_bat:

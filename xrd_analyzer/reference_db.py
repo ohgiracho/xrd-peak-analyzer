@@ -26,6 +26,7 @@ ELEMENT_TOKEN_RE = re.compile(r"([A-Z][a-z]?)")
 EXOTIC_GAS_FORMULAS = {"H", "H2", "He", "Ne", "Ar", "Kr", "Xe", "N", "N2", "O2"}
 EXOTIC_NOTE_KEYWORDS = ("parahydrogen", "solid helium", "high pressure", "kbar", "gpa")
 
+CACHE_SCHEMA_VERSION = "v2"
 _LIBRARY_CACHE: dict[tuple[object, ...], tuple[list[Phase], list[Path]]] = {}
 
 
@@ -132,17 +133,21 @@ def _load_reference_file(path: Path, wavelength: float) -> list[Phase]:
                 )
             )
 
+        name = phase_data["name"]
+        formula = phase_data.get("formula")
         phases.append(
             Phase(
                 phase_id=phase_data["phase_id"],
-                name=phase_data["name"],
-                formula=phase_data.get("formula"),
+                name=name,
+                formula=formula,
                 category=phase_data.get("category"),
                 notes=phase_data.get("notes"),
                 peaks=sorted(peaks, key=lambda peak: peak.two_theta),
+                elements=frozenset(extract_elements(formula, name)),
             )
         )
 
+    del data
     if not phases:
         raise ValueError(f"No phases found in reference library {path}")
 
@@ -214,7 +219,14 @@ def load_reference_library(
     signatures = tuple(
         (str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in source_paths
     )
-    mem_key = (str(resolved_path), round(wavelength, 5), scope, exclude_jade_exports, signatures)
+    mem_key = (
+        CACHE_SCHEMA_VERSION,
+        str(resolved_path),
+        round(wavelength, 5),
+        scope,
+        exclude_jade_exports,
+        signatures,
+    )
 
     if use_cache and mem_key in _LIBRARY_CACHE:
         return _LIBRARY_CACHE[mem_key]

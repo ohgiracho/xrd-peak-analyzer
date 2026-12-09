@@ -6,7 +6,7 @@ import io
 from typing import Any
 
 from .battery_metrics import analyze_layered_oxide
-from .models import AnalysisReport, PhaseMatch
+from .models import AnalysisReport, Peak, PhaseMatch
 
 
 def _peak_key(two_theta: float) -> float:
@@ -49,12 +49,76 @@ def format_peak_hints(report: AnalysisReport, two_theta: float, limit: int = 3) 
     return "; ".join(hints) if hints else "No library assignment"
 
 
+def resolve_active_primary(report: AnalysisReport) -> PhaseMatch | None:
+    """Primary used for Stage-2 subtraction: the user-selected candidate, else rank 1."""
+    selected_id = report.metadata.get("selected_primary_phase_id")
+    if selected_id:
+        for pm in report.phase_matches:
+            if pm.phase.phase_id == selected_id:
+                return pm
+    return report.phase_matches[0] if report.phase_matches else None
+
+
+def _major_text(pm: PhaseMatch) -> str:
+    return f"{pm.major_ref_matched}/{pm.major_ref_total}" if pm.major_ref_total else "—"
+
+
+def _residual_peaks(report: AnalysisReport, primary_positions: list[float], tolerance: float) -> list[Peak]:
+    stored = report.metadata.get("residual_peaks")
+    if stored is not None:
+        return list(stored)
+    return [
+        peak for peak in report.matching_peaks
+        if all(abs(peak.two_theta - pos) > tolerance for pos in primary_positions)
+    ]
+
+
+def _build_residual_peak_rows(
+    report: AnalysisReport,
+    primary_positions: list[float],
+    tolerance: float,
+) -> list[dict[str, Any]]:
+    """Residual (primary-subtracted) peaks, re-normalized to 100 %, with their Stage-2 assignment."""
+    residual = sorted(_residual_peaks(report, primary_positions, tolerance), key=lambda p: p.two_theta)
+    if not residual:
+        return []
+    max_res_i = max(peak.intensity for peak in residual)
+    assignments: dict[float, str] = {}
+    for pm in report.impurity_phase_matches:
+        for aln in pm.matched_peaks:
+            key = _peak_key(aln.observed_two_theta)
+            if key in assignments:
+                continue
+            hkl = format_hkl_text(aln.hkl)
+            assignments[key] = f"{pm.phase.name} ({hkl})" if hkl else pm.phase.name
+
+    rows: list[dict[str, Any]] = []
+    for peak in residual:
+        assigned = assignments.get(_peak_key(peak.two_theta))
+        rows.append(
+            {
+                "2theta (deg)": round(peak.two_theta, 3),
+                "d (A)": round(peak.d_spacing, 4),
+                "Orig Rel.I (%)": round(peak.relative_intensity, 1),
+                "Residual Rel.I (%)": round(peak.intensity / max_res_i * 100.0, 1) if max_res_i > 0 else 0.0,
+                "Status": "Impurity" if assigned else "Unexplained",
+                "Assigned Impurity": assigned or "-",
+            }
+        )
+    return rows
+
+
+def format_hkl_text(hkl: str | None) -> str:
+    text = (hkl or "").strip()
+    return "" if text in ("", "-") else text
+
+
 def build_dashboard_view_model(report: AnalysisReport) -> dict[str, Any]:
     """Build UI-agnostic structured view model for Streamlit, Tkinter, and HTML/CSV exports."""
     params = report.metadata.get("analysis_params") or {}
     tolerance = float(params.get("tolerance", 0.25))
 
-    primary = report.phase_matches[0] if report.phase_matches else None
+    primary = resolve_active_primary(report)
     quality_label, quality_tier = match_quality_tier(primary)
 
     primary_map = (
@@ -69,6 +133,7 @@ def build_dashboard_view_model(report: AnalysisReport) -> dict[str, Any]:
             if k not in primary_map:
                 impurity_map.setdefault(k, []).append(aln)
     unexplained_keys = {_peak_key(p.two_theta) for p in report.unexplained_peaks}
+    primary_positions = [aln.observed_two_theta for aln in primary.matched_peaks] if primary else []
 
     fwhm_lookup = {
         round(float(item["two_theta"]), 2): item
@@ -89,6 +154,8 @@ def build_dashboard_view_model(report: AnalysisReport) -> dict[str, Any]:
                 "Coverage": round(pm.coverage, 3),
                 "Obs. Support": round(pm.observed_support, 3),
                 "Matched Peaks": len(pm.matched_peaks),
+                "Major Peaks": _major_text(pm),
+                "Missing Major": len(pm.missing_major_peaks),
                 "Tier": tier_label,
             }
         )
@@ -123,23 +190,25 @@ def build_dashboard_view_model(report: AnalysisReport) -> dict[str, Any]:
             }
         )
 
-    primary_positions = [aln.observed_two_theta for aln in primary.matched_peaks] if primary else []
     impurity_rows: list[dict[str, Any]] = []
-    for pm in report.impurity_phase_matches:
-        unique_peaks = [
-            round(aln.observed_two_theta, 2)
-            for aln in pm.matched_peaks
-            if all(abs(aln.observed_two_theta - p) > tolerance for p in primary_positions)
-        ]
+    for idx, pm in enumerate(report.impurity_phase_matches, start=1):
+        residual_hits = sorted(round(aln.observed_two_theta, 2) for aln in pm.matched_peaks)
         impurity_rows.append(
             {
+                "Rank": idx,
+                "Phase ID": pm.phase.phase_id,
                 "Phase": pm.phase.name,
                 "Formula": pm.phase.formula or "-",
                 "Score": round(pm.score, 3),
-                "Matched Peaks": len(pm.matched_peaks),
-                "Unique 2theta (deg)": ", ".join(f"{v:.2f}" for v in unique_peaks[:5]) or "Overlaps primary",
+                "Coverage": round(pm.coverage, 3),
+                "Major Peaks": _major_text(pm),
+                "Missing Major": len(pm.missing_major_peaks),
+                "Residual Peaks": ", ".join(f"{v:.2f}" for v in residual_hits[:6]) or "-",
+                "Overlapped": len(pm.overlapped_primary_peaks),
             }
         )
+
+    residual_peak_rows = _build_residual_peak_rows(report, primary_positions, tolerance)
 
     battery_diag = report.metadata.get("battery_diagnostics") or analyze_layered_oxide(report)
 
@@ -153,6 +222,9 @@ def build_dashboard_view_model(report: AnalysisReport) -> dict[str, Any]:
         "candidate_rows": candidate_rows,
         "peak_rows": peak_rows,
         "impurity_rows": impurity_rows,
+        "residual_peak_rows": residual_peak_rows,
+        "completeness_mode": report.metadata.get("completeness_mode", "strict"),
+        "completeness_rejected_count": int(report.metadata.get("completeness_rejected_count") or 0),
         "unexplained_peaks": report.unexplained_peaks,
         "warnings": list(report.metadata.get("warnings") or []),
         "analysis_params": params,
