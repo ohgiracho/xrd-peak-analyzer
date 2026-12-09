@@ -1,0 +1,24 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Build / packaged binaries
+build/
+dist/
+release/
+
+# Local caches & temporary files
+.cache/
+tmp_*.txt
+outputs/
+
+# Large / raw / third-party licensed reference data (excluded from GitHub & Streamlit Cloud)
+data/reference_library.jade_local_exports.json
+data/reference_library.amcsd_amc.json
+data/reference_library.rruff_dif.json
+generated/
+generated_logs/
+downloaded_cifs/

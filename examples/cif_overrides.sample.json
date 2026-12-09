@@ -1,0 +1,13 @@
+{
+  "example_phase.cif": {
+    "phase_id": "example_phase_id",
+    "name": "Example Phase",
+    "formula": "NaCrO2",
+    "category": "target phase",
+    "notes": "Custom metadata for this CIF file."
+  },
+  "nested/folder/another_example.cif": {
+    "name": "Another Example",
+    "category": "possible impurity"
+  }
+}

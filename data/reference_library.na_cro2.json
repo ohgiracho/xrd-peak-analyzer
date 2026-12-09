@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "name": "NaCrO2-focused reference library",
+    "wavelength_angstrom": 1.5406,
+    "notes": "Domain-focused Cu Kalpha references for O3-NaCrO2 and common nearby interpretations."
+  },
+  "phases": [
+    {
+      "phase_id": "na_cro2_o3",
+      "name": "NaCrO2-O3",
+      "formula": "NaCrO2",
+      "category": "sodium layered oxide",
+      "notes": "Approximate O3-NaCrO2 reference built from literature lattice parameters around a = 2.975 A and c = 15.977 A.",
+      "peaks": [
+        {
+          "two_theta": 16.63,
+          "relative_intensity": 94.0,
+          "hkl": "003",
+          "meaning": "Primary layered c-axis reflection of O3-NaCrO2."
+        },
+        {
+          "two_theta": 33.63,
+          "relative_intensity": 32.0,
+          "hkl": "006",
+          "meaning": "Second-order c-axis reflection supporting O3 layered stacking."
+        },
+        {
+          "two_theta": 35.26,
+          "relative_intensity": 24.0,
+          "hkl": "101",
+          "meaning": "Framework reflection of the layered NaCrO2 lattice."
+        },
+        {
+          "two_theta": 36.62,
+          "relative_intensity": 36.0,
+          "hkl": "012",
+          "meaning": "Supporting framework reflection of O3-NaCrO2."
+        },
+        {
+          "two_theta": 41.68,
+          "relative_intensity": 100.0,
+          "hkl": "104",
+          "meaning": "Strong identification peak commonly used for O3-NaCrO2 phase assignment."
+        },
+        {
+          "two_theta": 45.17,
+          "relative_intensity": 16.0,
+          "hkl": "015",
+          "meaning": "Higher-angle layered oxide reflection."
+        },
+        {
+          "two_theta": 51.43,
+          "relative_intensity": 15.0,
+          "hkl": "009",
+          "meaning": "Higher-order c-axis reflection."
+        },
+        {
+          "two_theta": 53.60,
+          "relative_intensity": 22.0,
+          "hkl": "107",
+          "meaning": "Supporting NaCrO2 framework reflection."
+        },
+        {
+          "two_theta": 58.42,
+          "relative_intensity": 37.0,
+          "hkl": "018",
+          "meaning": "Characteristic higher-angle reflection of the layered NaCrO2 framework."
+        },
+        {
+          "two_theta": 62.37,
+          "relative_intensity": 34.0,
+          "hkl": "110",
+          "meaning": "In-plane framework reflection for O3-NaCrO2."
+        },
+        {
+          "two_theta": 65.05,
+          "relative_intensity": 17.0,
+          "hkl": "113",
+          "meaning": "Supporting high-angle NaCrO2 reflection."
+        },
+        {
+          "two_theta": 69.13,
+          "relative_intensity": 16.0,
+          "hkl": "1 0 10",
+          "meaning": "Higher-angle supporting reflection."
+        },
+        {
+          "two_theta": 70.70,
+          "relative_intensity": 18.0,
+          "hkl": "0 0 12",
+          "meaning": "Higher-order c-axis reflection supporting layered periodicity."
+        },
+        {
+          "two_theta": 72.76,
+          "relative_intensity": 22.0,
+          "hkl": "116",
+          "meaning": "Supporting high-angle NaCrO2 reflection."
+        },
+        {
+          "two_theta": 73.72,
+          "relative_intensity": 16.0,
+          "hkl": "021",
+          "meaning": "Additional high-angle framework reflection."
+        },
+        {
+          "two_theta": 74.55,
+          "relative_intensity": 14.0,
+          "hkl": "202",
+          "meaning": "Additional high-angle framework reflection."
+        },
+        {
+          "two_theta": 77.85,
+          "relative_intensity": 24.0,
+          "hkl": "024",
+          "meaning": "Higher-angle supporting reflection of O3-NaCrO2."
+        }
+      ]
+    },
+    {
+      "phase_id": "graphite_2h",
+      "name": "Graphite-2H",
+      "formula": "C",
+      "category": "carbon additive",
+      "notes": "Useful when the sample contains graphite or rGO-like carbon components.",
+      "peaks": [
+        {
+          "two_theta": 26.54,
+          "relative_intensity": 100.0,
+          "hkl": "002",
+          "meaning": "Interlayer stacking reflection of graphitic carbon."
+        },
+        {
+          "two_theta": 42.36,
+          "relative_intensity": 18.0,
+          "hkl": "100",
+          "meaning": "In-plane ordering of the hexagonal carbon lattice."
+        },
+        {
+          "two_theta": 44.53,
+          "relative_intensity": 13.0,
+          "hkl": "101",
+          "meaning": "Secondary graphitic reflection supporting crystalline carbon."
+        },
+        {
+          "two_theta": 54.64,
+          "relative_intensity": 9.0,
+          "hkl": "004",
+          "meaning": "Higher-order stacking reflection of graphitic carbon."
+        },
+        {
+          "two_theta": 77.54,
+          "relative_intensity": 5.0,
+          "hkl": "110",
+          "meaning": "Higher-angle in-plane carbon reflection."
+        }
+      ]
+    },
+    {
+      "phase_id": "quartz_alpha",
+      "name": "Quartz-alpha",
+      "formula": "SiO2",
+      "category": "possible contaminant",
+      "notes": "Retained as a common contamination or holder-related interpretation.",
+      "peaks": [
+        {
+          "two_theta": 20.86,
+          "relative_intensity": 34.0,
+          "hkl": "100",
+          "meaning": "Characteristic low-angle quartz reflection."
+        },
+        {
+          "two_theta": 26.64,
+          "relative_intensity": 100.0,
+          "hkl": "101",
+          "meaning": "Strong quartz reflection often prominent in silica-containing samples."
+        },
+        {
+          "two_theta": 36.54,
+          "relative_intensity": 56.0,
+          "hkl": "110",
+          "meaning": "Major quartz reflection that supports phase assignment."
+        },
+        {
+          "two_theta": 39.49,
+          "relative_intensity": 19.0,
+          "hkl": "102",
+          "meaning": "Secondary quartz reflection."
+        },
+        {
+          "two_theta": 42.45,
+          "relative_intensity": 21.0,
+          "hkl": "200",
+          "meaning": "Higher-angle quartz reflection."
+        },
+        {
+          "two_theta": 50.13,
+          "relative_intensity": 18.0,
+          "hkl": "112",
+          "meaning": "Supporting quartz reflection for multi-peak confirmation."
+        }
+      ]
+    }
+  ]
+}

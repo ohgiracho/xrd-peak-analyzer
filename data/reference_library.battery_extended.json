@@ -1,0 +1,1360 @@
+{
+  "metadata": {
+    "name": "Battery & ceramic materials extended reference library",
+    "wavelength_angstrom": 1.5406,
+    "notes": "Curated Cu Kalpha reference library for lithium/sodium cathodes, anodes, Li-S interlayers, ceramic dopants, and surface impurities.",
+    "phase_count": 12
+  },
+  "phases": [
+    {
+      "phase_id": "fes2_pyrite",
+      "name": "FeS2-pyrite",
+      "formula": "FeS2",
+      "category": "battery sulfide",
+      "notes": "Pyrite iron disulfide catalytic/cathode reference.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 28.5406,
+          "relative_intensity": 37.95,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 33.0735,
+          "relative_intensity": 92.5,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for FeS2-pyrite."
+        },
+        {
+          "two_theta": 37.1113,
+          "relative_intensity": 53.77,
+          "hkl": "2 1 0",
+          "meaning": "Strong supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 40.8033,
+          "relative_intensity": 44.79,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 47.4726,
+          "relative_intensity": 50.1,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 56.3291,
+          "relative_intensity": 100.0,
+          "hkl": "3 1 1",
+          "meaning": "Primary identification peak for FeS2-pyrite."
+        },
+        {
+          "two_theta": 59.075,
+          "relative_intensity": 15.87,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 61.7443,
+          "relative_intensity": 16.35,
+          "hkl": "3 2 0",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 64.3482,
+          "relative_intensity": 22.02,
+          "hkl": "3 2 1",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 76.6814,
+          "relative_intensity": 10.97,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 79.0555,
+          "relative_intensity": 13.9,
+          "hkl": "4 2 0",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 81.4107,
+          "relative_intensity": 9.16,
+          "hkl": "4 2 1",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        },
+        {
+          "two_theta": 88.4052,
+          "relative_intensity": 13.53,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for FeS2-pyrite."
+        }
+      ]
+    },
+    {
+      "phase_id": "li2o_antifluorite",
+      "name": "Li2O",
+      "formula": "Li2O",
+      "category": "oxide impurity",
+      "notes": "Antifluorite lithium oxide reference (SEI / calcination byproduct).",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 33.6061,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Li2O."
+        },
+        {
+          "two_theta": 38.9996,
+          "relative_intensity": 6.17,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for Li2O."
+        },
+        {
+          "two_theta": 56.3375,
+          "relative_intensity": 68.62,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for Li2O."
+        },
+        {
+          "two_theta": 67.2219,
+          "relative_intensity": 21.58,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Li2O."
+        },
+        {
+          "two_theta": 83.7654,
+          "relative_intensity": 8.18,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for Li2O."
+        }
+      ]
+    },
+    {
+      "phase_id": "li2s_antifluorite",
+      "name": "Li2S",
+      "formula": "Li2S",
+      "category": "battery sulfide",
+      "notes": "Antifluorite lithium sulfide discharge product in Li-S batteries.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 27.0475,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Li2S."
+        },
+        {
+          "two_theta": 31.3315,
+          "relative_intensity": 23.45,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for Li2S."
+        },
+        {
+          "two_theta": 44.8994,
+          "relative_intensity": 55.24,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for Li2S."
+        },
+        {
+          "two_theta": 53.2033,
+          "relative_intensity": 36.22,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Li2S."
+        },
+        {
+          "two_theta": 65.374,
+          "relative_intensity": 8.45,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for Li2S."
+        },
+        {
+          "two_theta": 72.102,
+          "relative_intensity": 14.22,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for Li2S."
+        },
+        {
+          "two_theta": 74.2841,
+          "relative_intensity": 5.94,
+          "hkl": "4 2 0",
+          "meaning": "Supporting reflection for Li2S."
+        },
+        {
+          "two_theta": 82.8169,
+          "relative_intensity": 17.39,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for Li2S."
+        },
+        {
+          "two_theta": 89.1021,
+          "relative_intensity": 11.77,
+          "hkl": "5 1 1",
+          "meaning": "Supporting reflection for Li2S."
+        }
+      ]
+    },
+    {
+      "phase_id": "lto_spinel",
+      "name": "Li4Ti5O12-spinel",
+      "formula": "Li4Ti5O12",
+      "category": "battery anode",
+      "notes": "Zero-strain spinel Li4Ti5O12 (LTO) anode reference.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.3837,
+          "relative_intensity": 14.7,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for Li4Ti5O12-spinel."
+        },
+        {
+          "two_theta": 30.2417,
+          "relative_intensity": 100.0,
+          "hkl": "2 2 0",
+          "meaning": "Primary identification peak for Li4Ti5O12-spinel."
+        },
+        {
+          "two_theta": 43.2962,
+          "relative_intensity": 12.34,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for Li4Ti5O12-spinel."
+        },
+        {
+          "two_theta": 53.7204,
+          "relative_intensity": 27.42,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for Li4Ti5O12-spinel."
+        },
+        {
+          "two_theta": 62.8942,
+          "relative_intensity": 9.28,
+          "hkl": "4 4 0",
+          "meaning": "Supporting reflection for Li4Ti5O12-spinel."
+        },
+        {
+          "two_theta": 71.3646,
+          "relative_intensity": 8.99,
+          "hkl": "6 2 0",
+          "meaning": "Supporting reflection for Li4Ti5O12-spinel."
+        },
+        {
+          "two_theta": 87.2854,
+          "relative_intensity": 9.03,
+          "hkl": "6 4 2",
+          "meaning": "Supporting reflection for Li4Ti5O12-spinel."
+        }
+      ]
+    },
+    {
+      "phase_id": "lifepo4_olivine",
+      "name": "LiFePO4-olivine",
+      "formula": "LiFePO4",
+      "category": "battery cathode",
+      "notes": "Olivine LiFePO4 cathode (Pnma) for LIB/ESS.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 17.1646,
+          "relative_intensity": 34.4,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 20.7924,
+          "relative_intensity": 61.16,
+          "hkl": "1 0 1",
+          "meaning": "Strong supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 22.6978,
+          "relative_intensity": 17.37,
+          "hkl": "2 1 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 24.0627,
+          "relative_intensity": 6.58,
+          "hkl": "0 1 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 25.5824,
+          "relative_intensity": 79.35,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 25.6482,
+          "relative_intensity": 12.56,
+          "hkl": "2 0 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 29.7082,
+          "relative_intensity": 10.57,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 29.7304,
+          "relative_intensity": 66.6,
+          "hkl": "0 2 0",
+          "meaning": "Strong supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 32.2428,
+          "relative_intensity": 30.47,
+          "hkl": "3 0 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 35.621,
+          "relative_intensity": 100.0,
+          "hkl": "3 1 1",
+          "meaning": "Primary identification peak for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 36.5592,
+          "relative_intensity": 29.95,
+          "hkl": "1 2 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 37.9138,
+          "relative_intensity": 21.74,
+          "hkl": "4 1 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 39.3854,
+          "relative_intensity": 12.92,
+          "hkl": "1 0 2",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 39.6607,
+          "relative_intensity": 11.66,
+          "hkl": "2 2 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 39.8386,
+          "relative_intensity": 16.21,
+          "hkl": "4 0 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 42.2696,
+          "relative_intensity": 8.26,
+          "hkl": "1 1 2",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 42.3119,
+          "relative_intensity": 11.18,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 44.4253,
+          "relative_intensity": 6.41,
+          "hkl": "3 2 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 49.2773,
+          "relative_intensity": 13.7,
+          "hkl": "0 2 2",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 50.3049,
+          "relative_intensity": 15.38,
+          "hkl": "1 3 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 50.5999,
+          "relative_intensity": 7.18,
+          "hkl": "5 1 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 52.5651,
+          "relative_intensity": 36.07,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 52.7082,
+          "relative_intensity": 7.9,
+          "hkl": "4 0 2",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 52.7497,
+          "relative_intensity": 6.08,
+          "hkl": "2 3 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 55.0426,
+          "relative_intensity": 17.72,
+          "hkl": "4 1 2",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 55.5114,
+          "relative_intensity": 20.04,
+          "hkl": "6 1 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 56.6588,
+          "relative_intensity": 23.75,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 58.2864,
+          "relative_intensity": 13.05,
+          "hkl": "4 3 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 61.7399,
+          "relative_intensity": 15.69,
+          "hkl": "0 4 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 61.964,
+          "relative_intensity": 9.72,
+          "hkl": "1 1 3",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 62.1267,
+          "relative_intensity": 13.9,
+          "hkl": "6 2 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 66.3965,
+          "relative_intensity": 7.74,
+          "hkl": "7 0 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 67.6076,
+          "relative_intensity": 6.23,
+          "hkl": "3 1 3",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 70.2511,
+          "relative_intensity": 11.88,
+          "hkl": "2 2 3",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 72.3618,
+          "relative_intensity": 5.92,
+          "hkl": "4 1 3",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 72.3634,
+          "relative_intensity": 7.98,
+          "hkl": "6 3 0",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 74.4087,
+          "relative_intensity": 9.36,
+          "hkl": "7 2 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 87.7224,
+          "relative_intensity": 5.02,
+          "hkl": "4 3 3",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        },
+        {
+          "two_theta": 88.6764,
+          "relative_intensity": 6.58,
+          "hkl": "3 5 1",
+          "meaning": "Supporting reflection for LiFePO4-olivine."
+        }
+      ]
+    },
+    {
+      "phase_id": "lioh_tetragonal",
+      "name": "LiOH",
+      "formula": "LiOH",
+      "category": "hydroxide impurity",
+      "notes": "Residual lithium hydroxide impurity on Ni-rich layered cathodes.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 20.4923,
+          "relative_intensity": 30.11,
+          "hkl": "0 0 1",
+          "meaning": "Supporting reflection for LiOH."
+        },
+        {
+          "two_theta": 32.611,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 1",
+          "meaning": "Primary identification peak for LiOH."
+        },
+        {
+          "two_theta": 35.7809,
+          "relative_intensity": 22.95,
+          "hkl": "1 1 0",
+          "meaning": "Supporting reflection for LiOH."
+        },
+        {
+          "two_theta": 49.2691,
+          "relative_intensity": 8.33,
+          "hkl": "1 0 2",
+          "meaning": "Supporting reflection for LiOH."
+        },
+        {
+          "two_theta": 51.4998,
+          "relative_intensity": 20.19,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for LiOH."
+        },
+        {
+          "two_theta": 55.9969,
+          "relative_intensity": 6.49,
+          "hkl": "2 0 1",
+          "meaning": "Supporting reflection for LiOH."
+        },
+        {
+          "two_theta": 56.073,
+          "relative_intensity": 17.33,
+          "hkl": "1 1 2",
+          "meaning": "Supporting reflection for LiOH."
+        },
+        {
+          "two_theta": 62.2984,
+          "relative_intensity": 17.11,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for LiOH."
+        },
+        {
+          "two_theta": 76.0111,
+          "relative_intensity": 6.92,
+          "hkl": "1 1 3",
+          "meaning": "Supporting reflection for LiOH."
+        }
+      ]
+    },
+    {
+      "phase_id": "na2co3_monoclinic",
+      "name": "Na2CO3",
+      "formula": "Na2CO3",
+      "category": "carbonate impurity",
+      "notes": "Monoclinic sodium carbonate precursor or air-exposure impurity on Na cathodes.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 14.9399,
+          "relative_intensity": 73.5,
+          "hkl": "0 0 1",
+          "meaning": "Strong supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 19.7623,
+          "relative_intensity": 98.01,
+          "hkl": "1 1 0",
+          "meaning": "Primary identification peak for Na2CO3."
+        },
+        {
+          "two_theta": 23.6213,
+          "relative_intensity": 70.79,
+          "hkl": "1 1 -1",
+          "meaning": "Strong supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 26.0531,
+          "relative_intensity": 12.85,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 27.6157,
+          "relative_intensity": 34.07,
+          "hkl": "2 0 1",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 30.1416,
+          "relative_intensity": 28.81,
+          "hkl": "0 0 2",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 33.0552,
+          "relative_intensity": 56.69,
+          "hkl": "2 0 -2",
+          "meaning": "Strong supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 34.2379,
+          "relative_intensity": 8.97,
+          "hkl": "0 2 0",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 34.5414,
+          "relative_intensity": 12.31,
+          "hkl": "1 1 -2",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 37.5422,
+          "relative_intensity": 6.13,
+          "hkl": "0 2 1",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 37.995,
+          "relative_intensity": 8.54,
+          "hkl": "1 1 2",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 39.9289,
+          "relative_intensity": 27.26,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 40.1451,
+          "relative_intensity": 100.0,
+          "hkl": "2 2 0",
+          "meaning": "Primary identification peak for Na2CO3."
+        },
+        {
+          "two_theta": 41.1775,
+          "relative_intensity": 12.82,
+          "hkl": "4 0 -1",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 41.3381,
+          "relative_intensity": 46.6,
+          "hkl": "4 0 0",
+          "meaning": "Strong supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 44.538,
+          "relative_intensity": 15.94,
+          "hkl": "2 2 1",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 45.9113,
+          "relative_intensity": 6.26,
+          "hkl": "0 0 3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 46.2514,
+          "relative_intensity": 14.86,
+          "hkl": "0 2 2",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 46.6104,
+          "relative_intensity": 29.25,
+          "hkl": "2 0 -3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 48.4239,
+          "relative_intensity": 11.07,
+          "hkl": "1 1 -3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 54.5495,
+          "relative_intensity": 5.7,
+          "hkl": "2 0 3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 58.5013,
+          "relative_intensity": 16.3,
+          "hkl": "0 2 3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 59.0918,
+          "relative_intensity": 7.56,
+          "hkl": "2 2 -3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 59.0944,
+          "relative_intensity": 14.11,
+          "hkl": "4 2 -2",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 62.6678,
+          "relative_intensity": 9.58,
+          "hkl": "0 0 4",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 67.6501,
+          "relative_intensity": 8.73,
+          "hkl": "4 2 -3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 68.2217,
+          "relative_intensity": 7.19,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 72.1315,
+          "relative_intensity": 6.94,
+          "hkl": "0 4 0",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 72.8087,
+          "relative_intensity": 5.29,
+          "hkl": "6 0 -3",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 74.5698,
+          "relative_intensity": 13.64,
+          "hkl": "6 2 0",
+          "meaning": "Supporting reflection for Na2CO3."
+        },
+        {
+          "two_theta": 81.2421,
+          "relative_intensity": 5.01,
+          "hkl": "2 2 4",
+          "meaning": "Supporting reflection for Na2CO3."
+        }
+      ]
+    },
+    {
+      "phase_id": "na2cro4_orthorhombic",
+      "name": "Na2CrO4",
+      "formula": "Na2CrO4",
+      "category": "sodium precursor / impurity",
+      "notes": "Orthorhombic sodium chromate formed as oxidizing precursor/impurity prior to NaCrO2 reduction.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 19.1715,
+          "relative_intensity": 19.59,
+          "hkl": "0 2 0",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 21.8435,
+          "relative_intensity": 98.32,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Na2CrO4."
+        },
+        {
+          "two_theta": 22.8962,
+          "relative_intensity": 45.24,
+          "hkl": "0 2 1",
+          "meaning": "Strong supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 24.9489,
+          "relative_intensity": 40.48,
+          "hkl": "0 0 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 30.5043,
+          "relative_intensity": 61.04,
+          "hkl": "2 0 0",
+          "meaning": "Strong supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 30.883,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 2",
+          "meaning": "Primary identification peak for Na2CrO4."
+        },
+        {
+          "two_theta": 31.6549,
+          "relative_intensity": 7.92,
+          "hkl": "0 2 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 32.7951,
+          "relative_intensity": 60.36,
+          "hkl": "1 3 0",
+          "meaning": "Strong supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 35.1862,
+          "relative_intensity": 11.26,
+          "hkl": "1 3 1",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 36.2804,
+          "relative_intensity": 32.4,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 41.6433,
+          "relative_intensity": 40.02,
+          "hkl": "1 3 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 42.7283,
+          "relative_intensity": 14.26,
+          "hkl": "0 2 3",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 44.5356,
+          "relative_intensity": 32.68,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 46.7767,
+          "relative_intensity": 19.48,
+          "hkl": "0 4 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 49.3539,
+          "relative_intensity": 7.86,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 51.1902,
+          "relative_intensity": 21.42,
+          "hkl": "0 0 4",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 51.9447,
+          "relative_intensity": 13.2,
+          "hkl": "2 4 1",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 54.4511,
+          "relative_intensity": 15.92,
+          "hkl": "3 1 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 55.6814,
+          "relative_intensity": 12.56,
+          "hkl": "3 3 0",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 56.8772,
+          "relative_intensity": 9.87,
+          "hkl": "2 4 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 58.301,
+          "relative_intensity": 25.77,
+          "hkl": "1 5 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 60.7693,
+          "relative_intensity": 7.57,
+          "hkl": "2 0 4",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 61.9347,
+          "relative_intensity": 10.34,
+          "hkl": "3 3 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 62.1376,
+          "relative_intensity": 25.24,
+          "hkl": "1 3 4",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 63.4894,
+          "relative_intensity": 14.59,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 64.5458,
+          "relative_intensity": 14.13,
+          "hkl": "2 4 3",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 68.3887,
+          "relative_intensity": 5.1,
+          "hkl": "1 1 5",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 68.7493,
+          "relative_intensity": 11.57,
+          "hkl": "2 6 0",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 74.3872,
+          "relative_intensity": 7.95,
+          "hkl": "2 6 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 75.6031,
+          "relative_intensity": 10.84,
+          "hkl": "3 5 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 79.0163,
+          "relative_intensity": 11.33,
+          "hkl": "3 3 4",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 82.4607,
+          "relative_intensity": 5.18,
+          "hkl": "4 4 2",
+          "meaning": "Supporting reflection for Na2CrO4."
+        },
+        {
+          "two_theta": 85.808,
+          "relative_intensity": 7.28,
+          "hkl": "4 0 4",
+          "meaning": "Supporting reflection for Na2CrO4."
+        }
+      ]
+    },
+    {
+      "phase_id": "s8_alpha",
+      "name": "Sulfur-alpha",
+      "formula": "S",
+      "category": "battery cathode",
+      "notes": "Orthorhombic alpha-S8 active material for Li-S batteries.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 11.4831,
+          "relative_intensity": 31.2,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 15.5605,
+          "relative_intensity": 100.0,
+          "hkl": "0 2 2",
+          "meaning": "Primary identification peak for Sulfur-alpha."
+        },
+        {
+          "two_theta": 18.4399,
+          "relative_intensity": 33.22,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 21.1874,
+          "relative_intensity": 15.9,
+          "hkl": "1 1 5",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 21.8958,
+          "relative_intensity": 45.07,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 28.9599,
+          "relative_intensity": 7.52,
+          "hkl": "1 3 5",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 31.0749,
+          "relative_intensity": 6.55,
+          "hkl": "2 2 6",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 31.4177,
+          "relative_intensity": 6.68,
+          "hkl": "0 4 4",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 33.5124,
+          "relative_intensity": 8.09,
+          "hkl": "2 4 2",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 34.1696,
+          "relative_intensity": 6.08,
+          "hkl": "1 3 7",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 35.9064,
+          "relative_intensity": 5.95,
+          "hkl": "2 4 4",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 40.1873,
+          "relative_intensity": 5.04,
+          "hkl": "1 3 9",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        },
+        {
+          "two_theta": 42.7303,
+          "relative_intensity": 5.09,
+          "hkl": "3 1 9",
+          "meaning": "Supporting reflection for Sulfur-alpha."
+        }
+      ]
+    },
+    {
+      "phase_id": "vn_rocksalt",
+      "name": "VN-rocksalt",
+      "formula": "VN",
+      "category": "battery interlayer",
+      "notes": "Cubic vanadium nitride (Fm-3m) catalytic host for Li-S interlayers.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 37.6414,
+          "relative_intensity": 73.06,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for VN-rocksalt."
+        },
+        {
+          "two_theta": 43.7416,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for VN-rocksalt."
+        },
+        {
+          "two_theta": 63.5811,
+          "relative_intensity": 55.35,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for VN-rocksalt."
+        },
+        {
+          "two_theta": 76.3035,
+          "relative_intensity": 26.34,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for VN-rocksalt."
+        },
+        {
+          "two_theta": 80.3636,
+          "relative_intensity": 17.28,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for VN-rocksalt."
+        }
+      ]
+    },
+    {
+      "phase_id": "zro2_monoclinic",
+      "name": "ZrO2-monoclinic",
+      "formula": "ZrO2",
+      "category": "ceramic dopant / coating",
+      "notes": "Monoclinic baddeleyite zirconia coating/dopant residual phase.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 17.4459,
+          "relative_intensity": 5.43,
+          "hkl": "1 0 0",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 24.0643,
+          "relative_intensity": 16.18,
+          "hkl": "0 1 1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 24.4609,
+          "relative_intensity": 11.53,
+          "hkl": "1 1 0",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 28.1905,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 -1",
+          "meaning": "Primary identification peak for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 31.4829,
+          "relative_intensity": 69.78,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 34.1696,
+          "relative_intensity": 20.68,
+          "hkl": "0 0 2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 34.414,
+          "relative_intensity": 12.94,
+          "hkl": "0 2 0",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 35.3135,
+          "relative_intensity": 15.87,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 38.5725,
+          "relative_intensity": 5.92,
+          "hkl": "0 2 1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 40.7402,
+          "relative_intensity": 13.76,
+          "hkl": "2 1 -1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 41.1671,
+          "relative_intensity": 5.21,
+          "hkl": "1 0 2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 44.8434,
+          "relative_intensity": 7.23,
+          "hkl": "1 1 2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 45.5287,
+          "relative_intensity": 6.96,
+          "hkl": "2 0 -2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 49.2807,
+          "relative_intensity": 19.35,
+          "hkl": "0 2 2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 50.1353,
+          "relative_intensity": 24.26,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 50.5845,
+          "relative_intensity": 13.68,
+          "hkl": "1 2 -2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 51.2144,
+          "relative_intensity": 6.14,
+          "hkl": "2 2 -1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 54.1116,
+          "relative_intensity": 12.3,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 55.3999,
+          "relative_intensity": 10.28,
+          "hkl": "0 1 3",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 55.6168,
+          "relative_intensity": 6.84,
+          "hkl": "1 1 -3",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 55.9308,
+          "relative_intensity": 8.81,
+          "hkl": "1 3 0",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 57.1821,
+          "relative_intensity": 9.18,
+          "hkl": "3 1 -1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 57.9045,
+          "relative_intensity": 5.9,
+          "hkl": "1 3 -1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 59.8182,
+          "relative_intensity": 10.31,
+          "hkl": "1 3 1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 60.0569,
+          "relative_intensity": 8.14,
+          "hkl": "3 0 -2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 61.3821,
+          "relative_intensity": 6.72,
+          "hkl": "1 1 3",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 61.9913,
+          "relative_intensity": 7.93,
+          "hkl": "2 1 -3",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 62.857,
+          "relative_intensity": 12.13,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 65.7208,
+          "relative_intensity": 5.54,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        },
+        {
+          "two_theta": 75.123,
+          "relative_intensity": 5.7,
+          "hkl": "0 4 1",
+          "meaning": "Supporting reflection for ZrO2-monoclinic."
+        }
+      ]
+    },
+    {
+      "phase_id": "zro2_tetragonal",
+      "name": "ZrO2-tetragonal",
+      "formula": "ZrO2",
+      "category": "ceramic dopant / coating",
+      "notes": "Tetragonal zirconia coating/stabilizer phase.",
+      "source_name": "battery-curated-generated",
+      "peaks": [
+        {
+          "two_theta": 30.2464,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 1",
+          "meaning": "Primary identification peak for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 34.5989,
+          "relative_intensity": 8.33,
+          "hkl": "0 0 2",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 35.2977,
+          "relative_intensity": 13.49,
+          "hkl": "1 1 0",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 50.2598,
+          "relative_intensity": 37.54,
+          "hkl": "1 1 2",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 50.7785,
+          "relative_intensity": 19.52,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 59.3254,
+          "relative_intensity": 13.95,
+          "hkl": "1 0 3",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 60.2519,
+          "relative_intensity": 26.58,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 62.9049,
+          "relative_intensity": 6.68,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 74.6544,
+          "relative_intensity": 5.48,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 81.8085,
+          "relative_intensity": 10.78,
+          "hkl": "2 1 3",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        },
+        {
+          "two_theta": 82.6166,
+          "relative_intensity": 5.26,
+          "hkl": "3 0 1",
+          "meaning": "Supporting reflection for ZrO2-tetragonal."
+        }
+      ]
+    }
+  ]
+}

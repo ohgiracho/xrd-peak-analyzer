@@ -1,0 +1,31 @@
+XRD Peak Analyzer quick start
+
+1. 같은 폴더에 있는 "XRD Peak Analyzer.exe"를 더블클릭합니다.
+2. "Input TXT" 옆 Browse 버튼을 눌러 XRD txt 파일을 선택합니다.
+3. 기본 reference는 data 폴더 전체를 자동으로 검색하도록 잡혀 있습니다.
+4. 필요하면 특정 JSON 파일을 고르거나, Folder 버튼으로 다른 reference 폴더를 지정합니다.
+5. 필요하면 Kind, Wavelength, Tolerance, Max matching peaks 값을 조정합니다.
+6. Analyze 버튼을 누르면 아래 창에 결과가 표시됩니다.
+7. Save TXT Report 또는 Save JSON Report로 결과를 저장할 수 있습니다.
+
+권장 폴더 사용법
+
+- 분석할 txt 파일은 inputs 폴더에 넣어서 관리
+- 저장 결과는 outputs 폴더에 모아두기
+- reference json은 data 폴더에 두기
+- broad starter, 타겟 전용, impurity 전용 reference를 data 폴더에 같이 넣어두면 한 번에 검색 가능
+
+기본값 참고
+
+- Wavelength: 1.5406
+- Kind: auto
+- Min rel. intensity: 5.0
+- Min prominence: 3.0
+- Tolerance: 0.25
+- Max matching peaks: 30
+
+참고
+
+- 앱 기본값은 data 폴더 안의 모든 reference json을 함께 검색합니다.
+- broad starter library는 빠른 1차 탐색용입니다.
+- 실제 연구용으로 쓰려면 COD, Materials Project, AMCSD, RRUFF 등에서 만든 reference json으로 확장하는 것을 권장합니다.

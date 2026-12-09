@@ -1,0 +1,7 @@
+# Synthetic graphite peak list
+# Columns: 2theta relative_intensity
+26.52 100
+42.40 22
+44.50 16
+54.60 14
+77.50 6

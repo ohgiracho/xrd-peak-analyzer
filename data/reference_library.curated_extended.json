@@ -1,0 +1,2320 @@
+{
+  "metadata": {
+    "name": "Curated extended common reference library",
+    "wavelength_angstrom": 1.5406,
+    "notes": "Curated Cu Kalpha library generated from approximate textbook crystal structures for broad first-pass screening. Validate against CIF-derived references before research decisions.",
+    "phase_count": 39
+  },
+  "phases": [
+    {
+      "phase_id": "caco3_calcite",
+      "name": "CaCO3-calcite",
+      "formula": "CaCO3",
+      "category": "carbonate impurity",
+      "notes": "Calcite reference for carbonate contamination.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 23.0751,
+          "relative_intensity": 85.49,
+          "hkl": "1 0 -1 2",
+          "meaning": "Primary identification peak for CaCO3-calcite."
+        },
+        {
+          "two_theta": 29.4262,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 4",
+          "meaning": "Primary identification peak for CaCO3-calcite."
+        },
+        {
+          "two_theta": 31.4614,
+          "relative_intensity": 39.13,
+          "hkl": "0 0 0 6",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 36.0037,
+          "relative_intensity": 14.17,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 39.4457,
+          "relative_intensity": 20.63,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 47.1589,
+          "relative_intensity": 6.69,
+          "hkl": "2 0 -2 4",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 47.5476,
+          "relative_intensity": 21.43,
+          "hkl": "1 0 -1 8",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 58.1316,
+          "relative_intensity": 5.54,
+          "hkl": "1 0 -1 10",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 60.7286,
+          "relative_intensity": 6.37,
+          "hkl": "3 -1 -2 4",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 64.7267,
+          "relative_intensity": 8.31,
+          "hkl": "3 0 -3 0",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 73.7441,
+          "relative_intensity": 5.95,
+          "hkl": "3 0 -3 6",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        },
+        {
+          "two_theta": 83.8631,
+          "relative_intensity": 6.66,
+          "hkl": "4 -1 -3 4",
+          "meaning": "Supporting reflection for CaCO3-calcite."
+        }
+      ]
+    },
+    {
+      "phase_id": "caf2_fluorite",
+      "name": "CaF2-fluorite",
+      "formula": "CaF2",
+      "category": "salt impurity",
+      "notes": "Fluorite calcium fluoride reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 28.3005,
+          "relative_intensity": 84.37,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for CaF2-fluorite."
+        },
+        {
+          "two_theta": 47.0577,
+          "relative_intensity": 100.0,
+          "hkl": "2 2 0",
+          "meaning": "Primary identification peak for CaF2-fluorite."
+        },
+        {
+          "two_theta": 55.8242,
+          "relative_intensity": 31.73,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for CaF2-fluorite."
+        },
+        {
+          "two_theta": 68.7448,
+          "relative_intensity": 12.88,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for CaF2-fluorite."
+        },
+        {
+          "two_theta": 75.9366,
+          "relative_intensity": 11.61,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for CaF2-fluorite."
+        },
+        {
+          "two_theta": 87.4906,
+          "relative_intensity": 23.83,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for CaF2-fluorite."
+        }
+      ]
+    },
+    {
+      "phase_id": "cao_lime",
+      "name": "CaO",
+      "formula": "CaO",
+      "category": "oxide impurity",
+      "notes": "Lime or ceramic contamination candidate.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 32.2276,
+          "relative_intensity": 38.17,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for CaO."
+        },
+        {
+          "two_theta": 37.3842,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for CaO."
+        },
+        {
+          "two_theta": 53.9023,
+          "relative_intensity": 59.02,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for CaO."
+        },
+        {
+          "two_theta": 64.2083,
+          "relative_intensity": 16.26,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for CaO."
+        },
+        {
+          "two_theta": 67.434,
+          "relative_intensity": 17.91,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for CaO."
+        },
+        {
+          "two_theta": 79.7275,
+          "relative_intensity": 7.75,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for CaO."
+        },
+        {
+          "two_theta": 88.6095,
+          "relative_intensity": 6.92,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for CaO."
+        }
+      ]
+    },
+    {
+      "phase_id": "ceo2_fluorite",
+      "name": "CeO2",
+      "formula": "CeO2",
+      "category": "oxide impurity",
+      "notes": "Cerium oxide fluorite reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 28.5729,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for CeO2."
+        },
+        {
+          "two_theta": 33.1112,
+          "relative_intensity": 29.08,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for CeO2."
+        },
+        {
+          "two_theta": 47.5284,
+          "relative_intensity": 54.46,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for CeO2."
+        },
+        {
+          "two_theta": 56.3971,
+          "relative_intensity": 44.33,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for CeO2."
+        },
+        {
+          "two_theta": 59.1471,
+          "relative_intensity": 8.35,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for CeO2."
+        },
+        {
+          "two_theta": 69.4852,
+          "relative_intensity": 8.15,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for CeO2."
+        },
+        {
+          "two_theta": 76.7819,
+          "relative_intensity": 17.79,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for CeO2."
+        },
+        {
+          "two_theta": 79.1604,
+          "relative_intensity": 11.47,
+          "hkl": "4 2 0",
+          "meaning": "Supporting reflection for CeO2."
+        },
+        {
+          "two_theta": 88.5289,
+          "relative_intensity": 17.12,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for CeO2."
+        }
+      ]
+    },
+    {
+      "phase_id": "cr_bcc",
+      "name": "Chromium",
+      "formula": "Cr",
+      "category": "metal contamination",
+      "notes": "Metal chromium contamination reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 44.4075,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 0",
+          "meaning": "Primary identification peak for Chromium."
+        },
+        {
+          "two_theta": 64.611,
+          "relative_intensity": 14.3,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for Chromium."
+        },
+        {
+          "two_theta": 81.7702,
+          "relative_intensity": 27.35,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for Chromium."
+        }
+      ]
+    },
+    {
+      "phase_id": "cooh2_beta",
+      "name": "Co(OH)2-beta",
+      "formula": "Co(OH)2",
+      "category": "hydroxide impurity",
+      "notes": "Beta cobalt hydroxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 19.1277,
+          "relative_intensity": 75.93,
+          "hkl": "0 0 0 1",
+          "meaning": "Strong supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 32.5859,
+          "relative_intensity": 30.95,
+          "hkl": "1 0 -1 0",
+          "meaning": "Supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 38.0591,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 51.5562,
+          "relative_intensity": 47.79,
+          "hkl": "1 0 -1 2",
+          "meaning": "Strong supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 58.1462,
+          "relative_intensity": 23.45,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 61.8004,
+          "relative_intensity": 17.42,
+          "hkl": "2 -1 -1 1",
+          "meaning": "Supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 69.7754,
+          "relative_intensity": 13.9,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 71.6314,
+          "relative_intensity": 12.29,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 81.402,
+          "relative_intensity": 10.57,
+          "hkl": "2 0 -2 2",
+          "meaning": "Supporting reflection for Co(OH)2-beta."
+        },
+        {
+          "two_theta": 88.231,
+          "relative_intensity": 5.42,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for Co(OH)2-beta."
+        }
+      ]
+    },
+    {
+      "phase_id": "co_hcp",
+      "name": "Cobalt-hcp",
+      "formula": "Co",
+      "category": "metal contamination",
+      "notes": "HCP cobalt metal reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 41.5965,
+          "relative_intensity": 25.04,
+          "hkl": "1 0 -1 0",
+          "meaning": "Supporting reflection for Cobalt-hcp."
+        },
+        {
+          "two_theta": 44.534,
+          "relative_intensity": 27.12,
+          "hkl": "0 0 0 2",
+          "meaning": "Supporting reflection for Cobalt-hcp."
+        },
+        {
+          "two_theta": 47.4645,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for Cobalt-hcp."
+        },
+        {
+          "two_theta": 62.5695,
+          "relative_intensity": 13.54,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for Cobalt-hcp."
+        },
+        {
+          "two_theta": 75.9059,
+          "relative_intensity": 14.62,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for Cobalt-hcp."
+        },
+        {
+          "two_theta": 84.1621,
+          "relative_intensity": 16.44,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for Cobalt-hcp."
+        }
+      ]
+    },
+    {
+      "phase_id": "coo_rocksalt",
+      "name": "CoO",
+      "formula": "CoO",
+      "category": "oxide impurity",
+      "notes": "Rock-salt cobalt oxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 36.525,
+          "relative_intensity": 71.14,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for CoO."
+        },
+        {
+          "two_theta": 42.4276,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for CoO."
+        },
+        {
+          "two_theta": 61.5586,
+          "relative_intensity": 57.48,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for CoO."
+        },
+        {
+          "two_theta": 73.7483,
+          "relative_intensity": 27.1,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for CoO."
+        },
+        {
+          "two_theta": 77.6202,
+          "relative_intensity": 17.77,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for CoO."
+        }
+      ]
+    },
+    {
+      "phase_id": "cu2o_cuprite",
+      "name": "Cu2O-cuprite",
+      "formula": "Cu2O",
+      "category": "oxide impurity",
+      "notes": "Cuprite copper(I) oxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 36.4488,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Cu2O-cuprite."
+        },
+        {
+          "two_theta": 42.338,
+          "relative_intensity": 38.12,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for Cu2O-cuprite."
+        },
+        {
+          "two_theta": 61.4211,
+          "relative_intensity": 35.75,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Cu2O-cuprite."
+        },
+        {
+          "two_theta": 73.5752,
+          "relative_intensity": 33.03,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Cu2O-cuprite."
+        },
+        {
+          "two_theta": 77.4347,
+          "relative_intensity": 7.81,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for Cu2O-cuprite."
+        }
+      ]
+    },
+    {
+      "phase_id": "fe3o4_magnetite",
+      "name": "Fe3O4-magnetite",
+      "formula": "Fe3O4",
+      "category": "oxide impurity",
+      "notes": "Common spinel iron oxide impurity.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.302,
+          "relative_intensity": 67.05,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 30.1052,
+          "relative_intensity": 100.0,
+          "hkl": "2 2 0",
+          "meaning": "Primary identification peak for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 35.46,
+          "relative_intensity": 22.74,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 37.0929,
+          "relative_intensity": 31.85,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 47.1856,
+          "relative_intensity": 11.99,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 53.4648,
+          "relative_intensity": 30.2,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 56.9937,
+          "relative_intensity": 8.76,
+          "hkl": "5 1 1",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 62.5856,
+          "relative_intensity": 35.03,
+          "hkl": "4 4 0",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 65.8054,
+          "relative_intensity": 6.7,
+          "hkl": "5 3 1",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 71.0024,
+          "relative_intensity": 10.61,
+          "hkl": "6 2 0",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 75.0438,
+          "relative_intensity": 10.16,
+          "hkl": "6 2 2",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 86.8047,
+          "relative_intensity": 11.22,
+          "hkl": "6 4 2",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        },
+        {
+          "two_theta": 89.7047,
+          "relative_intensity": 6.11,
+          "hkl": "7 3 1",
+          "meaning": "Supporting reflection for Fe3O4-magnetite."
+        }
+      ]
+    },
+    {
+      "phase_id": "au_fcc",
+      "name": "Gold",
+      "formula": "Au",
+      "category": "metal contamination",
+      "notes": "FCC gold metal reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 38.2261,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Gold."
+        },
+        {
+          "two_theta": 44.4305,
+          "relative_intensity": 49.38,
+          "hkl": "2 0 0",
+          "meaning": "Strong supporting reflection for Gold."
+        },
+        {
+          "two_theta": 64.6466,
+          "relative_intensity": 32.8,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Gold."
+        },
+        {
+          "two_theta": 77.6563,
+          "relative_intensity": 39.67,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Gold."
+        },
+        {
+          "two_theta": 81.819,
+          "relative_intensity": 11.7,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for Gold."
+        }
+      ]
+    },
+    {
+      "phase_id": "fe_alpha_bcc",
+      "name": "Iron-alpha",
+      "formula": "Fe",
+      "category": "metal contamination",
+      "notes": "BCC alpha-iron or steel contamination reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 44.7178,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 0",
+          "meaning": "Primary identification peak for Iron-alpha."
+        },
+        {
+          "two_theta": 65.092,
+          "relative_intensity": 14.69,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for Iron-alpha."
+        },
+        {
+          "two_theta": 82.4296,
+          "relative_intensity": 28.5,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for Iron-alpha."
+        }
+      ]
+    },
+    {
+      "phase_id": "kcl_sylvite",
+      "name": "KCl-sylvite",
+      "formula": "KCl",
+      "category": "salt impurity",
+      "notes": "Sylvite-like salt contamination reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 28.3739,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for KCl-sylvite."
+        },
+        {
+          "two_theta": 40.5596,
+          "relative_intensity": 67.44,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for KCl-sylvite."
+        },
+        {
+          "two_theta": 50.2384,
+          "relative_intensity": 22.17,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for KCl-sylvite."
+        },
+        {
+          "two_theta": 58.7039,
+          "relative_intensity": 9.84,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for KCl-sylvite."
+        },
+        {
+          "two_theta": 66.464,
+          "relative_intensity": 26.1,
+          "hkl": "4 2 0",
+          "meaning": "Supporting reflection for KCl-sylvite."
+        },
+        {
+          "two_theta": 73.7881,
+          "relative_intensity": 18.85,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for KCl-sylvite."
+        },
+        {
+          "two_theta": 87.7694,
+          "relative_intensity": 6.06,
+          "hkl": "4 4 0",
+          "meaning": "Supporting reflection for KCl-sylvite."
+        }
+      ]
+    },
+    {
+      "phase_id": "lif_rocksalt",
+      "name": "LiF",
+      "formula": "LiF",
+      "category": "salt impurity",
+      "notes": "Useful for fluoride precursor or byproduct screening.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 38.7394,
+          "relative_intensity": 74.85,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for LiF."
+        },
+        {
+          "two_theta": 45.0356,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for LiF."
+        },
+        {
+          "two_theta": 65.5856,
+          "relative_intensity": 50.4,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for LiF."
+        },
+        {
+          "two_theta": 78.8526,
+          "relative_intensity": 12.27,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for LiF."
+        },
+        {
+          "two_theta": 83.1079,
+          "relative_intensity": 14.13,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for LiF."
+        }
+      ]
+    },
+    {
+      "phase_id": "limn2o4_spinel",
+      "name": "LiMn2O4-spinel",
+      "formula": "LiMn2O4",
+      "category": "battery active material",
+      "notes": "Spinel lithium manganese oxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 30.6624,
+          "relative_intensity": 100.0,
+          "hkl": "2 2 0",
+          "meaning": "Primary identification peak for LiMn2O4-spinel."
+        },
+        {
+          "two_theta": 43.9146,
+          "relative_intensity": 12.87,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for LiMn2O4-spinel."
+        },
+        {
+          "two_theta": 54.5099,
+          "relative_intensity": 28.01,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for LiMn2O4-spinel."
+        },
+        {
+          "two_theta": 63.8483,
+          "relative_intensity": 9.27,
+          "hkl": "4 4 0",
+          "meaning": "Supporting reflection for LiMn2O4-spinel."
+        },
+        {
+          "two_theta": 72.4861,
+          "relative_intensity": 9.36,
+          "hkl": "6 2 0",
+          "meaning": "Supporting reflection for LiMn2O4-spinel."
+        },
+        {
+          "two_theta": 88.7789,
+          "relative_intensity": 9.66,
+          "hkl": "6 4 2",
+          "meaning": "Supporting reflection for LiMn2O4-spinel."
+        }
+      ]
+    },
+    {
+      "phase_id": "linio2_layered",
+      "name": "LiNiO2-layered",
+      "formula": "LiNiO2",
+      "category": "battery active material",
+      "notes": "Layered O3-type lithium nickel oxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.7471,
+          "relative_intensity": 92.74,
+          "hkl": "0 0 0 3",
+          "meaning": "Primary identification peak for LiNiO2-layered."
+        },
+        {
+          "two_theta": 36.5795,
+          "relative_intensity": 67.11,
+          "hkl": "1 0 -1 1",
+          "meaning": "Strong supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 38.0209,
+          "relative_intensity": 8.17,
+          "hkl": "0 0 0 6",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 38.2473,
+          "relative_intensity": 22.2,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 44.3889,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 4",
+          "meaning": "Primary identification peak for LiNiO2-layered."
+        },
+        {
+          "two_theta": 48.5815,
+          "relative_intensity": 34.88,
+          "hkl": "1 0 -1 5",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 58.4987,
+          "relative_intensity": 7.36,
+          "hkl": "0 0 0 9",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 58.6625,
+          "relative_intensity": 9.77,
+          "hkl": "1 0 -1 7",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 64.4273,
+          "relative_intensity": 26.77,
+          "hkl": "1 0 -1 8",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 64.7368,
+          "relative_intensity": 27.85,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 68.0546,
+          "relative_intensity": 15.32,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 76.7142,
+          "relative_intensity": 6.48,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 77.6101,
+          "relative_intensity": 7.36,
+          "hkl": "2 -1 -1 6",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 81.872,
+          "relative_intensity": 12.74,
+          "hkl": "2 0 -2 4",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        },
+        {
+          "two_theta": 84.9324,
+          "relative_intensity": 5.82,
+          "hkl": "2 0 -2 5",
+          "meaning": "Supporting reflection for LiNiO2-layered."
+        }
+      ]
+    },
+    {
+      "phase_id": "mg_hcp",
+      "name": "Magnesium",
+      "formula": "Mg",
+      "category": "metal contamination",
+      "notes": "Hexagonal magnesium metal reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 32.2104,
+          "relative_intensity": 23.9,
+          "hkl": "1 0 -1 0",
+          "meaning": "Supporting reflection for Magnesium."
+        },
+        {
+          "two_theta": 34.4208,
+          "relative_intensity": 26.52,
+          "hkl": "0 0 0 2",
+          "meaning": "Supporting reflection for Magnesium."
+        },
+        {
+          "two_theta": 36.6474,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for Magnesium."
+        },
+        {
+          "two_theta": 47.8553,
+          "relative_intensity": 15.15,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for Magnesium."
+        },
+        {
+          "two_theta": 57.4327,
+          "relative_intensity": 17.11,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for Magnesium."
+        },
+        {
+          "two_theta": 63.119,
+          "relative_intensity": 18.96,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for Magnesium."
+        },
+        {
+          "two_theta": 68.7033,
+          "relative_intensity": 19.25,
+          "hkl": "2 -1 -1 2",
+          "meaning": "Supporting reflection for Magnesium."
+        },
+        {
+          "two_theta": 70.0857,
+          "relative_intensity": 13.55,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for Magnesium."
+        }
+      ]
+    },
+    {
+      "phase_id": "mgoh2_brucite",
+      "name": "Mg(OH)2-brucite",
+      "formula": "Mg(OH)2",
+      "category": "hydroxide impurity",
+      "notes": "Layered brucite magnesium hydroxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.6056,
+          "relative_intensity": 50.4,
+          "hkl": "0 0 0 1",
+          "meaning": "Strong supporting reflection for Mg(OH)2-brucite."
+        },
+        {
+          "two_theta": 38.028,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for Mg(OH)2-brucite."
+        },
+        {
+          "two_theta": 50.8819,
+          "relative_intensity": 44.39,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for Mg(OH)2-brucite."
+        },
+        {
+          "two_theta": 58.6732,
+          "relative_intensity": 27.15,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for Mg(OH)2-brucite."
+        },
+        {
+          "two_theta": 62.1178,
+          "relative_intensity": 11.15,
+          "hkl": "2 -1 -1 1",
+          "meaning": "Supporting reflection for Mg(OH)2-brucite."
+        },
+        {
+          "two_theta": 68.3087,
+          "relative_intensity": 14.46,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for Mg(OH)2-brucite."
+        },
+        {
+          "two_theta": 72.0837,
+          "relative_intensity": 10.34,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for Mg(OH)2-brucite."
+        },
+        {
+          "two_theta": 81.3244,
+          "relative_intensity": 9.06,
+          "hkl": "2 0 -2 2",
+          "meaning": "Supporting reflection for Mg(OH)2-brucite."
+        }
+      ]
+    },
+    {
+      "phase_id": "mgo_periclase",
+      "name": "MgO",
+      "formula": "MgO",
+      "category": "oxide impurity",
+      "notes": "Periclase magnesium oxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 36.9743,
+          "relative_intensity": 10.41,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for MgO."
+        },
+        {
+          "two_theta": 42.9562,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for MgO."
+        },
+        {
+          "two_theta": 62.3707,
+          "relative_intensity": 55.85,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for MgO."
+        },
+        {
+          "two_theta": 74.7723,
+          "relative_intensity": 7.23,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for MgO."
+        },
+        {
+          "two_theta": 78.7189,
+          "relative_intensity": 16.81,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for MgO."
+        }
+      ]
+    },
+    {
+      "phase_id": "mno_rocksalt",
+      "name": "MnO",
+      "formula": "MnO",
+      "category": "oxide impurity",
+      "notes": "Rock-salt manganese oxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 34.9631,
+          "relative_intensity": 61.71,
+          "hkl": "1 1 1",
+          "meaning": "Strong supporting reflection for MnO."
+        },
+        {
+          "two_theta": 40.5921,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for MnO."
+        },
+        {
+          "two_theta": 58.7534,
+          "relative_intensity": 57.79,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for MnO."
+        },
+        {
+          "two_theta": 70.2301,
+          "relative_intensity": 23.85,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for MnO."
+        },
+        {
+          "two_theta": 73.8541,
+          "relative_intensity": 17.63,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for MnO."
+        },
+        {
+          "two_theta": 87.854,
+          "relative_intensity": 8.04,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for MnO."
+        }
+      ]
+    },
+    {
+      "phase_id": "mno2_beta",
+      "name": "MnO2-beta",
+      "formula": "MnO2",
+      "category": "oxide impurity",
+      "notes": "Rutile-type beta-MnO2 reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 28.7061,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 0",
+          "meaning": "Primary identification peak for MnO2-beta."
+        },
+        {
+          "two_theta": 37.3879,
+          "relative_intensity": 53.48,
+          "hkl": "1 0 1",
+          "meaning": "Strong supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 41.0453,
+          "relative_intensity": 9.86,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 42.8539,
+          "relative_intensity": 13.78,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 56.7198,
+          "relative_intensity": 57.36,
+          "hkl": "2 1 1",
+          "meaning": "Strong supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 59.4439,
+          "relative_intensity": 16.1,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 64.9139,
+          "relative_intensity": 7.87,
+          "hkl": "0 0 2",
+          "meaning": "Supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 67.3266,
+          "relative_intensity": 9.34,
+          "hkl": "3 1 0",
+          "meaning": "Supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 72.3667,
+          "relative_intensity": 19.68,
+          "hkl": "3 0 1",
+          "meaning": "Supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 72.4778,
+          "relative_intensity": 11.06,
+          "hkl": "1 1 2",
+          "meaning": "Supporting reflection for MnO2-beta."
+        },
+        {
+          "two_theta": 86.7258,
+          "relative_intensity": 6.02,
+          "hkl": "3 2 1",
+          "meaning": "Supporting reflection for MnO2-beta."
+        }
+      ]
+    },
+    {
+      "phase_id": "mo_bcc",
+      "name": "Molybdenum",
+      "formula": "Mo",
+      "category": "holder or metal contamination",
+      "notes": "Molybdenum holder or furnace part reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 40.5394,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 0",
+          "meaning": "Primary identification peak for Molybdenum."
+        },
+        {
+          "two_theta": 58.6732,
+          "relative_intensity": 16.2,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for Molybdenum."
+        },
+        {
+          "two_theta": 73.7471,
+          "relative_intensity": 32.99,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for Molybdenum."
+        },
+        {
+          "two_theta": 87.7169,
+          "relative_intensity": 10.98,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Molybdenum."
+        }
+      ]
+    },
+    {
+      "phase_id": "nacl_halite",
+      "name": "NaCl-halite",
+      "formula": "NaCl",
+      "category": "salt impurity",
+      "notes": "Halite-like salt contamination reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 27.3897,
+          "relative_intensity": 8.08,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for NaCl-halite."
+        },
+        {
+          "two_theta": 31.7305,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "meaning": "Primary identification peak for NaCl-halite."
+        },
+        {
+          "two_theta": 45.4877,
+          "relative_intensity": 65.63,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for NaCl-halite."
+        },
+        {
+          "two_theta": 56.5236,
+          "relative_intensity": 21.22,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for NaCl-halite."
+        },
+        {
+          "two_theta": 66.2889,
+          "relative_intensity": 9.32,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for NaCl-halite."
+        },
+        {
+          "two_theta": 75.3652,
+          "relative_intensity": 24.75,
+          "hkl": "4 2 0",
+          "meaning": "Supporting reflection for NaCl-halite."
+        },
+        {
+          "two_theta": 84.0772,
+          "relative_intensity": 18.23,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for NaCl-halite."
+        }
+      ]
+    },
+    {
+      "phase_id": "nca_layered",
+      "name": "NCA-layered",
+      "formula": "LiNi0.8Co0.15Al0.05O2",
+      "category": "battery cathode",
+      "notes": "Approximate layered NCA cathode reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.7471,
+          "relative_intensity": 90.38,
+          "hkl": "0 0 0 3",
+          "meaning": "Primary identification peak for NCA-layered."
+        },
+        {
+          "two_theta": 36.7719,
+          "relative_intensity": 64.93,
+          "hkl": "1 0 -1 1",
+          "meaning": "Strong supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 38.0209,
+          "relative_intensity": 7.67,
+          "hkl": "0 0 0 6",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 38.4326,
+          "relative_intensity": 20.48,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 44.553,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 4",
+          "meaning": "Primary identification peak for NCA-layered."
+        },
+        {
+          "two_theta": 48.7345,
+          "relative_intensity": 34.13,
+          "hkl": "1 0 -1 5",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 58.4987,
+          "relative_intensity": 7.32,
+          "hkl": "0 0 0 9",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 58.797,
+          "relative_intensity": 9.32,
+          "hkl": "1 0 -1 7",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 64.5547,
+          "relative_intensity": 26.83,
+          "hkl": "1 0 -1 8",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 65.1175,
+          "relative_intensity": 27.57,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 68.4258,
+          "relative_intensity": 14.65,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 77.1862,
+          "relative_intensity": 6.24,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 77.9629,
+          "relative_intensity": 6.96,
+          "hkl": "2 -1 -1 6",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 82.3361,
+          "relative_intensity": 12.65,
+          "hkl": "2 0 -2 4",
+          "meaning": "Supporting reflection for NCA-layered."
+        },
+        {
+          "two_theta": 85.3938,
+          "relative_intensity": 5.67,
+          "hkl": "2 0 -2 5",
+          "meaning": "Supporting reflection for NCA-layered."
+        }
+      ]
+    },
+    {
+      "phase_id": "ncm111_layered",
+      "name": "NCM111-layered",
+      "formula": "LiNi0.33Co0.33Mn0.33O2",
+      "category": "battery cathode",
+      "notes": "Approximate layered NCM111 cathode reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.7471,
+          "relative_intensity": 89.65,
+          "hkl": "0 0 0 3",
+          "meaning": "Primary identification peak for NCM111-layered."
+        },
+        {
+          "two_theta": 36.8754,
+          "relative_intensity": 63.52,
+          "hkl": "1 0 -1 1",
+          "meaning": "Strong supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 38.0209,
+          "relative_intensity": 7.28,
+          "hkl": "0 0 0 6",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 38.5323,
+          "relative_intensity": 19.22,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 44.6413,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 4",
+          "meaning": "Primary identification peak for NCM111-layered."
+        },
+        {
+          "two_theta": 48.817,
+          "relative_intensity": 33.41,
+          "hkl": "1 0 -1 5",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 58.4987,
+          "relative_intensity": 7.2,
+          "hkl": "0 0 0 9",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 58.8695,
+          "relative_intensity": 8.84,
+          "hkl": "1 0 -1 7",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 64.6233,
+          "relative_intensity": 26.66,
+          "hkl": "1 0 -1 8",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 65.3225,
+          "relative_intensity": 27.23,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 68.6258,
+          "relative_intensity": 13.93,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 77.4406,
+          "relative_intensity": 5.98,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 78.1532,
+          "relative_intensity": 6.51,
+          "hkl": "2 -1 -1 6",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 82.5865,
+          "relative_intensity": 12.47,
+          "hkl": "2 0 -2 4",
+          "meaning": "Supporting reflection for NCM111-layered."
+        },
+        {
+          "two_theta": 85.6427,
+          "relative_intensity": 5.47,
+          "hkl": "2 0 -2 5",
+          "meaning": "Supporting reflection for NCM111-layered."
+        }
+      ]
+    },
+    {
+      "phase_id": "ncm523_layered",
+      "name": "NCM523-layered",
+      "formula": "LiNi0.5Co0.2Mn0.3O2",
+      "category": "battery cathode",
+      "notes": "Approximate layered NCM523 cathode reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.7205,
+          "relative_intensity": 90.15,
+          "hkl": "0 0 0 3",
+          "meaning": "Primary identification peak for NCM523-layered."
+        },
+        {
+          "two_theta": 36.7832,
+          "relative_intensity": 64.11,
+          "hkl": "1 0 -1 1",
+          "meaning": "Strong supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 37.9654,
+          "relative_intensity": 7.43,
+          "hkl": "0 0 0 6",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 38.4389,
+          "relative_intensity": 19.72,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 44.5423,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 4",
+          "meaning": "Primary identification peak for NCM523-layered."
+        },
+        {
+          "two_theta": 48.7132,
+          "relative_intensity": 33.68,
+          "hkl": "1 0 -1 5",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 58.4085,
+          "relative_intensity": 7.24,
+          "hkl": "0 0 0 9",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 58.7516,
+          "relative_intensity": 9.01,
+          "hkl": "1 0 -1 7",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 64.4959,
+          "relative_intensity": 26.71,
+          "hkl": "1 0 -1 8",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 65.143,
+          "relative_intensity": 27.34,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 68.4416,
+          "relative_intensity": 14.18,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 77.2169,
+          "relative_intensity": 6.06,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 77.9517,
+          "relative_intensity": 6.66,
+          "hkl": "2 -1 -1 6",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 82.352,
+          "relative_intensity": 12.52,
+          "hkl": "2 0 -2 4",
+          "meaning": "Supporting reflection for NCM523-layered."
+        },
+        {
+          "two_theta": 85.4009,
+          "relative_intensity": 5.53,
+          "hkl": "2 0 -2 5",
+          "meaning": "Supporting reflection for NCM523-layered."
+        }
+      ]
+    },
+    {
+      "phase_id": "ncm622_layered",
+      "name": "NCM622-layered",
+      "formula": "LiNi0.6Co0.2Mn0.2O2",
+      "category": "battery cathode",
+      "notes": "Approximate layered NCM622 cathode reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.7072,
+          "relative_intensity": 91.18,
+          "hkl": "0 0 0 3",
+          "meaning": "Primary identification peak for NCM622-layered."
+        },
+        {
+          "two_theta": 36.7567,
+          "relative_intensity": 64.83,
+          "hkl": "1 0 -1 1",
+          "meaning": "Strong supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 37.9377,
+          "relative_intensity": 7.67,
+          "hkl": "0 0 0 6",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 38.411,
+          "relative_intensity": 20.38,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 44.5095,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 4",
+          "meaning": "Primary identification peak for NCM622-layered."
+        },
+        {
+          "two_theta": 48.6769,
+          "relative_intensity": 34.04,
+          "hkl": "1 0 -1 5",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 58.3634,
+          "relative_intensity": 7.31,
+          "hkl": "0 0 0 9",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 58.7064,
+          "relative_intensity": 9.24,
+          "hkl": "1 0 -1 7",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 64.4452,
+          "relative_intensity": 26.79,
+          "hkl": "1 0 -1 8",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 65.092,
+          "relative_intensity": 27.41,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 68.3872,
+          "relative_intensity": 14.47,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 77.1531,
+          "relative_intensity": 6.16,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 77.8869,
+          "relative_intensity": 6.84,
+          "hkl": "2 -1 -1 6",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 82.282,
+          "relative_intensity": 12.56,
+          "hkl": "2 0 -2 4",
+          "meaning": "Supporting reflection for NCM622-layered."
+        },
+        {
+          "two_theta": 85.3271,
+          "relative_intensity": 5.61,
+          "hkl": "2 0 -2 5",
+          "meaning": "Supporting reflection for NCM622-layered."
+        }
+      ]
+    },
+    {
+      "phase_id": "ncm811_layered",
+      "name": "NCM811-layered",
+      "formula": "LiNi0.8Co0.1Mn0.1O2",
+      "category": "battery cathode",
+      "notes": "Approximate layered NCM811 cathode reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 18.7338,
+          "relative_intensity": 92.16,
+          "hkl": "0 0 0 3",
+          "meaning": "Primary identification peak for NCM811-layered."
+        },
+        {
+          "two_theta": 36.7067,
+          "relative_intensity": 65.96,
+          "hkl": "1 0 -1 1",
+          "meaning": "Strong supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 37.9931,
+          "relative_intensity": 7.94,
+          "hkl": "0 0 0 6",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 38.3675,
+          "relative_intensity": 21.3,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 44.4872,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 4",
+          "meaning": "Primary identification peak for NCM811-layered."
+        },
+        {
+          "two_theta": 48.6675,
+          "relative_intensity": 34.47,
+          "hkl": "1 0 -1 5",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 58.4535,
+          "relative_intensity": 7.35,
+          "hkl": "0 0 0 9",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 58.7247,
+          "relative_intensity": 9.51,
+          "hkl": "1 0 -1 7",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 64.4783,
+          "relative_intensity": 26.79,
+          "hkl": "1 0 -1 8",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 64.9901,
+          "relative_intensity": 27.59,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 68.2969,
+          "relative_intensity": 14.88,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 77.0277,
+          "relative_intensity": 6.32,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 77.8273,
+          "relative_intensity": 7.1,
+          "hkl": "2 -1 -1 6",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 82.173,
+          "relative_intensity": 12.64,
+          "hkl": "2 0 -2 4",
+          "meaning": "Supporting reflection for NCM811-layered."
+        },
+        {
+          "two_theta": 85.2273,
+          "relative_intensity": 5.71,
+          "hkl": "2 0 -2 5",
+          "meaning": "Supporting reflection for NCM811-layered."
+        }
+      ]
+    },
+    {
+      "phase_id": "nioh2_beta",
+      "name": "Ni(OH)2-beta",
+      "formula": "Ni(OH)2",
+      "category": "hydroxide impurity",
+      "notes": "Beta nickel hydroxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 19.2745,
+          "relative_intensity": 79.79,
+          "hkl": "0 0 0 1",
+          "meaning": "Strong supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 33.0898,
+          "relative_intensity": 32.88,
+          "hkl": "1 0 -1 0",
+          "meaning": "Supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 38.5777,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 52.1491,
+          "relative_intensity": 48.45,
+          "hkl": "1 0 -1 2",
+          "meaning": "Strong supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 59.1063,
+          "relative_intensity": 23.01,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 62.7809,
+          "relative_intensity": 18.05,
+          "hkl": "2 -1 -1 1",
+          "meaning": "Supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 70.5278,
+          "relative_intensity": 14.48,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 72.8299,
+          "relative_intensity": 12.38,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 82.7006,
+          "relative_intensity": 10.77,
+          "hkl": "2 0 -2 2",
+          "meaning": "Supporting reflection for Ni(OH)2-beta."
+        },
+        {
+          "two_theta": 89.4854,
+          "relative_intensity": 5.58,
+          "hkl": "2 -1 -1 3",
+          "meaning": "Supporting reflection for Ni(OH)2-beta."
+        }
+      ]
+    },
+    {
+      "phase_id": "ni_fcc",
+      "name": "Nickel",
+      "formula": "Ni",
+      "category": "metal contamination",
+      "notes": "FCC nickel metal reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 44.5321,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Nickel."
+        },
+        {
+          "two_theta": 51.8922,
+          "relative_intensity": 46.38,
+          "hkl": "2 0 0",
+          "meaning": "Strong supporting reflection for Nickel."
+        },
+        {
+          "two_theta": 76.4505,
+          "relative_intensity": 26.68,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Nickel."
+        }
+      ]
+    },
+    {
+      "phase_id": "pt_fcc",
+      "name": "Platinum",
+      "formula": "Pt",
+      "category": "metal contamination",
+      "notes": "FCC platinum metal reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 39.7883,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Platinum."
+        },
+        {
+          "two_theta": 46.2733,
+          "relative_intensity": 49.11,
+          "hkl": "2 0 0",
+          "meaning": "Strong supporting reflection for Platinum."
+        },
+        {
+          "two_theta": 67.5152,
+          "relative_intensity": 32.26,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Platinum."
+        },
+        {
+          "two_theta": 81.3237,
+          "relative_intensity": 39.1,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Platinum."
+        },
+        {
+          "two_theta": 85.7759,
+          "relative_intensity": 11.61,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for Platinum."
+        }
+      ]
+    },
+    {
+      "phase_id": "sic_3c",
+      "name": "SiC-3C",
+      "formula": "SiC",
+      "category": "substrate or ceramic",
+      "notes": "Cubic silicon carbide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 35.6708,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for SiC-3C."
+        },
+        {
+          "two_theta": 41.4234,
+          "relative_intensity": 17.98,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for SiC-3C."
+        },
+        {
+          "two_theta": 60.021,
+          "relative_intensity": 45.7,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for SiC-3C."
+        },
+        {
+          "two_theta": 71.8163,
+          "relative_intensity": 35.06,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for SiC-3C."
+        },
+        {
+          "two_theta": 75.5506,
+          "relative_intensity": 5.08,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for SiC-3C."
+        }
+      ]
+    },
+    {
+      "phase_id": "ag_fcc",
+      "name": "Silver",
+      "formula": "Ag",
+      "category": "metal contamination",
+      "notes": "FCC silver metal reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 38.1484,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for Silver."
+        },
+        {
+          "two_theta": 44.3389,
+          "relative_intensity": 48.13,
+          "hkl": "2 0 0",
+          "meaning": "Strong supporting reflection for Silver."
+        },
+        {
+          "two_theta": 64.5047,
+          "relative_intensity": 29.65,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Silver."
+        },
+        {
+          "two_theta": 77.4759,
+          "relative_intensity": 34.62,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for Silver."
+        },
+        {
+          "two_theta": 81.6248,
+          "relative_intensity": 10.11,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for Silver."
+        }
+      ]
+    },
+    {
+      "phase_id": "sno2_cassiterite",
+      "name": "SnO2-cassiterite",
+      "formula": "SnO2",
+      "category": "oxide impurity",
+      "notes": "Cassiterite tin oxide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 26.6067,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 0",
+          "meaning": "Primary identification peak for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 33.8988,
+          "relative_intensity": 82.44,
+          "hkl": "1 0 1",
+          "meaning": "Strong supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 37.982,
+          "relative_intensity": 23.62,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 51.8132,
+          "relative_intensity": 70.03,
+          "hkl": "2 1 1",
+          "meaning": "Strong supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 54.8018,
+          "relative_intensity": 16.89,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 57.8665,
+          "relative_intensity": 8.36,
+          "hkl": "0 0 2",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 61.9327,
+          "relative_intensity": 16.3,
+          "hkl": "3 1 0",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 64.7863,
+          "relative_intensity": 17.1,
+          "hkl": "1 1 2",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 66.0191,
+          "relative_intensity": 21.31,
+          "hkl": "3 0 1",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 71.3312,
+          "relative_intensity": 9.14,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 78.7766,
+          "relative_intensity": 15.14,
+          "hkl": "3 2 1",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 83.7826,
+          "relative_intensity": 10.31,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 87.3109,
+          "relative_intensity": 5.01,
+          "hkl": "3 3 0",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        },
+        {
+          "two_theta": 89.8623,
+          "relative_intensity": 13.56,
+          "hkl": "3 1 2",
+          "meaning": "Supporting reflection for SnO2-cassiterite."
+        }
+      ]
+    },
+    {
+      "phase_id": "ti_hcp",
+      "name": "Titanium-alpha",
+      "formula": "Ti",
+      "category": "metal contamination",
+      "notes": "Alpha titanium metal or substrate reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 35.114,
+          "relative_intensity": 25.0,
+          "hkl": "1 0 -1 0",
+          "meaning": "Supporting reflection for Titanium-alpha."
+        },
+        {
+          "two_theta": 38.437,
+          "relative_intensity": 25.47,
+          "hkl": "0 0 0 2",
+          "meaning": "Supporting reflection for Titanium-alpha."
+        },
+        {
+          "two_theta": 40.1968,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for Titanium-alpha."
+        },
+        {
+          "two_theta": 53.0368,
+          "relative_intensity": 13.69,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for Titanium-alpha."
+        },
+        {
+          "two_theta": 62.9976,
+          "relative_intensity": 15.44,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for Titanium-alpha."
+        },
+        {
+          "two_theta": 70.7059,
+          "relative_intensity": 15.88,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for Titanium-alpha."
+        },
+        {
+          "two_theta": 76.2716,
+          "relative_intensity": 16.72,
+          "hkl": "2 -1 -1 2",
+          "meaning": "Supporting reflection for Titanium-alpha."
+        },
+        {
+          "two_theta": 77.4166,
+          "relative_intensity": 12.0,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for Titanium-alpha."
+        }
+      ]
+    },
+    {
+      "phase_id": "w_bcc",
+      "name": "Tungsten",
+      "formula": "W",
+      "category": "holder or metal contamination",
+      "notes": "Tungsten holder or heating element reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 40.2988,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 0",
+          "meaning": "Primary identification peak for Tungsten."
+        },
+        {
+          "two_theta": 58.3073,
+          "relative_intensity": 17.17,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for Tungsten."
+        },
+        {
+          "two_theta": 73.259,
+          "relative_intensity": 35.11,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for Tungsten."
+        },
+        {
+          "two_theta": 87.0923,
+          "relative_intensity": 11.57,
+          "hkl": "2 2 0",
+          "meaning": "Supporting reflection for Tungsten."
+        }
+      ]
+    },
+    {
+      "phase_id": "zn_hcp",
+      "name": "Zinc",
+      "formula": "Zn",
+      "category": "metal contamination",
+      "notes": "Hexagonal zinc metal reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 36.32,
+          "relative_intensity": 36.74,
+          "hkl": "0 0 0 2",
+          "meaning": "Supporting reflection for Zinc."
+        },
+        {
+          "two_theta": 39.0268,
+          "relative_intensity": 22.5,
+          "hkl": "1 0 -1 0",
+          "meaning": "Supporting reflection for Zinc."
+        },
+        {
+          "two_theta": 43.2574,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for Zinc."
+        },
+        {
+          "two_theta": 54.3682,
+          "relative_intensity": 16.44,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for Zinc."
+        },
+        {
+          "two_theta": 70.1399,
+          "relative_intensity": 21.75,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for Zinc."
+        },
+        {
+          "two_theta": 70.6975,
+          "relative_intensity": 14.15,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for Zinc."
+        },
+        {
+          "two_theta": 82.1675,
+          "relative_intensity": 18.29,
+          "hkl": "2 -1 -1 2",
+          "meaning": "Supporting reflection for Zinc."
+        },
+        {
+          "two_theta": 86.6269,
+          "relative_intensity": 12.04,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for Zinc."
+        }
+      ]
+    },
+    {
+      "phase_id": "zno_wurtzite",
+      "name": "ZnO-wurtzite",
+      "formula": "ZnO",
+      "category": "oxide impurity",
+      "notes": "Wurtzite ZnO reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 31.8032,
+          "relative_intensity": 51.41,
+          "hkl": "1 0 -1 0",
+          "meaning": "Strong supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 34.4549,
+          "relative_intensity": 39.43,
+          "hkl": "0 0 0 2",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 36.2925,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 -1 1",
+          "meaning": "Primary identification peak for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 47.5898,
+          "relative_intensity": 22.86,
+          "hkl": "1 0 -1 2",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 56.6612,
+          "relative_intensity": 34.83,
+          "hkl": "2 -1 -1 0",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 62.9255,
+          "relative_intensity": 32.86,
+          "hkl": "1 0 -1 3",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 66.4561,
+          "relative_intensity": 5.09,
+          "hkl": "2 0 -2 0",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 68.0276,
+          "relative_intensity": 28.78,
+          "hkl": "2 -1 -1 2",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 69.1701,
+          "relative_intensity": 14.77,
+          "hkl": "2 0 -2 1",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        },
+        {
+          "two_theta": 89.7286,
+          "relative_intensity": 11.56,
+          "hkl": "2 0 -2 3",
+          "meaning": "Supporting reflection for ZnO-wurtzite."
+        }
+      ]
+    },
+    {
+      "phase_id": "zns_sphalerite",
+      "name": "ZnS-sphalerite",
+      "formula": "ZnS",
+      "category": "substrate or impurity",
+      "notes": "Cubic sphalerite zinc sulfide reference.",
+      "source_name": "curated-generated",
+      "peaks": [
+        {
+          "two_theta": 28.5837,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for ZnS-sphalerite."
+        },
+        {
+          "two_theta": 33.1238,
+          "relative_intensity": 11.91,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for ZnS-sphalerite."
+        },
+        {
+          "two_theta": 47.5471,
+          "relative_intensity": 60.68,
+          "hkl": "2 2 0",
+          "meaning": "Strong supporting reflection for ZnS-sphalerite."
+        },
+        {
+          "two_theta": 56.4198,
+          "relative_intensity": 40.61,
+          "hkl": "3 1 1",
+          "meaning": "Supporting reflection for ZnS-sphalerite."
+        },
+        {
+          "two_theta": 69.5146,
+          "relative_intensity": 9.07,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for ZnS-sphalerite."
+        },
+        {
+          "two_theta": 76.8155,
+          "relative_intensity": 15.48,
+          "hkl": "3 3 1",
+          "meaning": "Supporting reflection for ZnS-sphalerite."
+        },
+        {
+          "two_theta": 88.5702,
+          "relative_intensity": 19.17,
+          "hkl": "4 2 2",
+          "meaning": "Supporting reflection for ZnS-sphalerite."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "name": "Broad starter reference library",
+    "wavelength_angstrom": 1.5406,
+    "notes": "Approximate Cu Kalpha starter library for broad impurity screening. Replace or extend with CIF-generated references for research-grade work."
+  },
+  "phases": [
+    {
+      "phase_id": "cr2o3_eskolaite",
+      "name": "Cr2O3",
+      "formula": "Cr2O3",
+      "category": "oxide impurity",
+      "notes": "Common chromium oxide impurity candidate.",
+      "peaks": [
+        { "two_theta": 24.50, "relative_intensity": 28.0, "hkl": "012", "meaning": "Characteristic chromium oxide reflection." },
+        { "two_theta": 33.60, "relative_intensity": 74.0, "hkl": "104", "meaning": "Strong Cr2O3 reflection." },
+        { "two_theta": 36.20, "relative_intensity": 100.0, "hkl": "110", "meaning": "Major Cr2O3 identification peak." },
+        { "two_theta": 41.50, "relative_intensity": 40.0, "hkl": "113", "meaning": "Supporting Cr2O3 reflection." },
+        { "two_theta": 50.10, "relative_intensity": 44.0, "hkl": "024", "meaning": "Supporting chromium oxide reflection." },
+        { "two_theta": 54.90, "relative_intensity": 25.0, "hkl": "116", "meaning": "Higher-angle Cr2O3 reflection." },
+        { "two_theta": 63.40, "relative_intensity": 30.0, "hkl": "214", "meaning": "Higher-angle chromium oxide reflection." },
+        { "two_theta": 65.10, "relative_intensity": 18.0, "hkl": "300", "meaning": "Additional Cr2O3 reflection." }
+      ]
+    },
+    {
+      "phase_id": "al2o3_alpha",
+      "name": "Al2O3-alpha",
+      "formula": "Al2O3",
+      "category": "substrate or impurity",
+      "notes": "Corundum alumina. Useful for crucible or substrate related peaks.",
+      "peaks": [
+        { "two_theta": 25.58, "relative_intensity": 76.0, "hkl": "012", "meaning": "Strong corundum reflection." },
+        { "two_theta": 35.15, "relative_intensity": 100.0, "hkl": "104", "meaning": "Major alpha-alumina identification peak." },
+        { "two_theta": 37.78, "relative_intensity": 46.0, "hkl": "110", "meaning": "Supporting alpha-alumina reflection." },
+        { "two_theta": 43.35, "relative_intensity": 62.0, "hkl": "113", "meaning": "Strong alumina framework reflection." },
+        { "two_theta": 52.56, "relative_intensity": 40.0, "hkl": "024", "meaning": "Supporting corundum reflection." },
+        { "two_theta": 57.48, "relative_intensity": 35.0, "hkl": "116", "meaning": "Higher-angle alumina reflection." },
+        { "two_theta": 66.55, "relative_intensity": 28.0, "hkl": "214", "meaning": "High-angle alumina reflection." },
+        { "two_theta": 68.22, "relative_intensity": 18.0, "hkl": "300", "meaning": "Additional alpha-alumina reflection." }
+      ]
+    },
+    {
+      "phase_id": "tio2_anatase",
+      "name": "TiO2-anatase",
+      "formula": "TiO2",
+      "category": "oxide impurity",
+      "notes": "Common oxide reference for anatase titanium dioxide.",
+      "peaks": [
+        { "two_theta": 25.28, "relative_intensity": 100.0, "hkl": "101", "meaning": "Primary anatase identification peak." },
+        { "two_theta": 37.80, "relative_intensity": 36.0, "hkl": "004", "meaning": "Supporting anatase reflection." },
+        { "two_theta": 48.05, "relative_intensity": 48.0, "hkl": "200", "meaning": "Major anatase reflection." },
+        { "two_theta": 53.89, "relative_intensity": 26.0, "hkl": "105", "meaning": "Supporting anatase reflection." },
+        { "two_theta": 55.06, "relative_intensity": 24.0, "hkl": "211", "meaning": "Supporting anatase reflection." },
+        { "two_theta": 62.69, "relative_intensity": 18.0, "hkl": "204", "meaning": "High-angle anatase reflection." },
+        { "two_theta": 68.76, "relative_intensity": 14.0, "hkl": "116", "meaning": "Additional anatase reflection." },
+        { "two_theta": 75.03, "relative_intensity": 12.0, "hkl": "215", "meaning": "Additional high-angle anatase reflection." }
+      ]
+    },
+    {
+      "phase_id": "tio2_rutile",
+      "name": "TiO2-rutile",
+      "formula": "TiO2",
+      "category": "oxide impurity",
+      "notes": "Common oxide reference for rutile titanium dioxide.",
+      "peaks": [
+        { "two_theta": 27.44, "relative_intensity": 100.0, "hkl": "110", "meaning": "Primary rutile identification peak." },
+        { "two_theta": 36.09, "relative_intensity": 48.0, "hkl": "101", "meaning": "Supporting rutile reflection." },
+        { "two_theta": 41.24, "relative_intensity": 28.0, "hkl": "111", "meaning": "Supporting rutile reflection." },
+        { "two_theta": 44.05, "relative_intensity": 20.0, "hkl": "210", "meaning": "Supporting rutile reflection." },
+        { "two_theta": 54.32, "relative_intensity": 30.0, "hkl": "211", "meaning": "Higher-angle rutile reflection." },
+        { "two_theta": 56.64, "relative_intensity": 24.0, "hkl": "220", "meaning": "Higher-angle rutile reflection." },
+        { "two_theta": 62.76, "relative_intensity": 18.0, "hkl": "002", "meaning": "High-angle rutile reflection." },
+        { "two_theta": 69.00, "relative_intensity": 14.0, "hkl": "301", "meaning": "Additional rutile reflection." }
+      ]
+    },
+    {
+      "phase_id": "fe2o3_hematite",
+      "name": "Fe2O3-hematite",
+      "formula": "Fe2O3",
+      "category": "oxide impurity",
+      "notes": "Useful for iron oxide contamination screening.",
+      "peaks": [
+        { "two_theta": 24.15, "relative_intensity": 30.0, "hkl": "012", "meaning": "Characteristic hematite reflection." },
+        { "two_theta": 33.15, "relative_intensity": 100.0, "hkl": "104", "meaning": "Major hematite identification peak." },
+        { "two_theta": 35.61, "relative_intensity": 74.0, "hkl": "110", "meaning": "Strong hematite reflection." },
+        { "two_theta": 40.86, "relative_intensity": 28.0, "hkl": "113", "meaning": "Supporting hematite reflection." },
+        { "two_theta": 49.47, "relative_intensity": 36.0, "hkl": "024", "meaning": "Supporting hematite reflection." },
+        { "two_theta": 54.09, "relative_intensity": 32.0, "hkl": "116", "meaning": "Higher-angle hematite reflection." },
+        { "two_theta": 57.58, "relative_intensity": 22.0, "hkl": "018", "meaning": "Higher-angle hematite reflection." },
+        { "two_theta": 62.45, "relative_intensity": 24.0, "hkl": "214", "meaning": "High-angle hematite reflection." }
+      ]
+    },
+    {
+      "phase_id": "co3o4_spinel",
+      "name": "Co3O4",
+      "formula": "Co3O4",
+      "category": "oxide impurity",
+      "notes": "Spinel cobalt oxide reference.",
+      "peaks": [
+        { "two_theta": 19.00, "relative_intensity": 24.0, "hkl": "111", "meaning": "Low-angle spinel reflection." },
+        { "two_theta": 31.27, "relative_intensity": 55.0, "hkl": "220", "meaning": "Major Co3O4 reflection." },
+        { "two_theta": 36.85, "relative_intensity": 100.0, "hkl": "311", "meaning": "Primary Co3O4 identification peak." },
+        { "two_theta": 38.54, "relative_intensity": 32.0, "hkl": "222", "meaning": "Supporting spinel reflection." },
+        { "two_theta": 44.81, "relative_intensity": 42.0, "hkl": "400", "meaning": "Strong Co3O4 reflection." },
+        { "two_theta": 55.66, "relative_intensity": 26.0, "hkl": "422", "meaning": "Higher-angle Co3O4 reflection." },
+        { "two_theta": 59.35, "relative_intensity": 28.0, "hkl": "511", "meaning": "Higher-angle Co3O4 reflection." },
+        { "two_theta": 65.23, "relative_intensity": 20.0, "hkl": "440", "meaning": "High-angle spinel reflection." }
+      ]
+    },
+    {
+      "phase_id": "nio_bunsenite",
+      "name": "NiO",
+      "formula": "NiO",
+      "category": "oxide impurity",
+      "notes": "Cubic nickel oxide reference.",
+      "peaks": [
+        { "two_theta": 37.25, "relative_intensity": 100.0, "hkl": "111", "meaning": "Primary NiO identification peak." },
+        { "two_theta": 43.29, "relative_intensity": 85.0, "hkl": "200", "meaning": "Strong NiO reflection." },
+        { "two_theta": 62.87, "relative_intensity": 52.0, "hkl": "220", "meaning": "Supporting NiO reflection." },
+        { "two_theta": 75.41, "relative_intensity": 32.0, "hkl": "311", "meaning": "Higher-angle NiO reflection." },
+        { "two_theta": 79.41, "relative_intensity": 18.0, "hkl": "222", "meaning": "Additional NiO reflection." }
+      ]
+    },
+    {
+      "phase_id": "li2co3",
+      "name": "Li2CO3",
+      "formula": "Li2CO3",
+      "category": "carbonate impurity",
+      "notes": "Useful for air-exposure or precursor-related carbonate screening.",
+      "peaks": [
+        { "two_theta": 21.55, "relative_intensity": 26.0, "hkl": null, "meaning": "Characteristic lithium carbonate reflection." },
+        { "two_theta": 30.55, "relative_intensity": 100.0, "hkl": null, "meaning": "Major Li2CO3 reflection." },
+        { "two_theta": 31.72, "relative_intensity": 62.0, "hkl": null, "meaning": "Supporting lithium carbonate reflection." },
+        { "two_theta": 36.02, "relative_intensity": 32.0, "hkl": null, "meaning": "Supporting Li2CO3 reflection." },
+        { "two_theta": 37.82, "relative_intensity": 24.0, "hkl": null, "meaning": "Supporting Li2CO3 reflection." },
+        { "two_theta": 43.55, "relative_intensity": 18.0, "hkl": null, "meaning": "Higher-angle lithium carbonate reflection." }
+      ]
+    },
+    {
+      "phase_id": "copper_fcc",
+      "name": "Copper",
+      "formula": "Cu",
+      "category": "current collector or holder",
+      "notes": "Useful for Cu foil or instrument-related contamination.",
+      "peaks": [
+        { "two_theta": 43.30, "relative_intensity": 100.0, "hkl": "111", "meaning": "Primary FCC copper reflection." },
+        { "two_theta": 50.43, "relative_intensity": 46.0, "hkl": "200", "meaning": "Supporting copper reflection." },
+        { "two_theta": 74.13, "relative_intensity": 26.0, "hkl": "220", "meaning": "Higher-angle copper reflection." },
+        { "two_theta": 89.91, "relative_intensity": 12.0, "hkl": "311", "meaning": "Additional copper reflection." }
+      ]
+    },
+    {
+      "phase_id": "aluminum_fcc",
+      "name": "Aluminum",
+      "formula": "Al",
+      "category": "current collector or holder",
+      "notes": "Useful for Al foil or stage-related reflections.",
+      "peaks": [
+        { "two_theta": 38.47, "relative_intensity": 100.0, "hkl": "111", "meaning": "Primary FCC aluminum reflection." },
+        { "two_theta": 44.74, "relative_intensity": 48.0, "hkl": "200", "meaning": "Supporting aluminum reflection." },
+        { "two_theta": 65.13, "relative_intensity": 30.0, "hkl": "220", "meaning": "Higher-angle aluminum reflection." },
+        { "two_theta": 78.22, "relative_intensity": 18.0, "hkl": "311", "meaning": "Additional aluminum reflection." }
+      ]
+    }
+  ]
+}

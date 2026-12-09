@@ -1,0 +1,29 @@
+# Monochrome instrument chrome: every UI control is neutral zinc/obsidian so that colour is
+# reserved for scientific data only (measured curve, phase roles, confidence dots).
+[theme]
+base = "light"
+primaryColor = "#18181B"
+backgroundColor = "#FAFAFA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#09090B"
+borderColor = "#E4E4E7"
+showWidgetBorder = true
+dataframeBorderColor = "#E4E4E7"
+dataframeHeaderBackgroundColor = "#FAFAFA"
+baseRadius = "8px"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F5"
+borderColor = "#E4E4E7"
+
+[client]
+# Hide developer-only toolbar entries (Deploy, Rerun, Settings) natively; CSS is a second guard.
+toolbarMode = "minimal"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
