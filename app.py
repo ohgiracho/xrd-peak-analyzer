@@ -19,6 +19,16 @@ from xrd_analyzer.analysis import run_analysis_from_text
 from xrd_analyzer.battery_metrics import compare_reports
 from xrd_analyzer.models import AnalysisReport
 from xrd_analyzer.paths import default_reference_path
+from xrd_analyzer.periodic_table import (
+    FILTERABLE_ELEMENTS,
+    MODE_ALLOWED,
+    MODE_EXCLUDED,
+    MODE_REQUIRED,
+    open_periodic_table_dialog,
+    seed_dialog_state,
+    summarize_element_selection,
+    widget_keys as element_widget_keys,
+)
 from xrd_analyzer.reference_db import JADE_EXPORT_FILENAME
 from xrd_analyzer.reporting import format_report
 from xrd_analyzer.view_model import build_dashboard_view_model, export_html_report, export_peaks_csv
@@ -46,6 +56,7 @@ from xrd_analyzer.web_i18n import (
 from xrd_analyzer.web_styles import (
     COBALT,
     badge_html,
+    element_summary_html,
     inject_custom_css,
     masthead_html,
     meta_strip_html,
@@ -66,8 +77,6 @@ SRC_DEMO = "demo"
 SRC_UPLOAD = "upload"
 CMP_DEMO = "demo"
 CMP_UPLOAD = "upload"
-SCOPE_CURATED = "curated"
-SCOPE_FULL = "full"
 
 DEMO_FILES: dict[str, str] = {
     "NCM622 Pristine": "demo_ncm622_pristine.txt",
@@ -78,8 +87,6 @@ DEMO_FILES: dict[str, str] = {
 }
 COMPARE_DEMO = ("NCM622 Pristine", "NCM622 Cycled")
 UPLOAD_TYPES = ["txt", "xy", "csv", "dat"]
-
-FULL_DB_FILES = ("reference_library.amcsd_amc.json", "reference_library.rruff_dif.json")
 
 ELEMENT_PRESETS: dict[str, list[str] | None] = {
     "all": [],
@@ -93,13 +100,16 @@ ELEMENT_PRESETS: dict[str, list[str] | None] = {
     "lfp": ["Li", "Fe", "P", "O"],
     "custom": None,
 }
-ELEMENTS = [
-    "H", "Li", "Be", "B", "C", "N", "O", "F", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "K", "Ca",
-    "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br",
-    "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I",
-    "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Yb", "Lu",
-    "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Th", "U",
-]
+# Single source of truth shared with the periodic-table dialog (same order as before).
+ELEMENTS = list(FILTERABLE_ELEMENTS)
+
+# Known substrate / carbon reflections (Cu Kα 2θ) offered as 1-click peak masks.
+MASK_PRESETS: dict[str, tuple[float, ...]] = {
+    "carbon": (26.5,),
+    "al": (38.5, 44.7),
+    "cu": (43.3, 50.4),
+}
+MASK_CHIP_LIMIT = 24
 
 SCREENING_PRESETS: dict[str, dict[str, float]] = {
     "balanced": dict(tolerance=0.25, min_rel=5.0, min_prom=3.0, min_sep=0.25, max_peaks=30, top=5),
@@ -128,12 +138,8 @@ def decode_upload(raw: bytes) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
-def full_db_available() -> bool:
-    return any((REFERENCE_PATH / name).exists() for name in FULL_DB_FILES)
-
-
 @st.cache_data(show_spinner=False, max_entries=48)
-def cached_analysis(text: str, source_name: str, params: dict[str, Any], _schema: str = "v3") -> AnalysisReport:
+def cached_analysis(text: str, source_name: str, params: dict[str, Any], _schema: str = "v5") -> AnalysisReport:
     return run_analysis_from_text(text=text, source_name=source_name, reference_path=REFERENCE_PATH, **params)
 
 
@@ -249,7 +255,7 @@ def render_meta_strip(report: AnalysisReport, label: str, cfg: dict[str, Any], l
     """One quiet line above the readout: sample, profile kind, λ, peaks, library, filters."""
     kind_key = {"profile": "kind_profile", "peak-list": "kind_peak_list"}.get(report.measurement_kind)
     kind = t(lang, kind_key) if kind_key else str(report.measurement_kind)
-    library = t(lang, "scope_full_short" if cfg["scope"] == SCOPE_FULL else "scope_curated_short")
+    library = t(lang, "scope_unified_short")
     phase_count = report.metadata.get("reference_phase_count")
     if phase_count is not None:
         library = f"{library} · {t(lang, 'meta_phases', count=f'{phase_count:,}')}"
@@ -336,29 +342,36 @@ def render_sidebar(lang: str) -> dict[str, Any]:
     st.session_state["_chem"] = preset_key
     preset_allowed = ELEMENT_PRESETS[preset_key]
     is_custom = preset_allowed is None
+    # The multiselects are seeded through Session State (no ``default=``) so the periodic-table
+    # dialog can write the same keys on Apply without triggering Streamlit's duplicate-value warning.
+    el_keys = element_widget_keys(preset_key)
+    for group, initial in ((MODE_REQUIRED, []), (MODE_ALLOWED, list(preset_allowed or [])), (MODE_EXCLUDED, [])):
+        if el_keys[group] not in st.session_state:
+            st.session_state[el_keys[group]] = initial
+    if sb.button(t(lang, "pt_open"), icon=":material/grid_view:", width="stretch", key="pt_open_btn",
+                 on_click=seed_dialog_state, args=(preset_key,)):
+        open_periodic_table_dialog(preset_key, lang, ELEMENTS)
+    summary_slot = sb.empty()
     with sb.expander(t(lang, "fine_tune"), expanded=is_custom):
-        required = st.multiselect(t(lang, "req_el"), ELEMENTS, default=[], key=f"req_{preset_key}")
+        required = st.multiselect(t(lang, "req_el"), ELEMENTS, key=el_keys[MODE_REQUIRED])
         allowed = st.multiselect(
-            t(lang, "allow_el"), ELEMENTS, default=list(preset_allowed or []), key=f"allow_{preset_key}",
-            help=t(lang, "allow_help"),
+            t(lang, "allow_el"), ELEMENTS, key=el_keys[MODE_ALLOWED], help=t(lang, "allow_help"),
         )
-        excluded = st.multiselect(t(lang, "excl_el"), ELEMENTS, default=[], key=f"excl_{preset_key}")
+        excluded = st.multiselect(t(lang, "excl_el"), ELEMENTS, key=el_keys[MODE_EXCLUDED])
+    el_summary = summarize_element_selection(required, allowed, excluded)
+    if not el_summary["is_empty"]:
+        summary_slot.markdown(
+            element_summary_html([
+                ("req", t(lang, "pt_legend_required"), el_summary[MODE_REQUIRED]),
+                ("allow", t(lang, "pt_legend_allowed"), el_summary[MODE_ALLOWED]),
+                ("excl", t(lang, "pt_legend_excluded"), el_summary[MODE_EXCLUDED]),
+            ]),
+            unsafe_allow_html=True,
+        )
 
-    # ---- Analysis settings (collapsed): library scope, preset, λ, background, exotic, Jade ----
+    # ---- Analysis settings (collapsed): unified DB note, preset, λ, background, exotic, Jade ----
     with sb.expander(t(lang, "sb_settings"), expanded=False):
-        scope_options = [SCOPE_CURATED] + ([SCOPE_FULL] if full_db_available() else [])
-        if len(scope_options) > 1:
-            scope = segmented(
-                t(lang, "sb_scope"), scope_options, state_key="_scope", widget_key=f"scope_{lang}",
-                default=SCOPE_CURATED, format_func=lambda v: t(lang, f"seg_scope_{v}"),
-                label_visibility="visible",
-            )
-            if scope == SCOPE_FULL:
-                st.caption(t(lang, "scope_full_note"))
-        else:
-            scope = SCOPE_CURATED
-            st.session_state["_scope"] = scope
-            st.caption(t(lang, "scope_curated"))
+        st.caption(t(lang, "scope_unified_note"))
 
         scr_opts = list(SCREENING_PRESETS)
         screening_key = st.selectbox(
@@ -422,7 +435,7 @@ def render_sidebar(lang: str) -> dict[str, Any]:
         top_phase_count=int(top),
         min_prominence=float(min_prom),
         max_peak_count=int(max_peaks),
-        library_scope="all" if scope == SCOPE_FULL else "battery_curated",
+        library_scope="all",
         required_elements=sorted(required),
         allowed_elements=sorted(allowed),
         excluded_elements=sorted(excluded),
@@ -433,7 +446,7 @@ def render_sidebar(lang: str) -> dict[str, Any]:
         instrumental_fwhm_deg=float(instr_fwhm),
     )
     sb.caption(t(lang, "sb_footer"))
-    return {"mode": mode, "inputs": inputs, "params": params, "scope": scope,
+    return {"mode": mode, "inputs": inputs, "params": params, "scope": "all",
             "preset_key": preset_key, "screening_key": screening_key}
 
 
@@ -542,6 +555,115 @@ def render_diffraction(report: AnalysisReport, state_key: str, lang: str) -> Non
         st.caption(t(lang, "cap_peaklist"))
     elif curve_mode == "bg" and not report.metadata.get("background_points"):
         st.caption(t(lang, "cap_bg_off"))
+
+
+# =============================================================================== peak exclusion (masking)
+def mask_state_key(sample_key: str) -> str:
+    return f"_excl_peaks_{sample_key}"
+
+
+def _clean_positions(values: Any) -> list[float]:
+    return sorted({round(float(v), 2) for v in (values or [])})
+
+
+def get_masked_positions(sample_key: str) -> list[float]:
+    return _clean_positions(st.session_state.get(mask_state_key(sample_key)))
+
+
+def _set_masked_positions(sample_key: str, values: Any) -> None:
+    cleaned = _clean_positions(values)
+    if cleaned:
+        st.session_state[mask_state_key(sample_key)] = cleaned
+    else:
+        st.session_state.pop(mask_state_key(sample_key), None)
+
+
+def _mask_add(sample_key: str, positions: Any) -> None:
+    _set_masked_positions(sample_key, get_masked_positions(sample_key) + list(positions))
+
+
+def _mask_remove(sample_key: str, positions: Any) -> None:
+    drop = set(_clean_positions(positions))
+    _set_masked_positions(sample_key, [v for v in get_masked_positions(sample_key) if v not in drop])
+
+
+def _mask_preset_active(masked: list[float], preset_key: str) -> bool:
+    return all(round(p, 2) in masked for p in MASK_PRESETS[preset_key])
+
+
+def _mask_toggle_preset(sample_key: str, preset_key: str) -> None:
+    if _mask_preset_active(get_masked_positions(sample_key), preset_key):
+        _mask_remove(sample_key, MASK_PRESETS[preset_key])
+    else:
+        _mask_add(sample_key, MASK_PRESETS[preset_key])
+
+
+def _mask_add_custom(sample_key: str, input_key: str) -> None:
+    value = st.session_state.get(input_key)
+    if value is not None:
+        _mask_add(sample_key, [value])
+        st.session_state[input_key] = None
+
+
+def mask_clear(sample_key: str) -> None:
+    st.session_state.pop(mask_state_key(sample_key), None)
+
+
+def _mask_label(text: str) -> None:
+    st.markdown(f'<div class="xrd-mask-label">{esc(text)}</div>', unsafe_allow_html=True)
+
+
+def render_peak_mask_controls(report: AnalysisReport, sample_key: str, lang: str) -> None:
+    """Compact panel under the chart: substrate presets, 1-click peak chips, custom 2θ, restore bar."""
+    masked = get_masked_positions(sample_key)
+    params = report.metadata.get("analysis_params") or {}
+    tol = params.get("excluded_peak_tolerance") or max(float(params.get("tolerance", 0.25)), 0.30)
+    title = t(lang, "mask_title_n", n=len(masked)) if masked else t(lang, "mask_title")
+    with st.expander(title, expanded=bool(masked), icon=":material/filter_alt_off:"):
+        st.caption(t(lang, "mask_caption", tol=f"{float(tol):.2f}"))
+
+        _mask_label(t(lang, "mask_presets"))
+        with st.container(key="xrd_mask_presets", horizontal=True, gap="small"):
+            for preset_key in MASK_PRESETS:
+                active = _mask_preset_active(masked, preset_key)
+                st.button(
+                    ("✓ " if active else "") + t(lang, f"mask_preset_{preset_key}"),
+                    key=f"mask_preset_{preset_key}|{sample_key}", type="primary" if active else "secondary",
+                    on_click=_mask_toggle_preset, args=(sample_key, preset_key),
+                )
+
+        _mask_label(t(lang, "mask_detected"))
+        strongest = sorted(report.matching_peaks, key=lambda p: p.relative_intensity, reverse=True)
+        shown = sorted(strongest[:MASK_CHIP_LIMIT], key=lambda p: p.two_theta)
+        with st.container(key="xrd_mask_chips", horizontal=True, gap="xsmall"):
+            for peak in shown:
+                st.button(
+                    f"{peak.two_theta:.2f}° ({peak.relative_intensity:.0f}%) ✕",
+                    key=f"mask_peak_{peak.two_theta:.3f}|{sample_key}",
+                    on_click=_mask_add, args=(sample_key, [peak.two_theta]),
+                )
+        if len(strongest) > MASK_CHIP_LIMIT:
+            st.caption(t(lang, "mask_detected_cap", n=MASK_CHIP_LIMIT))
+
+        input_key = f"mask_custom_value|{sample_key}"
+        with st.container(key="xrd_mask_custom", horizontal=True, vertical_alignment="bottom", gap="small"):
+            st.number_input(
+                t(lang, "mask_custom"), min_value=0.5, max_value=179.5, value=None, step=0.05,
+                format="%.2f", placeholder="26.50", key=input_key, width=180,
+            )
+            st.button(t(lang, "mask_add"), key=f"mask_custom_add|{sample_key}", icon=":material/add:",
+                      on_click=_mask_add_custom, args=(sample_key, input_key))
+
+        _mask_label(t(lang, "mask_excluded"))
+        if masked:
+            with st.container(key="xrd_mask_restore", horizontal=True, gap="xsmall"):
+                for pos in masked:
+                    st.button(f"{pos:.2f}° ↩", key=f"mask_restore_{pos:.2f}|{sample_key}",
+                              on_click=_mask_remove, args=(sample_key, [pos]))
+                st.button(t(lang, "mask_restore_all"), key=f"mask_restore_all|{sample_key}",
+                          type="tertiary", icon=":material/undo:", on_click=mask_clear, args=(sample_key,))
+        else:
+            st.caption(t(lang, "mask_none"))
 
 
 # =============================================================================== tabs
@@ -756,14 +878,26 @@ def main() -> None:
 
     reports: list[AnalysisReport] = []
     labels: list[str] = []
-    spinner_msg = t(lang, "spin_full" if cfg["params"]["library_scope"] == "all" else "spin_curated")
+    spinner_msg = t(lang, "spin_unified")
     with st.spinner(spinner_msg):
         for label, text in cfg["inputs"]:
+            masked = get_masked_positions(label)  # per-sample peak masks (session state)
+            params = {**cfg["params"], "excluded_peak_positions": masked}
             try:
-                reports.append(cached_analysis(text, label, cfg["params"]))
+                reports.append(cached_analysis(text, label, params))
                 labels.append(label)
             except ValueError as exc:
-                st.error(t(lang, "err_value", label=label, exc=exc))
+                if masked:
+                    # Never leave the user stuck behind their own masks: explain + 1-click recovery.
+                    if str(exc).startswith("All detected peaks were excluded"):
+                        st.error(t(lang, "mask_err_all", label=label))
+                    else:
+                        st.error(t(lang, "err_value", label=label, exc=exc))
+                        st.caption(t(lang, "mask_err_hint", label=label, n=len(masked)))
+                    st.button(t(lang, "mask_restore_all"), key=f"mask_recover|{label}", type="primary",
+                              icon=":material/undo:", on_click=mask_clear, args=(label,))
+                else:
+                    st.error(t(lang, "err_value", label=label, exc=exc))
             except Exception as exc:  # noqa: BLE001 — surface parser/library errors in the UI
                 st.error(t(lang, "err_unexpected", label=label, exc=f"{type(exc).__name__}: {exc}"))
     if not reports:
@@ -780,7 +914,10 @@ def main() -> None:
     render_meta_strip(report, labels[focus_idx], cfg, lang)
     render_readout(report, vm, lang)
 
-    state_key = f"{labels[focus_idx]}|{cfg['params']['library_scope']}"
+    focus_label = labels[focus_idx]
+    # Mask signature in the overlay key: candidate phases change when peaks are masked/restored.
+    mask_sig = ",".join(f"{v:.2f}" for v in get_masked_positions(focus_label))
+    state_key = f"{focus_label}|{cfg['params']['library_scope']}|{mask_sig}"
     if cfg["mode"] == MODE_COMPARE:
         tab_cmp, tab_phase, tab_bat = st.tabs(
             [t(lang, "tab_compare"), t(lang, "tab_focus_phase"), t(lang, "tab_focus_battery")]
@@ -789,6 +926,7 @@ def main() -> None:
             render_compare_tab(reports, labels, cfg["mode"], lang)
         with tab_phase:
             render_diffraction(report, state_key, lang)
+            render_peak_mask_controls(report, focus_label, lang)
             render_phase_tab(report, vm, lang)
             st.divider()
             render_peaks_tab(report, vm, lang)
@@ -796,6 +934,7 @@ def main() -> None:
             render_battery_tab(report, vm, lang)
     else:
         render_diffraction(report, state_key, lang)
+        render_peak_mask_controls(report, focus_label, lang)
         tab_phase, tab_peaks, tab_bat, tab_cmp = st.tabs(
             [t(lang, "tab_phase"), t(lang, "tab_peaks"), t(lang, "tab_battery"), t(lang, "tab_compare")]
         )

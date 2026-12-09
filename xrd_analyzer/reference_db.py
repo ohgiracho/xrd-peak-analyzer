@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
@@ -107,7 +108,11 @@ def _convert_cu_two_theta(cu_two_theta: float, wavelength: float) -> tuple[float
 
 
 def _load_reference_file(path: Path, wavelength: float) -> list[Phase]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            data = json.load(fh)
+    else:
+        data = json.loads(path.read_text(encoding="utf-8"))
     phases: list[Phase] = []
 
     for phase_data in data.get("phases", []):
@@ -144,6 +149,10 @@ def _load_reference_file(path: Path, wavelength: float) -> list[Phase]:
     return phases
 
 
+def _logical_filename(path: Path) -> str:
+    return path.name[:-3] if path.name.endswith(".gz") else path.name
+
+
 def _resolve_source_paths(
     resolved_path: Path,
     scope: str,
@@ -152,22 +161,30 @@ def _resolve_source_paths(
     if not resolved_path.is_dir():
         return [resolved_path]
 
-    all_json = sorted(resolved_path.glob("*.json"))
-    if not all_json:
+    # Collect both raw .json and .json.gz; prefer .json.gz when both exist for the same logical file
+    # so local runs match the compressed deployed library without double-parsing raw JSON.
+    by_logical: dict[str, Path] = {}
+    for p in resolved_path.glob("*.json"):
+        by_logical[_logical_filename(p)] = p
+    for p in resolved_path.glob("*.json.gz"):
+        by_logical[_logical_filename(p)] = p
+
+    all_paths = [by_logical[name] for name in sorted(by_logical)]
+    if not all_paths:
         raise ValueError(f"No JSON reference files found in {resolved_path}")
 
     if scope == "battery_curated":
         curated_set = set(CURATED_LIBRARY_FILENAMES)
         if not exclude_jade_exports:
             curated_set.add(JADE_EXPORT_FILENAME)
-        selected = [p for p in all_json if p.name in curated_set]
+        selected = [p for p in all_paths if _logical_filename(p) in curated_set]
         if not selected:
-            selected = [p for p in all_json if p.stat().st_size < 2_000_000]
+            selected = [p for p in all_paths if p.stat().st_size < 2_000_000]
     else:
-        selected = all_json
+        selected = all_paths
 
     if exclude_jade_exports:
-        selected = [p for p in selected if p.name != JADE_EXPORT_FILENAME]
+        selected = [p for p in selected if _logical_filename(p) != JADE_EXPORT_FILENAME]
 
     if not selected:
         raise ValueError(f"No JSON reference files matched scope='{scope}' in {resolved_path}")

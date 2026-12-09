@@ -39,6 +39,8 @@ SAMPLE_COLORS = (COBALT, UNEXPLAINED, GOOD, IMPURITY, "#6D28D9", INK_2)
 
 MEASURED_COLOR = COBALT
 BASELINE_COLOR = "#A1A1AA"
+EXCLUDED_COLOR = "#A1A1AA"   # masked substrate/carbon peaks: muted zinc, not a data colour
+EXCLUDED_LINE = INK_2
 GRID_COLOR = "#F4F4F5"
 SPIKE_COLOR = "#A1A1AA"
 
@@ -309,6 +311,32 @@ def build_diffraction_figure(
             row=1, col=1,
         )
 
+    # ---- Row 1: masked (excluded) peaks — muted grey crosses, never matched --------
+    excluded_peaks = list(report.metadata.get("excluded_peaks") or [])
+    if excluded_peaks:
+        excluded_name = t(lang, "ch_excluded_peaks")
+        excluded_status = t(lang, "ch_excluded_status")
+        intensity_word = t(lang, "ch_orig_intensity")
+        fig.add_trace(
+            go.Scatter(
+                x=[p.two_theta for p in excluded_peaks],
+                y=[_marker_y(p.two_theta, p.relative_intensity) for p in excluded_peaks],
+                mode="markers",
+                name=excluded_name,
+                marker=dict(
+                    color=EXCLUDED_COLOR, symbol="x", size=9,
+                    line=dict(color=EXCLUDED_LINE, width=1.0),
+                ),
+                customdata=[[p.d_spacing, p.intensity, p.relative_intensity] for p in excluded_peaks],
+                hovertemplate=(
+                    "<b>2θ %{x:.3f}°</b><br>d %{customdata[0]:.4f} Å<br>"
+                    f"{intensity_word} %{{customdata[1]:.1f}} (%{{customdata[2]:.1f}} %)<br>"
+                    f"{excluded_status}<extra></extra>"
+                ),
+            ),
+            row=1, col=1,
+        )
+
     # ---- Row 1: collision-free annotations on a label rail above the data --------
     all_y = [p["y"] for p in peak_points]
     floor = float(_transform(np.array([0.0]), y_scale)[0])  # 0 (linear/sqrt) or -1 (log10 of 0.1)
@@ -347,8 +375,9 @@ def build_diffraction_figure(
     if is_profile and curve_x is not None and curve_x.size:
         x_lo, x_hi = float(np.min(curve_x)), float(np.max(curve_x))
     elif report.matching_peaks:
-        x_lo = min(p.two_theta for p in report.matching_peaks) - 3.0
-        x_hi = max(p.two_theta for p in report.matching_peaks) + 3.0
+        listed = [p.two_theta for p in report.matching_peaks] + [p.two_theta for p in excluded_peaks]
+        x_lo = min(listed) - 3.0
+        x_hi = max(listed) + 3.0
     else:
         x_lo, x_hi = 5.0, 90.0
 

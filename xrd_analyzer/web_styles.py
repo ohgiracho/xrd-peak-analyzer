@@ -33,6 +33,13 @@ STATUS_IMPURITY = "#C2410C"
 STATUS_UNEXPLAINED = "#B91C1C"
 STATUS_GOOD = "#0F766E"
 
+# ---- element-filter semantics (periodic table + sidebar pills): (border/ink, tint) -----------
+EL_REQUIRED = ("#1E40AF", "#EFF6FF")   # cobalt
+EL_ALLOWED = ("#0F766E", "#F0FDFA")    # teal
+EL_EXCLUDED = ("#B91C1C", "#FEF2F2")   # crimson
+EL_NEUTRAL_FILL = "#FAFAFA"
+EL_DISABLED_INK = "#D4D4D8"
+
 FONT_STACK = (
     '"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", '
     '"Malgun Gothic", "Segoe UI", sans-serif'
@@ -362,6 +369,85 @@ footer {{ visibility: hidden; }}
     .stButton button:active, .stDownloadButton button:active, {_SEG_BTN}:active {{ transform: none; }}
 }}
 
+/* ============================================================ element-filter pills (sidebar + dialog) */
+.xrd-el-sum {{ display: flex; flex-direction: column; gap: 5px; margin: 0.35rem 0 0.2rem 0; }}
+.xrd-el-row {{ display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; line-height: 1.5; }}
+.xrd-el-tag {{
+    flex: none; font-size: 0.72rem; font-weight: 640; color: var(--el-ink);
+    padding: 0 7px; border-radius: 999px; background: var(--el-tint);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--el-ink) 35%, transparent);
+}}
+.xrd-el-list {{ color: {INK}; font-weight: 560; word-break: keep-all; overflow-wrap: anywhere; }}
+.xrd-el--req     {{ --el-ink: {EL_REQUIRED[0]};  --el-tint: {EL_REQUIRED[1]}; }}
+.xrd-el--allow   {{ --el-ink: {EL_ALLOWED[0]};   --el-tint: {EL_ALLOWED[1]}; }}
+.xrd-el--excl    {{ --el-ink: {EL_EXCLUDED[0]};  --el-tint: {EL_EXCLUDED[1]}; }}
+.xrd-el--neutral {{ --el-ink: {INK_3};           --el-tint: {EL_NEUTRAL_FILL}; }}
+.xrd-el--disabled {{ --el-ink: {EL_DISABLED_INK}; --el-tint: {SURFACE}; }}
+.xrd-pt-legend {{ display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0.4rem 0 0.1rem 0; font-size: 0.78rem; color: {INK_2}; }}
+.xrd-pt-legend .sw {{
+    display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px;
+    background: var(--el-tint); box-shadow: inset 0 0 0 1.5px var(--el-ink);
+}}
+.xrd-pt-legend .xrd-el--disabled .sw {{ box-shadow: inset 0 0 0 1px {HAIRLINE}; background: {SURFACE}; }}
+
+/* ============================================================ periodic-table dialog tiles */
+.st-key-xrd_pt_grid {{ overflow-x: auto; gap: 3px; }}
+.st-key-xrd_pt_grid [data-testid="stHorizontalBlock"] {{
+    flex-wrap: nowrap !important; gap: 3px !important; min-width: 620px;
+}}
+.st-key-xrd_pt_grid [data-testid="stColumn"] {{
+    min-width: 0 !important; width: auto !important; flex: 1 1 0 !important;
+}}
+.st-key-xrd_pt_grid [data-testid="stElementContainer"] {{ margin: 0; }}
+[class*="st-key-xrd_pt_"] [data-testid="stButton"] button {{
+    min-height: 32px; height: 32px; width: 100%; padding: 0 !important; border-radius: 6px;
+    background: {EL_NEUTRAL_FILL}; color: {INK_2}; border: 1px solid {HAIRLINE}; box-shadow: none;
+}}
+[class*="st-key-xrd_pt_"] [data-testid="stButton"] button p {{
+    font-size: 0.76rem !important; font-weight: 640; line-height: 1; white-space: nowrap; color: inherit;
+}}
+[class*="st-key-xrd_pt_req_"] [data-testid="stButton"] button {{
+    background: {EL_REQUIRED[1]} !important; color: {EL_REQUIRED[0]} !important;
+    border: 1.5px solid {EL_REQUIRED[0]} !important;
+}}
+[class*="st-key-xrd_pt_allow_"] [data-testid="stButton"] button {{
+    background: {EL_ALLOWED[1]} !important; color: {EL_ALLOWED[0]} !important;
+    border: 1.5px solid {EL_ALLOWED[0]} !important;
+}}
+[class*="st-key-xrd_pt_excl_"] [data-testid="stButton"] button {{
+    background: {EL_EXCLUDED[1]} !important; color: {EL_EXCLUDED[0]} !important;
+    border: 1.5px solid {EL_EXCLUDED[0]} !important;
+}}
+[class*="st-key-xrd_pt_excl_"] [data-testid="stButton"] button p {{ text-decoration: line-through; }}
+[class*="st-key-xrd_pt_disabled_"] [data-testid="stButton"] button,
+[class*="st-key-xrd_pt_disabled_"] [data-testid="stButton"] button:disabled {{
+    background: {SURFACE} !important; color: {EL_DISABLED_INK} !important;
+    border: 1px dashed {HAIRLINE} !important; cursor: not-allowed;
+}}
+@media (hover: hover) and (pointer: fine) {{
+    [class*="st-key-xrd_pt_neutral_"] [data-testid="stButton"] button:hover {{
+        border-color: {INK_3} !important; color: {INK} !important; background: {SURFACE} !important;
+    }}
+}}
+.xrd-pt-ref {{
+    height: 32px; display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; color: {INK_3}; border-radius: 6px; background: {TRACK}; white-space: nowrap;
+}}
+.xrd-pt-gap {{ height: 6px; }}
+.st-key-xrd_dialog_footer {{ margin-top: 0.4rem; }}
+
+/* ============================================================ peak-exclusion chip bars */
+[class*="st-key-xrd_mask_"] [data-testid="stButton"] button {{
+    min-height: 28px; padding: 2px 11px !important; border-radius: 999px;
+}}
+[class*="st-key-xrd_mask_"] [data-testid="stButton"] button p {{
+    font-size: 0.8rem !important; font-weight: 580; white-space: nowrap; font-variant-numeric: tabular-nums;
+}}
+.st-key-xrd_mask_restore [data-testid="stButton"] button[kind="secondary"] {{
+    background: {TRACK}; border-color: transparent; color: {INK_2};
+}}
+.xrd-mask-label {{ font-size: 0.76rem; font-weight: 600; color: {INK_3}; margin: 0.55rem 0 0.15rem 0; }}
+
 /* ============================================================ downloads / footer */
 .xrd-section-label {{
     font-size: 0.86rem;
@@ -470,6 +556,37 @@ def readout_strip_html(cells: Sequence[str | tuple[str, str, str]]) -> str:
             label, value_html, sub_html = cell
             parts.append(readout_cell_html(label, value_html, (sub_html or "").split("<br>")))
     return '<div class="xrd-readout">' + "".join(parts) + "</div>"
+
+
+_EL_KINDS = {"req", "allow", "excl", "neutral", "disabled"}
+
+
+def element_summary_html(groups: Iterable[tuple[str, str, Sequence[str]]]) -> str:
+    """Colour-keyed element pills: ``groups`` = (kind, label, symbols); empty groups are skipped.
+
+    ``kind`` is one of ``req`` / ``allow`` / ``excl``; everything is escaped here.
+    """
+    rows = []
+    for kind, label, symbols in groups:
+        if not symbols:
+            continue
+        kind = kind if kind in _EL_KINDS else "neutral"
+        joined = html.escape(" · ".join(symbols))
+        rows.append(
+            f'<div class="xrd-el-row xrd-el--{kind}"><span class="xrd-el-tag">{html.escape(label)}</span>'
+            f'<span class="xrd-el-list" title="{joined}">{joined}</span></div>'
+        )
+    return f'<div class="xrd-el-sum">{"".join(rows)}</div>' if rows else ""
+
+
+def pt_legend_html(items: Iterable[tuple[str, str]]) -> str:
+    """Periodic-table legend: (kind, label) swatches matching the tile states."""
+    parts = [
+        f'<span class="xrd-el--{kind if kind in _EL_KINDS else "neutral"}"><span class="sw"></span>'
+        f"{html.escape(label)}</span>"
+        for kind, label in items
+    ]
+    return f'<div class="xrd-pt-legend">{"".join(parts)}</div>'
 
 
 def kpi_card_html(label: str, value_html: str, sub_html: str = "") -> str:

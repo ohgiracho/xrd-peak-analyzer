@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import gzip
+import json
 import math
 from pathlib import Path
+import tempfile
 import unittest
 
 from xrd_analyzer.analysis import run_analysis, run_analysis_from_text
@@ -14,7 +17,12 @@ from xrd_analyzer.peak_detection import (
     detect_peaks,
     estimate_background,
 )
-from xrd_analyzer.reference_db import extract_elements, load_reference_library
+from xrd_analyzer.reference_db import (
+    JADE_EXPORT_FILENAME,
+    _resolve_source_paths,
+    extract_elements,
+    load_reference_library,
+)
 from xrd_analyzer.view_model import build_dashboard_view_model, export_html_report, export_peaks_csv
 
 
@@ -189,9 +197,9 @@ class UpgradedFeaturesTest(unittest.TestCase):
 
     def test_open_dbs_have_formulas_and_filter_silicates_from_sulfides(self) -> None:
         for fname in ("reference_library.amcsd_amc.json", "reference_library.rruff_dif.json"):
-            fpath = DATA_DIR / fname
-            if not fpath.exists():
-                continue
+            gz_path = DATA_DIR / f"{fname}.gz"
+            self.assertTrue(gz_path.exists(), msg=f"Missing compressed open DB: {gz_path}")
+            fpath = gz_path if gz_path.exists() else (DATA_DIR / fname)
             phases, _ = load_reference_library(path=fpath, wavelength=1.5406, exclude_jade_exports=True)
             with_formula = sum(1 for ph in phases if (ph.formula or "").strip())
             self.assertGreater(with_formula / len(phases), 0.98, msg=f"Low formula coverage in {fname}")
@@ -200,6 +208,40 @@ class UpgradedFeaturesTest(unittest.TestCase):
         self.assertEqual(extract_elements("MoS2", "Molybdenite"), {"Mo", "S"})
         self.assertIn("Si", extract_elements("Al2.11Ca2Si1.11O16.25H16.5", "Stratlingite"))
         self.assertIn("Si", extract_elements("Cr1.68Mg3.16Si3.16O12", "Knorringite"))
+
+    def test_unified_db_prefers_gzip_without_duplication_and_excludes_jade(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            sample_payload = {
+                "phases": [
+                    {
+                        "phase_id": "test_phase",
+                        "name": "TestPhase",
+                        "formula": "LiFePO4",
+                        "peaks": [{"two_theta": 25.0, "relative_intensity": 100.0}],
+                    }
+                ]
+            }
+            raw_path = tmp / "sample.json"
+            gz_path = tmp / "sample.json.gz"
+            raw_path.write_text(json.dumps(sample_payload), encoding="utf-8")
+            with gzip.open(gz_path, "wt", encoding="utf-8") as fh:
+                json.dump(sample_payload, fh)
+
+            resolved = _resolve_source_paths(tmp, scope="all", exclude_jade_exports=True)
+            self.assertEqual(resolved, [gz_path])
+
+        phases, sources = load_reference_library(
+            path=DATA_DIR,
+            wavelength=1.5406,
+            scope="all",
+            exclude_jade_exports=True,
+        )
+        self.assertGreater(len(phases), 20_000)
+        names = {ph.name for ph in phases}
+        self.assertIn("NCM622-layered", names)
+        self.assertIn("MoS2-2H (Molybdenite)", names)
+        self.assertNotIn(JADE_EXPORT_FILENAME, {p.name for p in sources})
 
     def test_broad_fallback_triggers_for_dense_noisy_peaks(self) -> None:
         dense_noisy = [

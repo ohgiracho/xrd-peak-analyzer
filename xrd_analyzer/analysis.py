@@ -133,13 +133,61 @@ def _filter_phases(
                 continue
             if required_elements and not required_elements.issubset(els):
                 continue
-            if allowed_elements and not els.issubset(allowed_elements):
+            # Required elements are implicitly allowed: Required={Li} + Allowed={Ni,Co,Mn,O}
+            # must keep LiNiO2 even if the user never ticked Li into the allowed list.
+            effective_allowed = allowed_elements | required_elements
+            if allowed_elements and not els.issubset(effective_allowed):
                 continue
             if excluded_elements and (els & excluded_elements):
                 continue
 
         filtered.append(phase)
     return filtered
+
+
+DEFAULT_MASK_TOLERANCE_FLOOR = 0.30
+
+
+def _normalize_excluded_positions(positions: Iterable[float] | None) -> list[float]:
+    return sorted({round(float(value), 4) for value in (positions or ())})
+
+
+def _mask_peaks(
+    peaks: list[Peak],
+    excluded_positions: list[float],
+    mask_tolerance: float,
+) -> tuple[list[Peak], list[Peak]]:
+    """Split ``peaks`` into (active, excluded) and re-normalize the active ones to 100 %.
+
+    A peak is excluded when it lies within ``mask_tolerance`` degrees of any masked position.
+    The strongest remaining peak becomes 100 % so downstream thresholds and intensity-weighted
+    scores behave as if the known substrate/carbon reflections were never in the pattern.
+    """
+    if not excluded_positions:
+        return list(peaks), []
+
+    excluded: list[Peak] = []
+    active: list[Peak] = []
+    for peak in peaks:
+        if any(abs(peak.two_theta - pos) <= mask_tolerance for pos in excluded_positions):
+            excluded.append(peak)
+        else:
+            active.append(peak)
+
+    if active:
+        max_i = max(peak.intensity for peak in active)
+        if max_i > 0:
+            active = [
+                Peak(
+                    two_theta=peak.two_theta,
+                    intensity=peak.intensity,
+                    relative_intensity=round(peak.intensity / max_i * 100.0, 2),
+                    d_spacing=peak.d_spacing,
+                    source=peak.source,
+                )
+                for peak in active
+            ]
+    return active, excluded
 
 
 def _execute_analysis_pipeline(
@@ -162,6 +210,8 @@ def _execute_analysis_pipeline(
     exclude_jade_exports: bool,
     scherrer_k: float,
     instrumental_fwhm_deg: float,
+    excluded_peak_positions: Iterable[float] | None = None,
+    excluded_peak_tolerance: float | None = None,
 ) -> AnalysisReport:
     background_values: list[float] = []
     if measurement.kind == "profile":
@@ -179,8 +229,22 @@ def _execute_analysis_pipeline(
             peak for peak in measurement.peaks if peak.relative_intensity >= min_relative_intensity
         ]
 
+    # ---- Peak masking: drop known substrate / carbon reflections before phase matching ----
+    excl_positions = _normalize_excluded_positions(excluded_peak_positions)
+    mask_tol = (
+        float(excluded_peak_tolerance)
+        if excluded_peak_tolerance is not None
+        else max(tolerance, DEFAULT_MASK_TOLERANCE_FLOOR)
+    )
+    active_peaks, excluded_peaks = _mask_peaks(detected_peaks, excl_positions, mask_tol)
+    if excluded_peaks and not active_peaks:
+        raise ValueError(
+            "All detected peaks were excluded by peak masking. "
+            "Restore one or more peaks to run phase matching."
+        )
+
     matching_peaks = select_peaks_for_matching(
-        peaks=detected_peaks,
+        peaks=active_peaks,
         min_relative_intensity=min_relative_intensity,
         min_prominence=min_prominence,
         min_separation=min_separation,
@@ -275,7 +339,12 @@ def _execute_analysis_pipeline(
         warnings.append(
             f"{len(detected_peaks)} peaks were initially detected. This is unusually high for phase matching and usually means noise or background ripples are also being counted as peaks."
         )
-    if len(matching_peaks) < len(detected_peaks):
+    if excluded_peaks:
+        warnings.append(
+            f"Excluded {len(excluded_peaks)} peak(s) near masked 2theta position(s) "
+            f"{', '.join(f'{pos:.2f}' for pos in excl_positions)} deg before phase matching."
+        )
+    if len(matching_peaks) < len(active_peaks):
         warnings.append(
             f"Only the {len(matching_peaks)} strongest separated peaks were used for matching."
         )
@@ -311,6 +380,8 @@ def _execute_analysis_pipeline(
         "excluded_elements": sorted(excl_set),
         "scherrer_k": scherrer_k,
         "instrumental_fwhm_deg": instrumental_fwhm_deg,
+        "excluded_peak_positions": excl_positions,
+        "excluded_peak_tolerance": mask_tol,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
@@ -335,6 +406,7 @@ def _execute_analysis_pipeline(
             "analysis_params": analysis_params,
             "background_points": background_points,
             "peak_fwhm_metrics": fwhm_metrics,
+            "excluded_peaks": excluded_peaks,
             "warnings": warnings,
         },
     )
@@ -362,6 +434,8 @@ def run_analysis(
     exclude_jade_exports: bool = False,
     scherrer_k: float = 0.9,
     instrumental_fwhm_deg: float = 0.08,
+    excluded_peak_positions: Iterable[float] | None = None,
+    excluded_peak_tolerance: float | None = None,
 ) -> AnalysisReport:
     measurement = parse_txt_file(
         path=input_path,
@@ -388,6 +462,8 @@ def run_analysis(
         exclude_jade_exports=exclude_jade_exports,
         scherrer_k=scherrer_k,
         instrumental_fwhm_deg=instrumental_fwhm_deg,
+        excluded_peak_positions=excluded_peak_positions,
+        excluded_peak_tolerance=excluded_peak_tolerance,
     )
 
 
@@ -412,6 +488,8 @@ def run_analysis_from_text(
     exclude_jade_exports: bool = True,
     scherrer_k: float = 0.9,
     instrumental_fwhm_deg: float = 0.08,
+    excluded_peak_positions: Iterable[float] | None = None,
+    excluded_peak_tolerance: float | None = None,
 ) -> AnalysisReport:
     measurement = parse_txt_content(
         text=text,
@@ -439,4 +517,6 @@ def run_analysis_from_text(
         exclude_jade_exports=exclude_jade_exports,
         scherrer_k=scherrer_k,
         instrumental_fwhm_deg=instrumental_fwhm_deg,
+        excluded_peak_positions=excluded_peak_positions,
+        excluded_peak_tolerance=excluded_peak_tolerance,
     )
