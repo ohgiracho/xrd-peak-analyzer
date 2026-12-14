@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import inspect
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Callable, Iterable
 
 from .battery_metrics import analyze_layered_oxide
 from .matching import build_peak_interpretations, rank_impurity_phases, rank_phases
@@ -10,8 +11,7 @@ from .models import AnalysisReport, Measurement, Peak, PeakAlignment, Phase, Pha
 from .parser import parse_txt_content, parse_txt_file
 from .peak_detection import (
     compute_peak_fwhm_and_scherrer,
-    detect_peaks,
-    estimate_background,
+    detect_peaks_with_diagnostics,
     select_peaks_for_matching,
 )
 from .reference_db import (
@@ -19,12 +19,45 @@ from .reference_db import (
     is_exotic_ambient_unlikely,
     load_reference_library,
 )
+from .signal_quality import REGIME_AMORPHOUS, REGIME_LOW, SignalQuality
 
 
 COMPLETENESS_MODES = ("strict", "balanced", "relaxed")
 DEFAULT_COMPLETENESS_MODE = "strict"
 MAJOR_REFERENCE_INTENSITY = 20.0
 MAX_IMPURITY_CANDIDATES = 5
+DEFAULT_SNR_K = 3.0
+DEFAULT_BG_W_HALF_DEG = 1.25
+
+MATCHING_SKIPPED_AMORPHOUS = "amorphous"
+MATCHING_SKIPPED_NO_PEAKS = "no_peaks_above_noise"
+
+NoiseCurve = tuple[list[float], list[float]]
+
+
+def _accepts_kwarg(func: Callable[..., Any], name: str) -> bool:
+    try:
+        return name in inspect.signature(func).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def _noise_curve_kwargs(func: Callable[..., Any], curve: NoiseCurve | None) -> dict[str, Any]:
+    """``{"noise_threshold_curve": curve}`` only when ``func`` supports SNR-aware completeness."""
+    if curve is None or not _accepts_kwarg(func, "noise_threshold_curve"):
+        return {}
+    return {"noise_threshold_curve": curve}
+
+
+def _rescale_noise_curve(curve: NoiseCurve | None, factor: float) -> NoiseCurve | None:
+    """Re-express a %-of-strongest-peak noise floor after the peaks were re-normalized.
+
+    ``factor`` = 100 / (old relative intensity of the new 100 % peak).
+    """
+    if curve is None or factor <= 0 or abs(factor - 1.0) < 1e-12:
+        return curve
+    grid, floor = curve
+    return (list(grid), [float(v) * factor for v in floor])
 
 
 def _normalize_completeness_mode(mode: str | None) -> str:
@@ -350,23 +383,44 @@ def _execute_analysis_pipeline(
     excluded_peak_tolerance: float | None = None,
     completeness_mode: str = DEFAULT_COMPLETENESS_MODE,
     selected_primary_phase_id: str | None = None,
+    snr_k: float = DEFAULT_SNR_K,
+    bg_w_half_deg: float = DEFAULT_BG_W_HALF_DEG,
+    force_match_amorphous: bool = False,
 ) -> AnalysisReport:
     completeness_mode = _normalize_completeness_mode(completeness_mode)
+    snr_k = float(snr_k)
+    bg_w_half_deg = float(bg_w_half_deg)
+    force_match_amorphous = bool(force_match_amorphous)
+    is_profile = measurement.kind == "profile"
+
     background_values: list[float] = []
-    if measurement.kind == "profile":
-        if subtract_background and len(measurement.raw_points) >= 30:
-            background_values = estimate_background(measurement.raw_points)
-        detected_peaks = detect_peaks(
+    noise_curve: NoiseCurve | None = None
+    if is_profile:
+        diag = detect_peaks_with_diagnostics(
             raw_points=measurement.raw_points,
             wavelength=wavelength,
             min_relative_intensity=min_relative_intensity,
             min_prominence=min_prominence,
             subtract_background=subtract_background,
+            snr_k=snr_k,
+            bg_w_half_deg=bg_w_half_deg,
+            instrumental_fwhm_deg=instrumental_fwhm_deg,
         )
+        background_values = list(diag.background)
+        detected_peaks = list(diag.peaks)
+        quality = diag.quality or SignalQuality.not_applicable(snr_k=snr_k, bg_w_half_deg=bg_w_half_deg)
+        quality_dict = quality.to_dict()
+        rejected_noise = diag.rejected_dicts()
+        noise_points = [[float(v) for v in row] for row in diag.noise_threshold_points]
+        noise_curve = diag.rel_pct_floor_curve
     else:
         detected_peaks = [
             peak for peak in measurement.peaks if peak.relative_intensity >= min_relative_intensity
         ]
+        quality_dict = SignalQuality.not_applicable(snr_k=snr_k, bg_w_half_deg=bg_w_half_deg).to_dict()
+        rejected_noise = []
+        noise_points = []
+    regime = str(quality_dict.get("crystallinity_regime"))
 
     # ---- Peak masking: drop known substrate / carbon reflections before phase matching ----
     excl_positions = _normalize_excluded_positions(excluded_peak_positions)
@@ -389,6 +443,108 @@ def _execute_analysis_pipeline(
         min_separation=min_separation,
         max_peak_count=max_peak_count,
     )
+
+    # Masking re-normalizes the strongest remaining peak to 100 %; keep the noise floor in that scale.
+    if excluded_peaks and active_peaks and noise_curve is not None:
+        top_active = max(active_peaks, key=lambda peak: peak.intensity)
+        original_rel = next(
+            (peak.relative_intensity for peak in detected_peaks if peak.two_theta == top_active.two_theta),
+            0.0,
+        )
+        if original_rel > 0:
+            noise_curve = _rescale_noise_curve(noise_curve, 100.0 / original_rel)
+
+    req_set = _normalize_elements(required_elements)
+    allow_set = _normalize_elements(allowed_elements)
+    excl_set = _normalize_elements(excluded_elements)
+    analysis_params = {
+        "wavelength": wavelength,
+        "min_relative_intensity": min_relative_intensity,
+        "min_prominence": min_prominence,
+        "min_separation": min_separation,
+        "tolerance": tolerance,
+        "top_phase_count": top_phase_count,
+        "max_peak_count": max_peak_count,
+        "library_scope": library_scope,
+        "subtract_background": subtract_background,
+        "exclude_exotic_high_pressure": exclude_exotic_high_pressure,
+        "required_elements": sorted(req_set),
+        "allowed_elements": sorted(allow_set),
+        "excluded_elements": sorted(excl_set),
+        "scherrer_k": scherrer_k,
+        "instrumental_fwhm_deg": instrumental_fwhm_deg,
+        "excluded_peak_positions": excl_positions,
+        "excluded_peak_tolerance": mask_tol,
+        "completeness_mode": completeness_mode,
+        "major_reference_intensity": MAJOR_REFERENCE_INTENSITY,
+        "selected_primary_phase_id": selected_primary_phase_id,
+        "snr_k": snr_k,
+        "bg_w_half_deg": bg_w_half_deg,
+        "force_match_amorphous": force_match_amorphous,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    warnings = _input_warnings(measurement, detected_peaks, excluded_peaks, excl_positions)
+    signal_metadata = {
+        "signal_quality": quality_dict,
+        "rejected_noise_peaks": rejected_noise,
+        "noise_threshold_points": noise_points,
+    }
+
+    # ---- Amorphous / noise-only profile: report diagnostics, never force mineral hits ----
+    skip_amorphous = regime == REGIME_AMORPHOUS and not force_match_amorphous
+    if is_profile and (skip_amorphous or not matching_peaks):
+        skipped_reason = MATCHING_SKIPPED_NO_PEAKS if not matching_peaks else MATCHING_SKIPPED_AMORPHOUS
+        warnings.append(_skipped_matching_warning(skipped_reason, quality_dict, snr_k))
+        if len(matching_peaks) < len(active_peaks) and matching_peaks:
+            warnings.append(
+                f"Only the {len(matching_peaks)} strongest separated peaks were used for matching."
+            )
+        fwhm_metrics = (
+            compute_peak_fwhm_and_scherrer(
+                raw_points=measurement.raw_points,
+                peaks=matching_peaks,
+                wavelength=wavelength,
+                background=background_values if background_values else None,
+                scherrer_k=scherrer_k,
+                instrumental_fwhm_deg=instrumental_fwhm_deg,
+            )
+            if matching_peaks
+            else []
+        )
+        obs_range = _compute_obs_range(measurement, matching_peaks, tolerance)
+        return _build_report(
+            measurement=measurement,
+            input_label=input_label,
+            wavelength=wavelength,
+            detected_peaks=detected_peaks,
+            matching_peaks=matching_peaks,
+            phase_matches=[],
+            peak_interpretations=[],
+            impurity_phase_matches=[],
+            unexplained_peaks=[],
+            metadata={
+                "reference_library_path": str(reference_path),
+                "reference_source_files": [],
+                "reference_phase_count_total": None,
+                "reference_phase_count": None,
+                "matching_peak_count": len(matching_peaks),
+                "analysis_params": analysis_params,
+                "background_points": _background_points(measurement, background_values),
+                "peak_fwhm_metrics": fwhm_metrics,
+                "excluded_peaks": excluded_peaks,
+                "warnings": warnings,
+                "obs_range": [round(obs_range[0], 3), round(obs_range[1], 3)],
+                "completeness_mode": completeness_mode,
+                "completeness_rejected_count": 0,
+                "impurity_completeness_rejected_count": 0,
+                "selected_primary_phase_id": None,
+                "residual_peaks": [],
+                **signal_metadata,
+                "matching_skipped_reason": skipped_reason,
+            },
+            battery_diagnostics={"detected": False},
+        )
+
     if not matching_peaks:
         raise ValueError("No peaks satisfied the matching threshold.")
 
@@ -398,9 +554,6 @@ def _execute_analysis_pipeline(
         scope=library_scope,
         exclude_jade_exports=exclude_jade_exports,
     )
-    req_set = _normalize_elements(required_elements)
-    allow_set = _normalize_elements(allowed_elements)
-    excl_set = _normalize_elements(excluded_elements)
 
     phases = _filter_phases(
         phases=all_phases,
@@ -425,6 +578,7 @@ def _execute_analysis_pipeline(
         min_relative_intensity=min_relative_intensity,
         obs_range=obs_range,
         major_reference_intensity=MAJOR_REFERENCE_INTENSITY,
+        **_noise_curve_kwargs(rank_phases, noise_curve),
     )
     reliable_raw = [
         phase_match
@@ -467,6 +621,11 @@ def _execute_analysis_pipeline(
     impurity_completeness_rejected_count = 0
     if active_primary is not None and residual_peaks:
         norm_residual_peaks = _renormalize_peaks(residual_peaks)
+        # Residual peaks are re-normalized to their own strongest = 100 %; rescale the floor too.
+        max_residual_rel = max(peak.relative_intensity for peak in residual_peaks)
+        residual_noise_curve = (
+            _rescale_noise_curve(noise_curve, 100.0 / max_residual_rel) if max_residual_rel > 0 else None
+        )
         primary_identity = _phase_identity(active_primary.phase)
         impurity_pool = [
             phase
@@ -482,6 +641,7 @@ def _execute_analysis_pipeline(
             min_relative_intensity=min_relative_intensity,
             obs_range=obs_range,
             major_reference_intensity=MAJOR_REFERENCE_INTENSITY,
+            **_noise_curve_kwargs(rank_impurity_phases, residual_noise_curve),
         )
         reliable_impurities = [
             match
@@ -537,26 +697,12 @@ def _execute_analysis_pipeline(
         if measurement.kind == "profile"
         else []
     )
-    background_points = (
-        [(pt[0], bg) for pt, bg in zip(measurement.raw_points, background_values)]
-        if background_values
-        else []
-    )
+    background_points = _background_points(measurement, background_values)
 
-    warnings: list[str] = []
-    dropped_rows = int(measurement.metadata.get("dropped_out_of_range_rows") or 0)
-    if dropped_rows > 0:
+    if regime == REGIME_LOW:
         warnings.append(
-            f"Ignored {dropped_rows} out-of-range row(s) outside 0.5–179.5 deg 2theta during parsing."
-        )
-    if len(detected_peaks) >= 50:
-        warnings.append(
-            f"{len(detected_peaks)} peaks were initially detected. This is unusually high for phase matching and usually means noise or background ripples are also being counted as peaks."
-        )
-    if excluded_peaks:
-        warnings.append(
-            f"Excluded {len(excluded_peaks)} peak(s) near masked 2theta position(s) "
-            f"{', '.join(f'{pos:.2f}' for pos in excl_positions)} deg before phase matching."
+            f"Low-crystallinity or noisy XRD pattern (max SNR {float(quality_dict.get('max_peak_snr') or 0.0):.1f}). "
+            "Candidate matches should be treated cautiously against SNR-limited observability."
         )
     if len(matching_peaks) < len(active_peaks):
         warnings.append(
@@ -585,43 +731,17 @@ def _execute_analysis_pipeline(
             f"(score {fallback_phase_match.score:.3f}, matched peaks {len(fallback_phase_match.matched_peaks)})."
         )
 
-    analysis_params = {
-        "wavelength": wavelength,
-        "min_relative_intensity": min_relative_intensity,
-        "min_prominence": min_prominence,
-        "min_separation": min_separation,
-        "tolerance": tolerance,
-        "top_phase_count": top_phase_count,
-        "max_peak_count": max_peak_count,
-        "library_scope": library_scope,
-        "subtract_background": subtract_background,
-        "exclude_exotic_high_pressure": exclude_exotic_high_pressure,
-        "required_elements": sorted(req_set),
-        "allowed_elements": sorted(allow_set),
-        "excluded_elements": sorted(excl_set),
-        "scherrer_k": scherrer_k,
-        "instrumental_fwhm_deg": instrumental_fwhm_deg,
-        "excluded_peak_positions": excl_positions,
-        "excluded_peak_tolerance": mask_tol,
-        "completeness_mode": completeness_mode,
-        "major_reference_intensity": MAJOR_REFERENCE_INTENSITY,
-        "selected_primary_phase_id": selected_primary_phase_id,
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    }
-
-    report = AnalysisReport(
-        input_path=input_label,
-        measurement_kind=measurement.kind,
+    return _build_report(
+        measurement=measurement,
+        input_label=input_label,
         wavelength=wavelength,
         detected_peaks=detected_peaks,
+        matching_peaks=matching_peaks,
         phase_matches=shown_phase_matches,
         peak_interpretations=peak_interpretations,
-        raw_profile_points=list(measurement.raw_points),
-        matching_peaks=matching_peaks,
         impurity_phase_matches=impurity_phase_matches,
         unexplained_peaks=unexplained_peaks,
         metadata={
-            **measurement.metadata,
             "reference_library_path": str(reference_path),
             "reference_source_files": [str(source_path) for source_path in source_paths],
             "reference_phase_count_total": len(all_phases),
@@ -638,9 +758,95 @@ def _execute_analysis_pipeline(
             "impurity_completeness_rejected_count": impurity_completeness_rejected_count,
             "selected_primary_phase_id": active_primary_id,
             "residual_peaks": residual_peaks,
+            **signal_metadata,
+            "matching_skipped_reason": None,
         },
     )
-    report.metadata["battery_diagnostics"] = analyze_layered_oxide(report)
+
+
+def _background_points(measurement: Measurement, background_values: list[float]) -> list[tuple[float, float]]:
+    if not background_values:
+        return []
+    return [(pt[0], bg) for pt, bg in zip(measurement.raw_points, background_values)]
+
+
+def _input_warnings(
+    measurement: Measurement,
+    detected_peaks: list[Peak],
+    excluded_peaks: list[Peak],
+    excl_positions: list[float],
+) -> list[str]:
+    """Warnings shared by the matching and the matching-skipped (amorphous) paths."""
+    warnings: list[str] = []
+    dropped_rows = int(measurement.metadata.get("dropped_out_of_range_rows") or 0)
+    if dropped_rows > 0:
+        warnings.append(
+            f"Ignored {dropped_rows} out-of-range row(s) outside 0.5–179.5 deg 2theta during parsing."
+        )
+    if len(detected_peaks) >= 50:
+        warnings.append(
+            f"{len(detected_peaks)} peaks were initially detected. This is unusually high for phase matching and usually means noise or background ripples are also being counted as peaks."
+        )
+    if excluded_peaks:
+        warnings.append(
+            f"Excluded {len(excluded_peaks)} peak(s) near masked 2theta position(s) "
+            f"{', '.join(f'{pos:.2f}' for pos in excl_positions)} deg before phase matching."
+        )
+    return warnings
+
+
+def _skipped_matching_warning(reason: str, quality_dict: dict[str, Any], snr_k: float) -> str:
+    n_suppressed = int(quality_dict.get("n_suppressed_noise_peaks") or 0)
+    if reason == MATCHING_SKIPPED_NO_PEAKS:
+        return (
+            f"No peaks cleared the SNR threshold ({snr_k:.1f} sigma; {n_suppressed} noise fluctuation(s) "
+            "suppressed). Lower SNR threshold or enable force-match to inspect weak features."
+        )
+    max_snr = float(quality_dict.get("max_peak_snr") or 0.0)
+    halo = quality_dict.get("halo") or None
+    if halo:
+        halo_2t = float(halo.get("center_2theta") or 0.0)
+        return (
+            f"Amorphous or noise-dominated XRD pattern detected (max SNR {max_snr:.1f}, halo ~{halo_2t:.1f} deg, "
+            f"{n_suppressed} noise fluctuation(s) suppressed). Phase matching skipped to avoid false mineral hits."
+        )
+    return (
+        f"Amorphous or noise-dominated XRD pattern detected (max SNR {max_snr:.1f}, "
+        f"{n_suppressed} noise fluctuation(s) suppressed). Phase matching skipped to avoid false mineral hits."
+    )
+
+
+def _build_report(
+    *,
+    measurement: Measurement,
+    input_label: str,
+    wavelength: float,
+    detected_peaks: list[Peak],
+    matching_peaks: list[Peak],
+    phase_matches: list[PhaseMatch],
+    peak_interpretations: list[Any],
+    impurity_phase_matches: list[PhaseMatch],
+    unexplained_peaks: list[Peak],
+    metadata: dict[str, Any],
+    battery_diagnostics: dict[str, Any] | None = None,
+) -> AnalysisReport:
+    """Single construction point for ``AnalysisReport`` (matching and matching-skipped paths)."""
+    report = AnalysisReport(
+        input_path=input_label,
+        measurement_kind=measurement.kind,
+        wavelength=wavelength,
+        detected_peaks=detected_peaks,
+        phase_matches=phase_matches,
+        peak_interpretations=peak_interpretations,
+        raw_profile_points=list(measurement.raw_points),
+        matching_peaks=matching_peaks,
+        impurity_phase_matches=impurity_phase_matches,
+        unexplained_peaks=unexplained_peaks,
+        metadata={**measurement.metadata, **metadata},
+    )
+    report.metadata["battery_diagnostics"] = (
+        battery_diagnostics if battery_diagnostics is not None else analyze_layered_oxide(report)
+    )
     return report
 
 
@@ -668,6 +874,9 @@ def run_analysis(
     excluded_peak_tolerance: float | None = None,
     completeness_mode: str = DEFAULT_COMPLETENESS_MODE,
     selected_primary_phase_id: str | None = None,
+    snr_k: float = DEFAULT_SNR_K,
+    bg_w_half_deg: float = DEFAULT_BG_W_HALF_DEG,
+    force_match_amorphous: bool = False,
 ) -> AnalysisReport:
     measurement = parse_txt_file(
         path=input_path,
@@ -698,6 +907,9 @@ def run_analysis(
         excluded_peak_tolerance=excluded_peak_tolerance,
         completeness_mode=completeness_mode,
         selected_primary_phase_id=selected_primary_phase_id,
+        snr_k=snr_k,
+        bg_w_half_deg=bg_w_half_deg,
+        force_match_amorphous=force_match_amorphous,
     )
 
 
@@ -726,6 +938,9 @@ def run_analysis_from_text(
     excluded_peak_tolerance: float | None = None,
     completeness_mode: str = DEFAULT_COMPLETENESS_MODE,
     selected_primary_phase_id: str | None = None,
+    snr_k: float = DEFAULT_SNR_K,
+    bg_w_half_deg: float = DEFAULT_BG_W_HALF_DEG,
+    force_match_amorphous: bool = False,
 ) -> AnalysisReport:
     measurement = parse_txt_content(
         text=text,
@@ -757,4 +972,7 @@ def run_analysis_from_text(
         excluded_peak_tolerance=excluded_peak_tolerance,
         completeness_mode=completeness_mode,
         selected_primary_phase_id=selected_primary_phase_id,
+        snr_k=snr_k,
+        bg_w_half_deg=bg_w_half_deg,
+        force_match_amorphous=force_match_amorphous,
     )

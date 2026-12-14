@@ -188,7 +188,7 @@ class UpgradedFeaturesTest(unittest.TestCase):
             "RuO2",
             "CuO (Tenorite)",
             "V2O5 (Shcherbinaite)",
-            "SiO2-quartz",
+            "Quartz-alpha",
         ]
         for name in expected:
             self.assertIn(name, by_name, msg=f"Missing curated phase: {name}")

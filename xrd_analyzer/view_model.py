@@ -229,6 +229,9 @@ def build_dashboard_view_model(report: AnalysisReport) -> dict[str, Any]:
         "warnings": list(report.metadata.get("warnings") or []),
         "analysis_params": params,
         "battery_diagnostics": battery_diag,
+        "signal_quality": report.metadata.get("signal_quality") or {},
+        "matching_skipped_reason": report.metadata.get("matching_skipped_reason"),
+        "rejected_noise_peaks": list(report.metadata.get("rejected_noise_peaks") or []),
         "disclaimer": (
             "First-pass search-match screening only. Confirm final phase identity with full CIF "
             "Rietveld refinement and domain constraints (no K-alpha2 stripping or quantitative phase fraction)."
@@ -301,6 +304,109 @@ def _inline_svg_spectrum(report: AnalysisReport, width: int = 860, height: int =
     return "\n".join(svg_parts)
 
 
+def _signal_quality_html(vm: dict[str, Any]) -> str:
+    sq = vm.get("signal_quality") or {}
+    regime = sq.get("crystallinity_regime")
+    if not regime or regime == "n/a":
+        return ""
+    parts = [
+        f"Regime: <b>{html.escape(str(regime))}</b>",
+        f"Max SNR {float(sq.get('max_peak_snr') or 0.0):.1f}",
+        f"Noise sigma {float(sq.get('noise_sigma') or 0.0):.4g} ({html.escape(str(sq.get('noise_model', '-')))})",
+        f"Suppressed noise peaks {int(sq.get('n_suppressed_noise_peaks') or 0)}",
+    ]
+    halo = sq.get("halo") or None
+    if halo:
+        parts.append(
+            f"Amorphous halo ~{float(halo.get('center_2theta') or 0.0):.1f}&deg; "
+            f"(d {float(halo.get('d_spacing') or 0.0):.2f} &Aring;, FWHM {float(halo.get('fwhm_deg') or 0.0):.1f}&deg;)"
+        )
+    if sq.get("ci_apparent") is not None:
+        parts.append(f"Apparent CI {float(sq['ci_apparent']):.2f}")
+    skipped = vm.get("matching_skipped_reason")
+    if skipped:
+        parts.append(f"Phase matching skipped: {html.escape(str(skipped))}")
+    return f'<div class="card"><h2>Signal Quality</h2><p class="meta">{" &middot; ".join(parts)}</p></div>'
+
+
+def _html_num(value: Any, digits: int) -> str:
+    try:
+        return f"{float(value):.{digits}f}"
+    except (TypeError, ValueError):
+        return "-"
+
+
+def _battery_kpi(diag: dict[str, Any]) -> tuple[str, str]:
+    """4th KPI card: layered I(003)/I(104), or the olivine cell volume / state when no layered oxide."""
+    ratio = diag.get("i003_i104_ratio")
+    lfp = diag.get("lfp") or {}
+    if not diag.get("detected") and lfp.get("detected"):
+        lfp_lat = lfp.get("lattice") or {}
+        if lfp_lat.get("volume_a3") is not None:
+            return "Olivine LFP V (&Aring;&sup3;)", _html_num(lfp_lat["volume_a3"], 1)
+        return "Olivine LFP State", html.escape(str(lfp.get("phase_state") or "-"))
+    return "Layered I(003)/I(104)", html.escape(str(ratio)) if ratio is not None else "-"
+
+
+def _superlattice_html(diag: dict[str, Any]) -> str:
+    sl = diag.get("superlattice") or {}
+    if sl.get("detected"):
+        pct = sl.get("i_super_over_003_pct")
+        parts = [
+            f"detected at {_html_num(sl.get('peak_two_theta'), 2)}&deg; "
+            f"(d = {_html_num(sl.get('d_spacing'), 3)} &Aring;)",
+        ]
+        if pct is not None:
+            parts.append(f"I/I(003) = {_html_num(pct, 1)} %")
+        if sl.get("snr") is not None:
+            parts.append(f"SNR {_html_num(sl.get('snr'), 1)}")
+        parts.append(f"source: {html.escape(str(sl.get('source') or '-'))}")
+        return (
+            '<p class="meta"><b>LMR honeycomb superlattice (C2/m, 20&ndash;25&deg;):</b> '
+            + " &middot; ".join(parts) + "</p>"
+        )
+    if diag.get("is_lmr_match"):
+        return (
+            '<p class="meta"><b>LMR honeycomb superlattice (C2/m, 20&ndash;25&deg;):</b> not resolved. '
+            f"{html.escape(str(sl.get('note') or ''))}</p>"
+        )
+    return ""
+
+
+def _lfp_html(diag: dict[str, Any]) -> str:
+    lfp = diag.get("lfp") or {}
+    if not lfp.get("detected"):
+        return ""
+    lfp_lat = lfp.get("lattice") or {}
+    lattice_text = (
+        f"a = {_html_num(lfp_lat.get('a_angstrom'), 4)} &Aring;, b = {_html_num(lfp_lat.get('b_angstrom'), 4)} &Aring;, "
+        f"c = {_html_num(lfp_lat.get('c_angstrom'), 4)} &Aring;, V = {_html_num(lfp_lat.get('volume_a3'), 2)} &Aring;&sup3; "
+        f"({int(lfp_lat.get('reflections_used') or 0)} reflections)"
+        if lfp_lat
+        else "Orthorhombic lattice fit unavailable"
+    )
+    markers = list(lfp.get("fp_marker_peaks") or []) + list(lfp.get("lfp_marker_peaks") or [])
+    extra = []
+    if lfp.get("two_phase_fp_detected"):
+        marker_text = ", ".join(f"{_html_num(p, 2)}&deg;" for p in markers) if markers else "impurity match"
+        extra.append(f"<p>LiFePO<sub>4</sub>/FePO<sub>4</sub> two-phase coexistence (markers: {marker_text}).</p>")
+    hints = lfp.get("impurity_hints") or []
+    if hints:
+        extra.append(
+            "<p>Possible synthesis impurities: " + html.escape(", ".join(str(h) for h in hints)) + "</p>"
+        )
+    return (
+        '<div class="card">\n'
+        "    <h2>Olivine LFP / LMFP Structural Diagnostics (Pnma)</h2>\n"
+        f"    <p>{html.escape(str(lfp.get('note') or ''))}</p>\n"
+        f"    <p class=\"meta\">Phase: <b>{html.escape(str(lfp.get('olivine_phase') or '-'))}</b> "
+        f"({html.escape(str(lfp.get('source') or '-'))}) &middot; State: {html.escape(str(lfp.get('phase_state') or '-'))} "
+        f"&middot; I(020)/I(200) = {_html_num(lfp.get('i020_i200_ratio'), 2)} &middot; {lattice_text}</p>\n"
+        + "".join(f"    {block}\n" for block in extra)
+        + "  </div>"
+    )
+
+
 def export_html_report(report: AnalysisReport) -> str:
     """Render a clean self-contained 1-page printable HTML report."""
     vm = build_dashboard_view_model(report)
@@ -310,8 +416,12 @@ def export_html_report(report: AnalysisReport) -> str:
         if primary
         else "No reliable candidate"
     )
-    diag = vm["battery_diagnostics"]
+    signal_quality_block = _signal_quality_html(vm)
+    diag = vm["battery_diagnostics"] or {}
     lat = diag.get("lattice") or {}
+    superlattice_block = _superlattice_html(diag)
+    lfp_block = _lfp_html(diag)
+    kpi4_label, kpi4_value = _battery_kpi(diag)
 
     cand_rows_html = "\n".join(
         f"<tr><td>{r['Rank']}</td><td>{html.escape(str(r['Phase']))}</td>"
@@ -361,9 +471,10 @@ def export_html_report(report: AnalysisReport) -> str:
     <div class="kpi"><div class="lbl">Primary Candidate</div><div class="val">{primary_title}</div></div>
     <div class="kpi"><div class="lbl">Match Quality</div><div class="val">{html.escape(vm['quality_label'])}</div></div>
     <div class="kpi"><div class="lbl">Peaks Used</div><div class="val">{len(report.matching_peaks)} / {len(report.detected_peaks)}</div></div>
-    <div class="kpi"><div class="lbl">Layered I(003)/I(104)</div><div class="val">{diag.get('i003_i104_ratio') if diag.get('i003_i104_ratio') is not None else '-'}</div></div>
+    <div class="kpi"><div class="lbl">{kpi4_label}</div><div class="val">{kpi4_value}</div></div>
   </div>
   <div class="card"><h2>Diffraction Pattern</h2>{svg_block}</div>
+  {signal_quality_block}
   <div class="card">
     <h2>Top Candidate Phases</h2>
     <table><thead><tr><th>#</th><th>Phase</th><th>Formula</th><th>Score</th><th>Coverage</th><th>Obs. Support</th><th>Matched</th></tr></thead>
@@ -373,11 +484,13 @@ def export_html_report(report: AnalysisReport) -> str:
     <h2>Battery Layered-Oxide Diagnostics</h2>
     <p>{html.escape(diag.get('cation_mixing_note', ''))}</p>
     <p class="meta">Hexagonal lattice estimate: a = {lat.get('a_angstrom', '-')} &Aring;, c = {lat.get('c_angstrom', '-')} &Aring;, c/a = {lat.get('c_over_a', '-')} &middot; Doublet (006)/(102) split: {diag.get('doublet_006_102_split_deg', '-')} &deg; &middot; (108)/(110) split: {diag.get('doublet_108_110_split_deg', '-')} &deg;</p>
+    {superlattice_block}
   </div>
+  {lfp_block}
   <div class="card">
     <h2>Detected Peaks &amp; Scherrer Size</h2>
     <table><thead><tr><th>2theta (&deg;)</th><th>d (&Aring;)</th><th>Rel.I (%)</th><th>FWHM (&deg;)</th><th>Scherrer D (nm)</th><th>Role</th><th>Candidate Assignments</th></tr></thead>
-    <tbody>{peak_rows_html}</tbody></table>
+    <tbody>{peak_rows_html or '<tr><td colspan="7">No peaks above the noise threshold</td></tr>'}</tbody></table>
   </div>
   <p class="note">{html.escape(vm['disclaimer'])}</p>
 </body>

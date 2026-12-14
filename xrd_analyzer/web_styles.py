@@ -448,6 +448,52 @@ footer {{ visibility: hidden; }}
 }}
 .xrd-mask-label {{ font-size: 0.76rem; font-weight: 600; color: {INK_3}; margin: 0.55rem 0 0.15rem 0; }}
 
+/* ============================================================ noise threshold quick bar */
+.st-key-xrd_noise_bar {{
+    background: {SURFACE};
+    box-shadow: {RING};
+    border-radius: 10px;
+    padding: 6px 12px;
+    margin: 0.25rem 0 0.55rem 0;
+    font-variant-numeric: tabular-nums;
+}}
+.st-key-xrd_noise_bar [data-testid="stButton"] button {{
+    min-height: 30px;
+    padding: 2px 10px !important;
+    border-radius: 7px;
+}}
+.st-key-xrd_noise_bar [data-testid="stButton"] button p {{
+    font-size: 0.8rem !important;
+    font-weight: 580;
+    white-space: nowrap;
+}}
+.xrd-noise-chip {{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: {INK_2};
+    white-space: nowrap;
+}}
+.xrd-noise-chip .sw {{
+    display: inline-block;
+    width: 16px;
+    height: 0;
+    border-top: 2px dashed #D97706;
+}}
+.xrd-noise-chip b {{
+    color: {INK};
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+}}
+.xrd-noise-stat {{
+    font-size: 0.78rem;
+    color: {INK_3};
+    white-space: nowrap;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}}
+
 /* ============================================================ downloads / footer */
 .xrd-section-label {{
     font-size: 0.86rem;

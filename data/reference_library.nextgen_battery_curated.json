@@ -1,0 +1,2755 @@
+{
+  "metadata": {
+    "name": "Next-Gen Curated Battery / SSE / SIB / Catalyst Library",
+    "source_name": "nextgen-battery-curated",
+    "wavelength_angstrom": 1.5406,
+    "phase_count": 28,
+    "notes": "Bragg-exact Cu Kalpha1 reference cards for sodium-ion cathodes, solid electrolytes, next-gen Li-ion cathodes, precursors, anodes, electrocatalysts and binders."
+  },
+  "phases": [
+    {
+      "phase_id": "sib_p2_nnm",
+      "name": "P2-Na2/3Ni1/3Mn2/3O2",
+      "formula": "Na0.67Ni0.33Mn0.67O2",
+      "category": "battery cathode",
+      "notes": "P2 sodium layered oxide. Weak (<15 %) Na+/vacancy and Ni/Mn honeycomb superlattice reflections near 20.5, 22.3 and 25.8 deg 2theta (sqrt3 x sqrt3 in-plane supercell) are NOT listed here because they are not indexable on the P6_3/mmc subcell; treat them as ordering markers. Lattice: hexagonal P6_3/mmc (a=2.885, c=11.150 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "hexagonal",
+        "space_group": "P6_3/mmc",
+        "a": 2.885,
+        "b": 2.885,
+        "c": 11.15,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 15.884,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 2",
+          "d_spacing": 5.575,
+          "meaning": "Primary identification peak for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 32.0839,
+          "relative_intensity": 16.0,
+          "hkl": "0 0 4",
+          "d_spacing": 2.7875,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 35.9145,
+          "relative_intensity": 12.0,
+          "hkl": "1 0 0",
+          "d_spacing": 2.49848,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 36.8367,
+          "relative_intensity": 6.0,
+          "hkl": "1 0 1",
+          "d_spacing": 2.43802,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 39.4922,
+          "relative_intensity": 38.0,
+          "hkl": "1 0 2",
+          "d_spacing": 2.27999,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 43.6156,
+          "relative_intensity": 24.0,
+          "hkl": "1 0 3",
+          "d_spacing": 2.07352,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 48.916,
+          "relative_intensity": 15.0,
+          "hkl": "1 0 4",
+          "d_spacing": 1.86051,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 55.1622,
+          "relative_intensity": 5.0,
+          "hkl": "1 0 5",
+          "d_spacing": 1.6637,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 62.2086,
+          "relative_intensity": 11.0,
+          "hkl": "1 0 6",
+          "d_spacing": 1.4911,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 64.5527,
+          "relative_intensity": 13.0,
+          "hkl": "1 1 0",
+          "d_spacing": 1.4425,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        },
+        {
+          "two_theta": 66.9522,
+          "relative_intensity": 12.0,
+          "hkl": "1 1 2",
+          "d_spacing": 1.39651,
+          "meaning": "Supporting reflection for P2-Na2/3Ni1/3Mn2/3O2."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_o3_nfm111",
+      "name": "O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)",
+      "formula": "NaNi0.33Fe0.33Mn0.33O2",
+      "category": "battery cathode",
+      "notes": "O3 alpha-NaFeO2-type layered oxide (hexagonal setting, obverse -h+k+l=3n). Near-isostructural with O3-NaCrO2; use element filters (Ni/Fe/Mn vs Cr) to separate them. Lattice: trigonal R-3m (a=2.974, c=16.020 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "trigonal",
+        "space_group": "R-3m",
+        "a": 2.974,
+        "b": 2.974,
+        "c": 16.02,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 16.5878,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 3",
+          "d_spacing": 5.34,
+          "meaning": "Primary identification peak for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 33.5366,
+          "relative_intensity": 9.0,
+          "hkl": "0 0 6",
+          "d_spacing": 2.67,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 35.2663,
+          "relative_intensity": 22.0,
+          "hkl": "1 0 1",
+          "d_spacing": 2.54291,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 36.6204,
+          "relative_intensity": 38.0,
+          "hkl": "0 1 2",
+          "d_spacing": 2.45192,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 41.6588,
+          "relative_intensity": 70.0,
+          "hkl": "1 0 4",
+          "d_spacing": 2.16628,
+          "meaning": "Strong supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 45.1301,
+          "relative_intensity": 14.0,
+          "hkl": "0 1 5",
+          "d_spacing": 2.00739,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 53.5214,
+          "relative_intensity": 12.0,
+          "hkl": "1 0 7",
+          "d_spacing": 1.71077,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 58.3209,
+          "relative_intensity": 16.0,
+          "hkl": "0 1 8",
+          "d_spacing": 1.58089,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 62.3994,
+          "relative_intensity": 14.0,
+          "hkl": "1 1 0",
+          "d_spacing": 1.487,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        },
+        {
+          "two_theta": 65.0588,
+          "relative_intensity": 9.0,
+          "hkl": "1 1 3",
+          "d_spacing": 1.4325,
+          "meaning": "Supporting reflection for O3-NaNi1/3Fe1/3Mn1/3O2 (NFM111)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_p2_nfm",
+      "name": "P2-Na2/3Fe1/2Mn1/2O2",
+      "formula": "Na0.67Fe0.5Mn0.5O2",
+      "category": "battery cathode",
+      "notes": "P2 Fe/Mn sodium layered oxide (earth-abundant SIB cathode). Lattice: hexagonal P6_3/mmc (a=2.916, c=11.220 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "hexagonal",
+        "space_group": "P6_3/mmc",
+        "a": 2.916,
+        "b": 2.916,
+        "c": 11.22,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 15.7842,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 2",
+          "d_spacing": 5.61,
+          "meaning": "Primary identification peak for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 31.8784,
+          "relative_intensity": 15.0,
+          "hkl": "0 0 4",
+          "d_spacing": 2.805,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 35.5199,
+          "relative_intensity": 10.0,
+          "hkl": "1 0 0",
+          "d_spacing": 2.52533,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 36.4392,
+          "relative_intensity": 5.0,
+          "hkl": "1 0 1",
+          "d_spacing": 2.4637,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 39.0854,
+          "relative_intensity": 42.0,
+          "hkl": "1 0 2",
+          "d_spacing": 2.30278,
+          "meaning": "Strong supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 43.1913,
+          "relative_intensity": 22.0,
+          "hkl": "1 0 3",
+          "d_spacing": 2.0929,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 48.4644,
+          "relative_intensity": 16.0,
+          "hkl": "1 0 4",
+          "d_spacing": 1.87679,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 61.67,
+          "relative_intensity": 12.0,
+          "hkl": "1 0 6",
+          "d_spacing": 1.50283,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 63.7849,
+          "relative_intensity": 14.0,
+          "hkl": "1 1 0",
+          "d_spacing": 1.458,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        },
+        {
+          "two_theta": 66.1693,
+          "relative_intensity": 12.0,
+          "hkl": "1 1 2",
+          "d_spacing": 1.41112,
+          "meaning": "Supporting reflection for P2-Na2/3Fe1/2Mn1/2O2."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_nvp_nasicon",
+      "name": "Na3V2(PO4)3 (NVP)",
+      "formula": "Na3V2(PO4)3",
+      "category": "battery cathode",
+      "notes": "NASICON NVP. The (314) reflection requested in the spec violates the R-3c obverse condition (-h+k+l=3n); it is listed as the allowed, d-equivalent (134) reflection. Lattice: trigonal R-3c (a=8.729, c=21.805 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "trigonal",
+        "space_group": "R-3c",
+        "a": 8.729,
+        "b": 8.729,
+        "c": 21.805,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 14.2456,
+          "relative_intensity": 80.0,
+          "hkl": "0 1 2",
+          "d_spacing": 6.21228,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 20.0659,
+          "relative_intensity": 72.0,
+          "hkl": "1 0 4",
+          "d_spacing": 4.42155,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 20.331,
+          "relative_intensity": 32.0,
+          "hkl": "1 1 0",
+          "d_spacing": 4.3645,
+          "meaning": "Supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 23.7605,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 3",
+          "d_spacing": 3.74173,
+          "meaning": "Primary identification peak for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 24.9127,
+          "relative_intensity": 12.0,
+          "hkl": "2 0 2",
+          "d_spacing": 3.57124,
+          "meaning": "Supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 28.7175,
+          "relative_intensity": 40.0,
+          "hkl": "0 2 4",
+          "d_spacing": 3.10614,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 31.5548,
+          "relative_intensity": 10.0,
+          "hkl": "2 1 1",
+          "d_spacing": 2.83302,
+          "meaning": "Supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 32.0218,
+          "relative_intensity": 88.0,
+          "hkl": "1 1 6",
+          "d_spacing": 2.79276,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 35.4423,
+          "relative_intensity": 18.0,
+          "hkl": "2 1 4",
+          "d_spacing": 2.53068,
+          "meaning": "Supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 35.5998,
+          "relative_intensity": 55.0,
+          "hkl": "3 0 0",
+          "d_spacing": 2.51985,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 40.7826,
+          "relative_intensity": 12.0,
+          "hkl": "2 0 8",
+          "d_spacing": 2.21078,
+          "meaning": "Supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 46.3618,
+          "relative_intensity": 20.0,
+          "hkl": "1 3 4",
+          "d_spacing": 1.95689,
+          "meaning": "Supporting reflection for Na3V2(PO4)3 (NVP)."
+        },
+        {
+          "two_theta": 48.6277,
+          "relative_intensity": 22.0,
+          "hkl": "2 2 6",
+          "d_spacing": 1.87087,
+          "meaning": "Supporting reflection for Na3V2(PO4)3 (NVP)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_nvpf",
+      "name": "Na3V2(PO4)2F3 (NVPF)",
+      "formula": "Na3V2(PO4)2F3",
+      "category": "battery cathode",
+      "notes": "Fluorophosphate NVPF (pseudo-tetragonal P4_2/mnm description; strong 27.6/27.9 and 32.6 deg lines). Lattice: tetragonal P4_2/mnm (a=9.028, c=10.747 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "tetragonal",
+        "space_group": "P4_2/mnm",
+        "a": 9.028,
+        "b": 9.028,
+        "c": 10.747,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 16.4837,
+          "relative_intensity": 80.0,
+          "hkl": "0 0 2",
+          "d_spacing": 5.3735,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 19.6509,
+          "relative_intensity": 15.0,
+          "hkl": "2 0 0",
+          "d_spacing": 4.514,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 21.5994,
+          "relative_intensity": 20.0,
+          "hkl": "1 1 2",
+          "d_spacing": 4.11098,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 23.5195,
+          "relative_intensity": 12.0,
+          "hkl": "2 1 1",
+          "d_spacing": 3.77953,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 25.7551,
+          "relative_intensity": 25.0,
+          "hkl": "2 0 2",
+          "d_spacing": 3.45631,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 27.6128,
+          "relative_intensity": 70.0,
+          "hkl": "2 1 2",
+          "d_spacing": 3.22784,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 27.9302,
+          "relative_intensity": 100.0,
+          "hkl": "2 2 0",
+          "d_spacing": 3.19188,
+          "meaning": "Primary identification peak for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 32.6035,
+          "relative_intensity": 75.0,
+          "hkl": "2 2 2",
+          "d_spacing": 2.74425,
+          "meaning": "Strong supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 33.3214,
+          "relative_intensity": 10.0,
+          "hkl": "0 0 4",
+          "d_spacing": 2.68675,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 35.5805,
+          "relative_intensity": 15.0,
+          "hkl": "3 1 2",
+          "d_spacing": 2.52117,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 39.6804,
+          "relative_intensity": 25.0,
+          "hkl": "3 2 2",
+          "d_spacing": 2.26961,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        },
+        {
+          "two_theta": 39.9114,
+          "relative_intensity": 12.0,
+          "hkl": "4 0 0",
+          "d_spacing": 2.257,
+          "meaning": "Supporting reflection for Na3V2(PO4)2F3 (NVPF)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_nfpp",
+      "name": "Na4Fe3(PO4)2(P2O7) (NFPP)",
+      "formula": "Na4Fe3(PO4)2(P2O7)",
+      "category": "battery cathode",
+      "notes": "Mixed polyanion NFPP. The requested (012) reflection is forbidden by the n-glide (0kl: k+l=2n) and was replaced by (112). Lattice: orthorhombic Pn2_1a (a=18.080, b=6.530, c=10.650 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "orthorhombic",
+        "space_group": "Pn2_1a",
+        "a": 18.08,
+        "b": 6.53,
+        "c": 10.65,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 9.7762,
+          "relative_intensity": 25.0,
+          "hkl": "2 0 0",
+          "d_spacing": 9.04,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 12.8345,
+          "relative_intensity": 20.0,
+          "hkl": "2 0 1",
+          "d_spacing": 6.89192,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 15.9073,
+          "relative_intensity": 40.0,
+          "hkl": "0 1 1",
+          "d_spacing": 5.56689,
+          "meaning": "Strong supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 16.7348,
+          "relative_intensity": 30.0,
+          "hkl": "2 1 0",
+          "d_spacing": 5.29343,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 17.3467,
+          "relative_intensity": 18.0,
+          "hkl": "1 0 2",
+          "d_spacing": 5.10806,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 18.7045,
+          "relative_intensity": 35.0,
+          "hkl": "2 1 1",
+          "d_spacing": 4.74019,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 21.7154,
+          "relative_intensity": 45.0,
+          "hkl": "3 1 1",
+          "d_spacing": 4.08928,
+          "meaning": "Strong supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 22.0758,
+          "relative_intensity": 22.0,
+          "hkl": "1 1 2",
+          "d_spacing": 4.02333,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 27.2925,
+          "relative_intensity": 50.0,
+          "hkl": "0 2 0",
+          "d_spacing": 3.265,
+          "meaning": "Strong supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 29.281,
+          "relative_intensity": 100.0,
+          "hkl": "4 1 2",
+          "d_spacing": 3.04764,
+          "meaning": "Primary identification peak for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 32.1319,
+          "relative_intensity": 28.0,
+          "hkl": "0 2 2",
+          "d_spacing": 2.78344,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 32.7038,
+          "relative_intensity": 38.0,
+          "hkl": "6 1 0",
+          "d_spacing": 2.73607,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        },
+        {
+          "two_theta": 33.8405,
+          "relative_intensity": 30.0,
+          "hkl": "4 2 0",
+          "d_spacing": 2.64671,
+          "meaning": "Supporting reflection for Na4Fe3(PO4)2(P2O7) (NFPP)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_na2fep2o7",
+      "name": "Na2FeP2O7",
+      "formula": "Na2FeP2O7",
+      "category": "battery cathode",
+      "notes": "Pyrophosphate Na2FeP2O7; each listed hkl is the computed triclinic reflection nearest the literature 2theta (exact 1/d^2 from the full reciprocal metric tensor). The stated cell has no reflection at the ~13.0 deg literature line (nearest: (100) 14.43 deg) and indexes ~25.9 deg as (023) 26.41 deg; positions are kept exact to the stated lattice. Lattice: triclinic P-1 (a=6.425, b=9.389, c=11.018 A, alpha=64.35, beta=86.10, gamma=73.06 deg). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "triclinic",
+        "space_group": "P-1",
+        "a": 6.425,
+        "b": 9.389,
+        "c": 11.018,
+        "alpha": 64.35,
+        "beta": 86.1,
+        "gamma": 73.06
+      },
+      "peaks": [
+        {
+          "two_theta": 14.4325,
+          "relative_intensity": 45.0,
+          "hkl": "1 0 0",
+          "d_spacing": 6.13225,
+          "meaning": "Strong supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 15.7727,
+          "relative_intensity": 30.0,
+          "hkl": "1 1 1",
+          "d_spacing": 5.61408,
+          "meaning": "Supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 20.5414,
+          "relative_intensity": 35.0,
+          "hkl": "1 -1 0",
+          "d_spacing": 4.32027,
+          "meaning": "Supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 26.4086,
+          "relative_intensity": 50.0,
+          "hkl": "0 2 3",
+          "d_spacing": 3.37224,
+          "meaning": "Strong supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 29.8218,
+          "relative_intensity": 70.0,
+          "hkl": "1 0 -3",
+          "d_spacing": 2.99359,
+          "meaning": "Strong supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 30.995,
+          "relative_intensity": 55.0,
+          "hkl": "1 -1 2",
+          "d_spacing": 2.8829,
+          "meaning": "Strong supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 32.0816,
+          "relative_intensity": 100.0,
+          "hkl": "1 3 0",
+          "d_spacing": 2.78769,
+          "meaning": "Primary identification peak for Na2FeP2O7."
+        },
+        {
+          "two_theta": 34.4125,
+          "relative_intensity": 40.0,
+          "hkl": "1 1 -3",
+          "d_spacing": 2.60401,
+          "meaning": "Strong supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 38.0211,
+          "relative_intensity": 25.0,
+          "hkl": "1 -2 -4",
+          "d_spacing": 2.36475,
+          "meaning": "Supporting reflection for Na2FeP2O7."
+        },
+        {
+          "two_theta": 42.2992,
+          "relative_intensity": 22.0,
+          "hkl": "3 1 0",
+          "d_spacing": 2.13495,
+          "meaning": "Supporting reflection for Na2FeP2O7."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_pw_fe",
+      "name": "Prussian White Na2Fe[Fe(CN)6]",
+      "formula": "Na2Fe2C6N6",
+      "category": "battery cathode",
+      "notes": "Sodium-rich monoclinic Prussian White (PBA) cathode; rhombohedral/cubic dehydrated forms differ. Lattice: monoclinic P2_1/n (a=10.580, b=7.510, c=7.340 A, beta=92.10 deg). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "monoclinic",
+        "space_group": "P2_1/n",
+        "a": 10.58,
+        "b": 7.51,
+        "c": 7.34,
+        "alpha": 90.0,
+        "beta": 92.1,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 14.4553,
+          "relative_intensity": 15.0,
+          "hkl": "1 1 0",
+          "d_spacing": 6.12264,
+          "meaning": "Supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 16.757,
+          "relative_intensity": 85.0,
+          "hkl": "2 0 0",
+          "d_spacing": 5.28645,
+          "meaning": "Strong supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 16.8825,
+          "relative_intensity": 100.0,
+          "hkl": "0 1 1",
+          "d_spacing": 5.24743,
+          "meaning": "Primary identification peak for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 23.6754,
+          "relative_intensity": 45.0,
+          "hkl": "0 2 0",
+          "d_spacing": 3.755,
+          "meaning": "Strong supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 24.2485,
+          "relative_intensity": 60.0,
+          "hkl": "0 0 2",
+          "d_spacing": 3.66754,
+          "meaning": "Strong supporting reflection for Prussian White Na2Fe[Fe(CN)6]. Unresolved overlap with (2 1 1)."
+        },
+        {
+          "two_theta": 29.1472,
+          "relative_intensity": 35.0,
+          "hkl": "2 2 0",
+          "d_spacing": 3.06132,
+          "meaning": "Supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 30.1375,
+          "relative_intensity": 30.0,
+          "hkl": "2 0 2",
+          "d_spacing": 2.96295,
+          "meaning": "Supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 33.8865,
+          "relative_intensity": 35.0,
+          "hkl": "4 0 0",
+          "d_spacing": 2.64322,
+          "meaning": "Supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 34.1462,
+          "relative_intensity": 30.0,
+          "hkl": "0 2 2",
+          "d_spacing": 2.62372,
+          "meaning": "Supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        },
+        {
+          "two_theta": 41.7568,
+          "relative_intensity": 25.0,
+          "hkl": "4 2 0",
+          "d_spacing": 2.16142,
+          "meaning": "Supporting reflection for Prussian White Na2Fe[Fe(CN)6]."
+        }
+      ]
+    },
+    {
+      "phase_id": "sib_na044mno2",
+      "name": "Na0.44MnO2 (tunnel)",
+      "formula": "Na0.44MnO2",
+      "category": "battery cathode",
+      "notes": "S-shaped tunnel Na0.44MnO2 (Na4Mn9O18 type); characteristic low-angle (110)/(120)/(130) lines. Lattice: orthorhombic Pbam (a=9.095, b=26.310, c=2.825 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "orthorhombic",
+        "space_group": "Pbam",
+        "a": 9.095,
+        "b": 26.31,
+        "c": 2.825,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 10.2826,
+          "relative_intensity": 20.0,
+          "hkl": "1 1 0",
+          "d_spacing": 8.59589,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 11.82,
+          "relative_intensity": 12.0,
+          "hkl": "1 2 0",
+          "d_spacing": 7.48111,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 14.017,
+          "relative_intensity": 25.0,
+          "hkl": "1 3 0",
+          "d_spacing": 6.3131,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 16.6199,
+          "relative_intensity": 55.0,
+          "hkl": "1 4 0",
+          "d_spacing": 5.32977,
+          "meaning": "Strong supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 19.5047,
+          "relative_intensity": 40.0,
+          "hkl": "2 0 0",
+          "d_spacing": 4.5475,
+          "meaning": "Strong supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 20.235,
+          "relative_intensity": 22.0,
+          "hkl": "0 6 0",
+          "d_spacing": 4.385,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 23.7681,
+          "relative_intensity": 30.0,
+          "hkl": "2 4 0",
+          "d_spacing": 3.74056,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 28.8444,
+          "relative_intensity": 30.0,
+          "hkl": "1 8 0",
+          "d_spacing": 3.09276,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 30.2285,
+          "relative_intensity": 35.0,
+          "hkl": "3 2 0",
+          "d_spacing": 2.95423,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 34.1039,
+          "relative_intensity": 100.0,
+          "hkl": "3 5 0",
+          "d_spacing": 2.62687,
+          "meaning": "Primary identification peak for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 35.9857,
+          "relative_intensity": 40.0,
+          "hkl": "3 6 0",
+          "d_spacing": 2.4937,
+          "meaning": "Strong supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 37.6085,
+          "relative_intensity": 45.0,
+          "hkl": "2 1 1",
+          "d_spacing": 2.38974,
+          "meaning": "Strong supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 43.3147,
+          "relative_intensity": 35.0,
+          "hkl": "4 5 0",
+          "d_spacing": 2.08722,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        },
+        {
+          "two_theta": 66.0965,
+          "relative_intensity": 15.0,
+          "hkl": "0 0 2",
+          "d_spacing": 1.4125,
+          "meaning": "Supporting reflection for Na0.44MnO2 (tunnel)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_llzo_cubic",
+      "name": "Cubic LLZO (Ga/Al/Ta-doped)",
+      "formula": "Li6.4Ga0.2La3Zr2O12",
+      "category": "solid electrolyte",
+      "notes": "Garnet LLZO stabilised in the cubic Li-conducting polymorph; tetragonal I4_1/acd LLZO splits these lines (e.g. 16.7, 30.8 deg) and must not be merged with this card. Lattice: cubic Ia-3d (a=12.972 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "cubic",
+        "space_group": "Ia-3d",
+        "a": 12.972,
+        "b": 12.972,
+        "c": 12.972,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 16.7273,
+          "relative_intensity": 55.0,
+          "hkl": "2 1 1",
+          "d_spacing": 5.2958,
+          "meaning": "Strong supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 19.3381,
+          "relative_intensity": 20.0,
+          "hkl": "2 2 0",
+          "d_spacing": 4.58629,
+          "meaning": "Supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 25.6749,
+          "relative_intensity": 30.0,
+          "hkl": "3 2 1",
+          "d_spacing": 3.46691,
+          "meaning": "Supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 27.4813,
+          "relative_intensity": 45.0,
+          "hkl": "4 0 0",
+          "d_spacing": 3.243,
+          "meaning": "Strong supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 30.8008,
+          "relative_intensity": 100.0,
+          "hkl": "4 2 0",
+          "d_spacing": 2.90063,
+          "meaning": "Primary identification peak for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 32.3444,
+          "relative_intensity": 30.0,
+          "hkl": "3 3 2",
+          "d_spacing": 2.76564,
+          "meaning": "Supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 33.8249,
+          "relative_intensity": 40.0,
+          "hkl": "4 2 2",
+          "d_spacing": 2.6479,
+          "meaning": "Strong supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 35.2503,
+          "relative_intensity": 35.0,
+          "hkl": "4 3 1",
+          "d_spacing": 2.54402,
+          "meaning": "Supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 37.9611,
+          "relative_intensity": 65.0,
+          "hkl": "5 2 1",
+          "d_spacing": 2.36835,
+          "meaning": "Strong supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 42.9449,
+          "relative_intensity": 53.0,
+          "hkl": "6 1 1",
+          "d_spacing": 2.10434,
+          "meaning": "Strong supporting reflection for Cubic LLZO (Ga/Al/Ta-doped). Unresolved overlap with (5 3 2)."
+        },
+        {
+          "two_theta": 47.5,
+          "relative_intensity": 30.0,
+          "hkl": "6 3 1",
+          "d_spacing": 1.91262,
+          "meaning": "Supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 50.7078,
+          "relative_intensity": 30.0,
+          "hkl": "6 4 0",
+          "d_spacing": 1.79889,
+          "meaning": "Supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        },
+        {
+          "two_theta": 52.7664,
+          "relative_intensity": 30.0,
+          "hkl": "6 4 2",
+          "d_spacing": 1.73346,
+          "meaning": "Supporting reflection for Cubic LLZO (Ga/Al/Ta-doped)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_lpscl_argyrodite",
+      "name": "Li6PS5Cl (Argyrodite)",
+      "formula": "Li6PS5Cl",
+      "category": "solid electrolyte",
+      "notes": "Sulfide argyrodite solid electrolyte. Lattice: cubic F-43m (a=9.859 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "cubic",
+        "space_group": "F-43m",
+        "a": 9.859,
+        "b": 9.859,
+        "c": 9.859,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 15.5552,
+          "relative_intensity": 25.0,
+          "hkl": "1 1 1",
+          "d_spacing": 5.6921,
+          "meaning": "Supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 17.9801,
+          "relative_intensity": 15.0,
+          "hkl": "2 0 0",
+          "d_spacing": 4.9295,
+          "meaning": "Supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 25.5343,
+          "relative_intensity": 85.0,
+          "hkl": "2 2 0",
+          "d_spacing": 3.48568,
+          "meaning": "Strong supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 30.0373,
+          "relative_intensity": 100.0,
+          "hkl": "3 1 1",
+          "d_spacing": 2.9726,
+          "meaning": "Primary identification peak for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 31.4066,
+          "relative_intensity": 50.0,
+          "hkl": "2 2 2",
+          "d_spacing": 2.84605,
+          "meaning": "Strong supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 36.4231,
+          "relative_intensity": 20.0,
+          "hkl": "4 0 0",
+          "d_spacing": 2.46475,
+          "meaning": "Supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 39.823,
+          "relative_intensity": 25.0,
+          "hkl": "3 3 1",
+          "d_spacing": 2.26181,
+          "meaning": "Supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 40.9031,
+          "relative_intensity": 15.0,
+          "hkl": "4 2 0",
+          "d_spacing": 2.20454,
+          "meaning": "Supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 45.0102,
+          "relative_intensity": 30.0,
+          "hkl": "4 2 2",
+          "d_spacing": 2.01246,
+          "meaning": "Supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 47.9056,
+          "relative_intensity": 45.0,
+          "hkl": "5 1 1",
+          "d_spacing": 1.89737,
+          "meaning": "Strong supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 52.4605,
+          "relative_intensity": 50.0,
+          "hkl": "4 4 0",
+          "d_spacing": 1.74284,
+          "meaning": "Strong supporting reflection for Li6PS5Cl (Argyrodite)."
+        },
+        {
+          "two_theta": 55.0626,
+          "relative_intensity": 20.0,
+          "hkl": "5 3 1",
+          "d_spacing": 1.66648,
+          "meaning": "Supporting reflection for Li6PS5Cl (Argyrodite)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_lpsbr_argyrodite",
+      "name": "Li6PS5Br (Argyrodite)",
+      "formula": "Li6PS5Br",
+      "category": "solid electrolyte",
+      "notes": "Bromide argyrodite; larger cell than Li6PS5Cl shifts every line to lower 2theta. Lattice: cubic F-43m (a=9.985 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "cubic",
+        "space_group": "F-43m",
+        "a": 9.985,
+        "b": 9.985,
+        "c": 9.985,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 15.3577,
+          "relative_intensity": 25.0,
+          "hkl": "1 1 1",
+          "d_spacing": 5.76484,
+          "meaning": "Supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 17.7514,
+          "relative_intensity": 15.0,
+          "hkl": "2 0 0",
+          "d_spacing": 4.9925,
+          "meaning": "Supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 25.2068,
+          "relative_intensity": 85.0,
+          "hkl": "2 2 0",
+          "d_spacing": 3.53023,
+          "meaning": "Strong supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 29.6495,
+          "relative_intensity": 100.0,
+          "hkl": "3 1 1",
+          "d_spacing": 3.01059,
+          "meaning": "Primary identification peak for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 31.0003,
+          "relative_intensity": 50.0,
+          "hkl": "2 2 2",
+          "d_spacing": 2.88242,
+          "meaning": "Strong supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 35.9477,
+          "relative_intensity": 20.0,
+          "hkl": "4 0 0",
+          "d_spacing": 2.49625,
+          "meaning": "Supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 39.2996,
+          "relative_intensity": 25.0,
+          "hkl": "3 3 1",
+          "d_spacing": 2.29072,
+          "meaning": "Supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 40.3643,
+          "relative_intensity": 15.0,
+          "hkl": "4 2 0",
+          "d_spacing": 2.23271,
+          "meaning": "Supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 44.4117,
+          "relative_intensity": 30.0,
+          "hkl": "4 2 2",
+          "d_spacing": 2.03818,
+          "meaning": "Supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 47.264,
+          "relative_intensity": 45.0,
+          "hkl": "5 1 1",
+          "d_spacing": 1.92161,
+          "meaning": "Strong supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 51.7491,
+          "relative_intensity": 50.0,
+          "hkl": "4 4 0",
+          "d_spacing": 1.76512,
+          "meaning": "Strong supporting reflection for Li6PS5Br (Argyrodite)."
+        },
+        {
+          "two_theta": 54.3101,
+          "relative_intensity": 20.0,
+          "hkl": "5 3 1",
+          "d_spacing": 1.68777,
+          "meaning": "Supporting reflection for Li6PS5Br (Argyrodite)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_latp_nasicon",
+      "name": "LATP (NASICON)",
+      "formula": "Li1.3Al0.3Ti1.7(PO4)3",
+      "category": "solid electrolyte",
+      "notes": "Oxide NASICON Li-ion conductor. Lattice: trigonal R-3c (a=8.502, c=20.840 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "trigonal",
+        "space_group": "R-3c",
+        "a": 8.502,
+        "b": 8.502,
+        "c": 20.84,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 14.7198,
+          "relative_intensity": 48.15,
+          "hkl": "0 1 2",
+          "d_spacing": 6.01321,
+          "meaning": "Strong supporting reflection for LATP (NASICON)."
+        },
+        {
+          "two_theta": 20.8701,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 4",
+          "d_spacing": 4.25296,
+          "meaning": "Primary identification peak for LATP (NASICON). Unresolved overlap with (1 1 0)."
+        },
+        {
+          "two_theta": 24.5309,
+          "relative_intensity": 66.67,
+          "hkl": "1 1 3",
+          "d_spacing": 3.62595,
+          "meaning": "Strong supporting reflection for LATP (NASICON)."
+        },
+        {
+          "two_theta": 25.6427,
+          "relative_intensity": 7.41,
+          "hkl": "2 0 2",
+          "d_spacing": 3.47119,
+          "meaning": "Supporting reflection for LATP (NASICON)."
+        },
+        {
+          "two_theta": 29.6897,
+          "relative_intensity": 44.44,
+          "hkl": "0 2 4",
+          "d_spacing": 3.00661,
+          "meaning": "Strong supporting reflection for LATP (NASICON)."
+        },
+        {
+          "two_theta": 32.4311,
+          "relative_intensity": 11.11,
+          "hkl": "2 1 1",
+          "d_spacing": 2.75845,
+          "meaning": "Supporting reflection for LATP (NASICON)."
+        },
+        {
+          "two_theta": 33.2839,
+          "relative_intensity": 40.74,
+          "hkl": "1 1 6",
+          "d_spacing": 2.68969,
+          "meaning": "Strong supporting reflection for LATP (NASICON)."
+        },
+        {
+          "two_theta": 36.5834,
+          "relative_intensity": 40.74,
+          "hkl": "3 0 0",
+          "d_spacing": 2.45432,
+          "meaning": "Strong supporting reflection for LATP (NASICON). Unresolved overlap with (2 1 4)."
+        },
+        {
+          "two_theta": 42.4758,
+          "relative_intensity": 11.11,
+          "hkl": "2 0 8",
+          "d_spacing": 2.12648,
+          "meaning": "Supporting reflection for LATP (NASICON)."
+        },
+        {
+          "two_theta": 50.2864,
+          "relative_intensity": 14.81,
+          "hkl": "2 2 6",
+          "d_spacing": 1.81297,
+          "meaning": "Supporting reflection for LATP (NASICON)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_lagp_nasicon",
+      "name": "LAGP (NASICON)",
+      "formula": "Li1.5Al0.5Ge1.5(PO4)3",
+      "category": "solid electrolyte",
+      "notes": "Ge-NASICON Li-ion conductor (smaller cell than LATP). Lattice: trigonal R-3c (a=8.268, c=20.625 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "trigonal",
+        "space_group": "R-3c",
+        "a": 8.268,
+        "b": 8.268,
+        "c": 20.625,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 15.0511,
+          "relative_intensity": 65.0,
+          "hkl": "0 1 2",
+          "d_spacing": 5.88156,
+          "meaning": "Strong supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 21.2168,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 4",
+          "d_spacing": 4.18424,
+          "meaning": "Primary identification peak for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 21.4777,
+          "relative_intensity": 35.0,
+          "hkl": "1 1 0",
+          "d_spacing": 4.134,
+          "meaning": "Supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 25.1157,
+          "relative_intensity": 90.0,
+          "hkl": "1 1 3",
+          "d_spacing": 3.54283,
+          "meaning": "Strong supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 26.33,
+          "relative_intensity": 10.0,
+          "hkl": "2 0 2",
+          "d_spacing": 3.38213,
+          "meaning": "Supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 30.3701,
+          "relative_intensity": 60.0,
+          "hkl": "0 2 4",
+          "d_spacing": 2.94078,
+          "meaning": "Strong supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 33.365,
+          "relative_intensity": 15.0,
+          "hkl": "2 1 1",
+          "d_spacing": 2.68334,
+          "meaning": "Supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 33.8879,
+          "relative_intensity": 55.0,
+          "hkl": "1 1 6",
+          "d_spacing": 2.64312,
+          "meaning": "Strong supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 37.5014,
+          "relative_intensity": 25.0,
+          "hkl": "2 1 4",
+          "d_spacing": 2.39632,
+          "meaning": "Supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 37.6572,
+          "relative_intensity": 30.0,
+          "hkl": "3 0 0",
+          "d_spacing": 2.38677,
+          "meaning": "Supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 43.2082,
+          "relative_intensity": 15.0,
+          "hkl": "2 0 8",
+          "d_spacing": 2.09212,
+          "meaning": "Supporting reflection for LAGP (NASICON)."
+        },
+        {
+          "two_theta": 51.5515,
+          "relative_intensity": 20.0,
+          "hkl": "2 2 6",
+          "d_spacing": 1.77141,
+          "meaning": "Supporting reflection for LAGP (NASICON)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_lgps",
+      "name": "LGPS (Li10GeP2S12)",
+      "formula": "Li10GeP2S12",
+      "category": "solid electrolyte",
+      "notes": "Superionic LGPS-type thiophosphate. Lattice: tetragonal P4_2/nmc (a=8.718, c=12.634 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "tetragonal",
+        "space_group": "P4_2/nmc",
+        "a": 8.718,
+        "b": 8.718,
+        "c": 12.634,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 12.3254,
+          "relative_intensity": 35.0,
+          "hkl": "1 0 1",
+          "d_spacing": 7.17547,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 14.0082,
+          "relative_intensity": 20.0,
+          "hkl": "0 0 2",
+          "d_spacing": 6.317,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 14.3565,
+          "relative_intensity": 22.0,
+          "hkl": "1 1 0",
+          "d_spacing": 6.16456,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 20.1103,
+          "relative_intensity": 30.0,
+          "hkl": "1 1 2",
+          "d_spacing": 4.41191,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 20.3569,
+          "relative_intensity": 25.0,
+          "hkl": "2 0 0",
+          "d_spacing": 4.359,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 23.8659,
+          "relative_intensity": 40.0,
+          "hkl": "2 1 1",
+          "d_spacing": 3.72545,
+          "meaning": "Strong supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 24.7963,
+          "relative_intensity": 20.0,
+          "hkl": "2 0 2",
+          "d_spacing": 3.58773,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 26.8502,
+          "relative_intensity": 85.0,
+          "hkl": "2 1 2",
+          "d_spacing": 3.31777,
+          "meaning": "Strong supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 28.9447,
+          "relative_intensity": 100.0,
+          "hkl": "2 2 0",
+          "d_spacing": 3.08228,
+          "meaning": "Primary identification peak for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 33.9285,
+          "relative_intensity": 40.0,
+          "hkl": "3 0 2",
+          "d_spacing": 2.64004,
+          "meaning": "Strong supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 35.0564,
+          "relative_intensity": 25.0,
+          "hkl": "2 0 4",
+          "d_spacing": 2.55765,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 35.4995,
+          "relative_intensity": 30.0,
+          "hkl": "3 1 2",
+          "d_spacing": 2.52673,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 40.8757,
+          "relative_intensity": 20.0,
+          "hkl": "2 2 4",
+          "d_spacing": 2.20595,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        },
+        {
+          "two_theta": 41.3945,
+          "relative_intensity": 15.0,
+          "hkl": "4 0 0",
+          "d_spacing": 2.1795,
+          "meaning": "Supporting reflection for LGPS (Li10GeP2S12)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_beta_li3ps4",
+      "name": "beta-Li3PS4",
+      "formula": "Li3PS4",
+      "category": "solid electrolyte",
+      "notes": "Metastable beta-Li3PS4 (nanoporous / glass-ceramic route). Lattice: orthorhombic Pnma (a=12.820, b=8.220, c=6.120 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "orthorhombic",
+        "space_group": "Pnma",
+        "a": 12.82,
+        "b": 8.22,
+        "c": 6.12,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 16.0346,
+          "relative_intensity": 20.0,
+          "hkl": "1 0 1",
+          "d_spacing": 5.52296,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 17.531,
+          "relative_intensity": 55.0,
+          "hkl": "2 1 0",
+          "d_spacing": 5.05478,
+          "meaning": "Strong supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 18.0563,
+          "relative_intensity": 30.0,
+          "hkl": "0 1 1",
+          "d_spacing": 4.90887,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 20.0434,
+          "relative_intensity": 35.0,
+          "hkl": "2 0 1",
+          "d_spacing": 4.42647,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 21.6046,
+          "relative_intensity": 25.0,
+          "hkl": "0 2 0",
+          "d_spacing": 4.11,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 22.799,
+          "relative_intensity": 45.0,
+          "hkl": "2 1 1",
+          "d_spacing": 3.89731,
+          "meaning": "Strong supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 27.0208,
+          "relative_intensity": 40.0,
+          "hkl": "1 2 1",
+          "d_spacing": 3.29721,
+          "meaning": "Strong supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 27.654,
+          "relative_intensity": 100.0,
+          "hkl": "3 1 1",
+          "d_spacing": 3.22314,
+          "meaning": "Primary identification peak for beta-Li3PS4."
+        },
+        {
+          "two_theta": 27.8136,
+          "relative_intensity": 20.0,
+          "hkl": "4 0 0",
+          "d_spacing": 3.205,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 29.1601,
+          "relative_intensity": 20.0,
+          "hkl": "0 0 2",
+          "d_spacing": 3.06,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 29.6365,
+          "relative_intensity": 35.0,
+          "hkl": "2 2 1",
+          "d_spacing": 3.01188,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 31.484,
+          "relative_intensity": 30.0,
+          "hkl": "4 0 1",
+          "d_spacing": 2.83923,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 35.49,
+          "relative_intensity": 25.0,
+          "hkl": "4 2 0",
+          "d_spacing": 2.52739,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        },
+        {
+          "two_theta": 42.4367,
+          "relative_intensity": 20.0,
+          "hkl": "3 2 2",
+          "d_spacing": 2.12835,
+          "meaning": "Supporting reflection for beta-Li3PS4."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_li3incl6",
+      "name": "Li3InCl6 (Halide SSE)",
+      "formula": "Li3InCl6",
+      "category": "solid electrolyte",
+      "notes": "Li3MCl6-type halide solid electrolyte (ccp Cl sublattice, Li3YCl6/Li3ScCl6 family). Lattice: monoclinic C2/m (a=6.395, b=11.045, c=6.385 A, beta=109.75 deg). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "monoclinic",
+        "space_group": "C2/m",
+        "a": 6.395,
+        "b": 11.045,
+        "c": 6.385,
+        "alpha": 90.0,
+        "beta": 109.75,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 14.7291,
+          "relative_intensity": 45.0,
+          "hkl": "0 0 1",
+          "d_spacing": 6.00941,
+          "meaning": "Strong supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 16.036,
+          "relative_intensity": 15.0,
+          "hkl": "0 2 0",
+          "d_spacing": 5.5225,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 16.7615,
+          "relative_intensity": 18.0,
+          "hkl": "1 1 0",
+          "d_spacing": 5.28505,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 18.7685,
+          "relative_intensity": 14.0,
+          "hkl": "1 1 -1",
+          "d_spacing": 4.72417,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 21.8399,
+          "relative_intensity": 10.0,
+          "hkl": "0 2 1",
+          "d_spacing": 4.06625,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 28.3031,
+          "relative_intensity": 50.0,
+          "hkl": "2 0 -1",
+          "d_spacing": 3.15067,
+          "meaning": "Strong supporting reflection for Li3InCl6 (Halide SSE). Unresolved overlap with (1 3 0)."
+        },
+        {
+          "two_theta": 29.657,
+          "relative_intensity": 30.0,
+          "hkl": "1 3 -1",
+          "d_spacing": 3.00985,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 34.288,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 -2",
+          "d_spacing": 2.61318,
+          "meaning": "Primary identification peak for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 34.4465,
+          "relative_intensity": 35.0,
+          "hkl": "1 3 1",
+          "d_spacing": 2.60152,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 37.5715,
+          "relative_intensity": 30.0,
+          "hkl": "1 3 -2",
+          "d_spacing": 2.39201,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 49.3617,
+          "relative_intensity": 40.0,
+          "hkl": "3 3 -1",
+          "d_spacing": 1.84475,
+          "meaning": "Strong supporting reflection for Li3InCl6 (Halide SSE)."
+        },
+        {
+          "two_theta": 49.4738,
+          "relative_intensity": 35.0,
+          "hkl": "0 6 0",
+          "d_spacing": 1.84083,
+          "meaning": "Supporting reflection for Li3InCl6 (Halide SSE)."
+        }
+      ]
+    },
+    {
+      "phase_id": "sse_nzsp_nasicon",
+      "name": "NZSP (Na3Zr2Si2PO12)",
+      "formula": "Na3Zr2Si2PO12",
+      "category": "solid electrolyte",
+      "notes": "Monoclinic NASICON Na-ion conductor (rhombohedral R-3c above ~150 C). Lattice: monoclinic C2/c (a=15.645, b=9.049, c=9.215 A, beta=123.72 deg). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "monoclinic",
+        "space_group": "C2/c",
+        "a": 15.645,
+        "b": 9.049,
+        "c": 9.215,
+        "alpha": 90.0,
+        "beta": 123.72,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 11.9027,
+          "relative_intensity": 28.0,
+          "hkl": "1 1 0",
+          "d_spacing": 7.42929,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 13.5984,
+          "relative_intensity": 24.0,
+          "hkl": "2 0 0",
+          "d_spacing": 6.50645,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 13.7097,
+          "relative_intensity": 32.0,
+          "hkl": "1 1 -1",
+          "d_spacing": 6.45387,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 19.0756,
+          "relative_intensity": 16.0,
+          "hkl": "1 1 1",
+          "d_spacing": 4.64882,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 19.2644,
+          "relative_intensity": 44.0,
+          "hkl": "2 0 -2",
+          "d_spacing": 4.60368,
+          "meaning": "Strong supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 19.633,
+          "relative_intensity": 100.0,
+          "hkl": "3 1 -1",
+          "d_spacing": 4.51808,
+          "meaning": "Primary identification peak for NZSP (Na3Zr2Si2PO12). Unresolved overlap with (0 2 0)."
+        },
+        {
+          "two_theta": 22.9429,
+          "relative_intensity": 52.0,
+          "hkl": "3 1 -2",
+          "d_spacing": 3.87319,
+          "meaning": "Strong supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 23.9363,
+          "relative_intensity": 36.0,
+          "hkl": "2 2 0",
+          "d_spacing": 3.71465,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 24.1118,
+          "relative_intensity": 32.0,
+          "hkl": "4 0 -2",
+          "d_spacing": 3.68801,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 29.8449,
+          "relative_intensity": 24.0,
+          "hkl": "2 2 1",
+          "d_spacing": 2.99132,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        },
+        {
+          "two_theta": 30.3899,
+          "relative_intensity": 36.0,
+          "hkl": "3 1 1",
+          "d_spacing": 2.93891,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12). Unresolved overlap with (4 2 -1)."
+        },
+        {
+          "two_theta": 30.5453,
+          "relative_intensity": 24.0,
+          "hkl": "0 2 2",
+          "d_spacing": 2.92431,
+          "meaning": "Supporting reflection for NZSP (Na3Zr2Si2PO12)."
+        }
+      ]
+    },
+    {
+      "phase_id": "ncm90_layered",
+      "name": "NCM90 / NCMA-layered",
+      "formula": "LiNi0.9Co0.05Mn0.05O2",
+      "category": "battery cathode",
+      "notes": "Ultra-high-Ni layered cathode (NCM90 / NCMA); I(003)/I(104) ~1.3 for well-ordered material. Lattice: trigonal R-3m (a=2.872, c=14.198 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "trigonal",
+        "space_group": "R-3m",
+        "a": 2.872,
+        "b": 2.872,
+        "c": 14.198,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 18.7345,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 3",
+          "d_spacing": 4.73267,
+          "meaning": "Primary identification peak for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 36.6515,
+          "relative_intensity": 45.0,
+          "hkl": "1 0 1",
+          "d_spacing": 2.44992,
+          "meaning": "Strong supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 37.9947,
+          "relative_intensity": 8.0,
+          "hkl": "0 0 6",
+          "d_spacing": 2.36633,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 38.3144,
+          "relative_intensity": 18.0,
+          "hkl": "0 1 2",
+          "d_spacing": 2.34732,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 44.4406,
+          "relative_intensity": 78.0,
+          "hkl": "1 0 4",
+          "d_spacing": 2.03692,
+          "meaning": "Strong supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 48.6243,
+          "relative_intensity": 22.0,
+          "hkl": "0 1 5",
+          "d_spacing": 1.87099,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 58.4561,
+          "relative_intensity": 5.0,
+          "hkl": "0 0 9",
+          "d_spacing": 1.57756,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 58.6876,
+          "relative_intensity": 7.0,
+          "hkl": "1 0 7",
+          "d_spacing": 1.57188,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 64.4436,
+          "relative_intensity": 20.0,
+          "hkl": "0 1 8",
+          "d_spacing": 1.44468,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 64.8806,
+          "relative_intensity": 20.0,
+          "hkl": "1 1 0",
+          "d_spacing": 1.436,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 68.1904,
+          "relative_intensity": 13.0,
+          "hkl": "1 1 3",
+          "d_spacing": 1.37414,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 76.892,
+          "relative_intensity": 6.0,
+          "hkl": "0 2 1",
+          "d_spacing": 1.23887,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 77.3223,
+          "relative_intensity": 6.0,
+          "hkl": "1 0 10",
+          "d_spacing": 1.23305,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 77.7268,
+          "relative_intensity": 9.0,
+          "hkl": "1 1 6",
+          "d_spacing": 1.22764,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        },
+        {
+          "two_theta": 77.9288,
+          "relative_intensity": 5.0,
+          "hkl": "2 0 2",
+          "d_spacing": 1.22496,
+          "meaning": "Supporting reflection for NCM90 / NCMA-layered."
+        }
+      ]
+    },
+    {
+      "phase_id": "lnmo_disordered_fd3m",
+      "name": "LNMO-disordered (Fd-3m)",
+      "formula": "LiNi0.5Mn1.5O4",
+      "category": "battery cathode",
+      "notes": "High-voltage disordered spinel LNMO; ordered P4_332 adds weak (110)/(210)/(211) superlattice lines. Lattice: cubic Fd-3m (a=8.172 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "cubic",
+        "space_group": "Fd-3m",
+        "a": 8.172,
+        "b": 8.172,
+        "c": 8.172,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 18.7929,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 1",
+          "d_spacing": 4.71811,
+          "meaning": "Primary identification peak for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 36.4354,
+          "relative_intensity": 45.0,
+          "hkl": "3 1 1",
+          "d_spacing": 2.46395,
+          "meaning": "Strong supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 38.1165,
+          "relative_intensity": 8.0,
+          "hkl": "2 2 2",
+          "d_spacing": 2.35905,
+          "meaning": "Supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 44.3013,
+          "relative_intensity": 45.0,
+          "hkl": "4 0 0",
+          "d_spacing": 2.043,
+          "meaning": "Strong supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 48.5195,
+          "relative_intensity": 12.0,
+          "hkl": "3 3 1",
+          "d_spacing": 1.87479,
+          "meaning": "Supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 58.6541,
+          "relative_intensity": 15.0,
+          "hkl": "5 1 1",
+          "d_spacing": 1.5727,
+          "meaning": "Supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 64.4466,
+          "relative_intensity": 22.0,
+          "hkl": "4 4 0",
+          "d_spacing": 1.44462,
+          "meaning": "Supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 67.7876,
+          "relative_intensity": 8.0,
+          "hkl": "5 3 1",
+          "d_spacing": 1.38132,
+          "meaning": "Supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 76.3565,
+          "relative_intensity": 5.0,
+          "hkl": "5 3 3",
+          "d_spacing": 1.24622,
+          "meaning": "Supporting reflection for LNMO-disordered (Fd-3m)."
+        },
+        {
+          "two_theta": 77.402,
+          "relative_intensity": 5.0,
+          "hkl": "6 2 2",
+          "d_spacing": 1.23198,
+          "meaning": "Supporting reflection for LNMO-disordered (Fd-3m)."
+        }
+      ]
+    },
+    {
+      "phase_id": "lmfp64_olivine",
+      "name": "LMFP-64 (LiMn0.6Fe0.4PO4)",
+      "formula": "LiMn0.6Fe0.4PO4",
+      "category": "battery cathode",
+      "notes": "Olivine LMFP; lattice from Vegard 60:40 interpolation between LiMnPO4 (a=10.446, b=6.103, c=4.744 A) and LiFePO4 (a=10.332, b=6.010, c=4.692 A). Lattice: orthorhombic Pnma (a=10.402, b=6.062, c=4.723 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "orthorhombic",
+        "space_group": "Pnma",
+        "a": 10.402,
+        "b": 6.062,
+        "c": 4.723,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 17.0344,
+          "relative_intensity": 26.21,
+          "hkl": "2 0 0",
+          "d_spacing": 5.201,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 20.637,
+          "relative_intensity": 42.76,
+          "hkl": "1 0 1",
+          "d_spacing": 4.30047,
+          "meaning": "Strong supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 22.5066,
+          "relative_intensity": 15.17,
+          "hkl": "2 1 0",
+          "d_spacing": 3.94728,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 23.8643,
+          "relative_intensity": 11.03,
+          "hkl": "0 1 1",
+          "d_spacing": 3.72569,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 25.3729,
+          "relative_intensity": 49.66,
+          "hkl": "1 1 1",
+          "d_spacing": 3.5075,
+          "meaning": "Strong supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 29.4675,
+          "relative_intensity": 100.0,
+          "hkl": "2 1 1",
+          "d_spacing": 3.02877,
+          "meaning": "Primary identification peak for LMFP-64 (LiMn0.6Fe0.4PO4). Unresolved overlap with (0 2 0)."
+        },
+        {
+          "two_theta": 31.9954,
+          "relative_intensity": 48.28,
+          "hkl": "3 0 1",
+          "d_spacing": 2.795,
+          "meaning": "Strong supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 35.3338,
+          "relative_intensity": 60.69,
+          "hkl": "3 1 1",
+          "d_spacing": 2.5382,
+          "meaning": "Strong supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 36.2294,
+          "relative_intensity": 24.14,
+          "hkl": "1 2 1",
+          "d_spacing": 2.47748,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 37.6063,
+          "relative_intensity": 12.41,
+          "hkl": "4 1 0",
+          "d_spacing": 2.38988,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 39.0832,
+          "relative_intensity": 5.52,
+          "hkl": "1 0 2",
+          "d_spacing": 2.3029,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 39.3078,
+          "relative_intensity": 13.79,
+          "hkl": "2 2 1",
+          "d_spacing": 2.29026,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 39.5278,
+          "relative_intensity": 17.24,
+          "hkl": "4 0 1",
+          "d_spacing": 2.27802,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 41.9321,
+          "relative_intensity": 8.28,
+          "hkl": "1 1 2",
+          "d_spacing": 2.15279,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 44.6809,
+          "relative_intensity": 6.9,
+          "hkl": "2 1 2",
+          "d_spacing": 2.02652,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 48.9896,
+          "relative_intensity": 8.28,
+          "hkl": "3 1 2",
+          "d_spacing": 1.85789,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        },
+        {
+          "two_theta": 52.1096,
+          "relative_intensity": 12.41,
+          "hkl": "2 2 2",
+          "d_spacing": 1.75375,
+          "meaning": "Supporting reflection for LMFP-64 (LiMn0.6Fe0.4PO4)."
+        }
+      ]
+    },
+    {
+      "phase_id": "drx_lmto_rocksalt",
+      "name": "DRX Li1.2Mn0.4Ti0.4O2",
+      "formula": "Li1.2Mn0.4Ti0.4O2",
+      "category": "battery cathode",
+      "notes": "Cation-disordered rock-salt (DRX) cathode. Lattice: cubic Fm-3m (a=4.150 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "cubic",
+        "space_group": "Fm-3m",
+        "a": 4.15,
+        "b": 4.15,
+        "c": 4.15,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 37.5066,
+          "relative_intensity": 15.0,
+          "hkl": "1 1 1",
+          "d_spacing": 2.396,
+          "meaning": "Supporting reflection for DRX Li1.2Mn0.4Ti0.4O2."
+        },
+        {
+          "two_theta": 43.5829,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 0",
+          "d_spacing": 2.075,
+          "meaning": "Primary identification peak for DRX Li1.2Mn0.4Ti0.4O2."
+        },
+        {
+          "two_theta": 63.3361,
+          "relative_intensity": 55.0,
+          "hkl": "2 2 0",
+          "d_spacing": 1.46725,
+          "meaning": "Strong supporting reflection for DRX Li1.2Mn0.4Ti0.4O2."
+        },
+        {
+          "two_theta": 75.993,
+          "relative_intensity": 8.0,
+          "hkl": "3 1 1",
+          "d_spacing": 1.25127,
+          "meaning": "Supporting reflection for DRX Li1.2Mn0.4Ti0.4O2."
+        },
+        {
+          "two_theta": 80.0299,
+          "relative_intensity": 14.0,
+          "hkl": "2 2 2",
+          "d_spacing": 1.198,
+          "meaning": "Supporting reflection for DRX Li1.2Mn0.4Ti0.4O2."
+        }
+      ]
+    },
+    {
+      "phase_id": "precursor_ncm_oh2",
+      "name": "NCM(OH)2 Precursor",
+      "formula": "Ni0.8Co0.1Mn0.1(OH)2",
+      "category": "battery precursor",
+      "notes": "beta-Ni(OH)2-type co-precipitated hydroxide precursor (brucite structure). Lattice: trigonal P-3m1 (a=3.128, c=4.615 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "trigonal",
+        "space_group": "P-3m1",
+        "a": 3.128,
+        "b": 3.128,
+        "c": 4.615,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 19.2167,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 1",
+          "d_spacing": 4.615,
+          "meaning": "Primary identification peak for NCM(OH)2 Precursor."
+        },
+        {
+          "two_theta": 33.0407,
+          "relative_intensity": 15.0,
+          "hkl": "1 0 0",
+          "d_spacing": 2.70893,
+          "meaning": "Supporting reflection for NCM(OH)2 Precursor."
+        },
+        {
+          "two_theta": 38.5041,
+          "relative_intensity": 65.0,
+          "hkl": "1 0 1",
+          "d_spacing": 2.33619,
+          "meaning": "Strong supporting reflection for NCM(OH)2 Precursor."
+        },
+        {
+          "two_theta": 52.0186,
+          "relative_intensity": 30.0,
+          "hkl": "1 0 2",
+          "d_spacing": 1.7566,
+          "meaning": "Supporting reflection for NCM(OH)2 Precursor."
+        },
+        {
+          "two_theta": 59.0126,
+          "relative_intensity": 18.0,
+          "hkl": "1 1 0",
+          "d_spacing": 1.564,
+          "meaning": "Supporting reflection for NCM(OH)2 Precursor."
+        },
+        {
+          "two_theta": 62.669,
+          "relative_intensity": 20.0,
+          "hkl": "1 1 1",
+          "d_spacing": 1.48125,
+          "meaning": "Supporting reflection for NCM(OH)2 Precursor."
+        },
+        {
+          "two_theta": 70.3174,
+          "relative_intensity": 10.0,
+          "hkl": "1 0 3",
+          "d_spacing": 1.33769,
+          "meaning": "Supporting reflection for NCM(OH)2 Precursor."
+        },
+        {
+          "two_theta": 72.6977,
+          "relative_intensity": 8.0,
+          "hkl": "2 0 1",
+          "d_spacing": 1.29965,
+          "meaning": "Supporting reflection for NCM(OH)2 Precursor."
+        }
+      ]
+    },
+    {
+      "phase_id": "lioh_monohydrate",
+      "name": "LiOH·H2O",
+      "formula": "LiOH·H2O",
+      "category": "hydroxide impurity",
+      "notes": "Hydrated residual-lithium surface impurity; distinct from anhydrous tetragonal LiOH (P4/nmm). Lattice: monoclinic C2/m (a=7.415, b=8.305, c=3.195 A, beta=110.10 deg). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "monoclinic",
+        "space_group": "C2/m",
+        "a": 7.415,
+        "b": 8.305,
+        "c": 3.195,
+        "alpha": 90.0,
+        "beta": 110.1,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 16.6005,
+          "relative_intensity": 45.0,
+          "hkl": "1 1 0",
+          "d_spacing": 5.33595,
+          "meaning": "Strong supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 25.5641,
+          "relative_intensity": 30.0,
+          "hkl": "2 0 0",
+          "d_spacing": 3.48169,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 29.7525,
+          "relative_intensity": 60.0,
+          "hkl": "0 0 1",
+          "d_spacing": 3.00041,
+          "meaning": "Strong supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 31.9662,
+          "relative_intensity": 100.0,
+          "hkl": "2 0 -1",
+          "d_spacing": 2.79749,
+          "meaning": "Primary identification peak for LiOH·H2O."
+        },
+        {
+          "two_theta": 33.5628,
+          "relative_intensity": 20.0,
+          "hkl": "2 2 0",
+          "d_spacing": 2.66798,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 34.8476,
+          "relative_intensity": 18.0,
+          "hkl": "1 3 0",
+          "d_spacing": 2.5725,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 36.9315,
+          "relative_intensity": 30.0,
+          "hkl": "0 2 1",
+          "d_spacing": 2.43198,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 38.0514,
+          "relative_intensity": 40.0,
+          "hkl": "1 1 1",
+          "d_spacing": 2.36294,
+          "meaning": "Strong supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 38.7817,
+          "relative_intensity": 25.0,
+          "hkl": "2 2 -1",
+          "d_spacing": 2.32011,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 40.3126,
+          "relative_intensity": 22.0,
+          "hkl": "3 1 0",
+          "d_spacing": 2.23546,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 41.5978,
+          "relative_intensity": 35.0,
+          "hkl": "3 1 -1",
+          "d_spacing": 2.16931,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        },
+        {
+          "two_theta": 50.7468,
+          "relative_intensity": 12.0,
+          "hkl": "4 0 -1",
+          "d_spacing": 1.7976,
+          "meaning": "Supporting reflection for LiOH·H2O."
+        }
+      ]
+    },
+    {
+      "phase_id": "anode_tno_tinb2o7",
+      "name": "TiNb2O7 (TNO)",
+      "formula": "TiNb2O7",
+      "category": "battery anode",
+      "notes": "Wadsley-Roth shear-structure anode. The requested (011) violates C-centering (h+k=2n) and was replaced by (111). Lattice: monoclinic C2/m (a=20.351, b=3.801, c=11.882 A, beta=120.19 deg). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "monoclinic",
+        "space_group": "C2/m",
+        "a": 20.351,
+        "b": 3.801,
+        "c": 11.882,
+        "alpha": 90.0,
+        "beta": 120.19,
+        "gamma": 90.0
+      },
+      "peaks": [
+        {
+          "two_theta": 17.4819,
+          "relative_intensity": 15.0,
+          "hkl": "4 0 -1",
+          "d_spacing": 5.06887,
+          "meaning": "Supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 23.9324,
+          "relative_intensity": 100.0,
+          "hkl": "1 1 0",
+          "d_spacing": 3.71526,
+          "meaning": "Primary identification peak for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 26.0066,
+          "relative_intensity": 50.0,
+          "hkl": "0 0 3",
+          "d_spacing": 3.42345,
+          "meaning": "Strong supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 26.3412,
+          "relative_intensity": 20.0,
+          "hkl": "1 1 1",
+          "d_spacing": 3.38072,
+          "meaning": "Supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 27.0864,
+          "relative_intensity": 45.0,
+          "hkl": "6 0 -1",
+          "d_spacing": 3.28938,
+          "meaning": "Strong supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 27.9516,
+          "relative_intensity": 40.0,
+          "hkl": "3 1 0",
+          "d_spacing": 3.18948,
+          "meaning": "Strong supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 31.5402,
+          "relative_intensity": 30.0,
+          "hkl": "3 1 1",
+          "d_spacing": 2.8343,
+          "meaning": "Supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 32.5372,
+          "relative_intensity": 20.0,
+          "hkl": "5 1 -2",
+          "d_spacing": 2.74969,
+          "meaning": "Supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 33.6345,
+          "relative_intensity": 15.0,
+          "hkl": "1 1 -3",
+          "d_spacing": 2.66245,
+          "meaning": "Supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 41.2537,
+          "relative_intensity": 25.0,
+          "hkl": "2 0 4",
+          "d_spacing": 2.18661,
+          "meaning": "Supporting reflection for TiNb2O7 (TNO)."
+        },
+        {
+          "two_theta": 47.8217,
+          "relative_intensity": 35.0,
+          "hkl": "0 2 0",
+          "d_spacing": 1.9005,
+          "meaning": "Supporting reflection for TiNb2O7 (TNO)."
+        }
+      ]
+    },
+    {
+      "phase_id": "catalyst_nife_ldh",
+      "name": "NiFe-LDH",
+      "formula": "Ni0.75Fe0.25(OH)2(CO3)0.125",
+      "category": "oxyhydroxide",
+      "notes": "Carbonate-intercalated NiFe layered double hydroxide (OER catalyst; 3R polytype, d003 ~7.75 A). Lattice: trigonal R-3m (a=3.105, c=23.250 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "trigonal",
+        "space_group": "R-3m",
+        "a": 3.105,
+        "b": 3.105,
+        "c": 23.25,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 11.4085,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 3",
+          "d_spacing": 7.75,
+          "meaning": "Primary identification peak for NiFe-LDH."
+        },
+        {
+          "two_theta": 22.9321,
+          "relative_intensity": 45.0,
+          "hkl": "0 0 6",
+          "d_spacing": 3.875,
+          "meaning": "Strong supporting reflection for NiFe-LDH."
+        },
+        {
+          "two_theta": 34.1983,
+          "relative_intensity": 20.0,
+          "hkl": "0 1 2",
+          "d_spacing": 2.61983,
+          "meaning": "Supporting reflection for NiFe-LDH."
+        },
+        {
+          "two_theta": 38.6483,
+          "relative_intensity": 12.0,
+          "hkl": "0 1 5",
+          "d_spacing": 2.32781,
+          "meaning": "Supporting reflection for NiFe-LDH."
+        },
+        {
+          "two_theta": 45.9428,
+          "relative_intensity": 10.0,
+          "hkl": "0 1 8",
+          "d_spacing": 1.97375,
+          "meaning": "Supporting reflection for NiFe-LDH."
+        },
+        {
+          "two_theta": 59.4935,
+          "relative_intensity": 15.0,
+          "hkl": "1 1 0",
+          "d_spacing": 1.5525,
+          "meaning": "Supporting reflection for NiFe-LDH."
+        },
+        {
+          "two_theta": 60.7988,
+          "relative_intensity": 12.0,
+          "hkl": "1 1 3",
+          "d_spacing": 1.52226,
+          "meaning": "Supporting reflection for NiFe-LDH."
+        }
+      ]
+    },
+    {
+      "phase_id": "catalyst_1t_mos2",
+      "name": "1T-MoS2 (expanded)",
+      "formula": "MoS2",
+      "category": "transition metal sulfide",
+      "notes": "Interlayer-expanded metallic 1T-MoS2: stacked c/2 = 9.4 A basal spacing gives (002) ~9.4 deg and (004) ~18.9 deg, clearly shifted from 2H-MoS2 (002) at 14.4 deg. Lattice: hexagonal P-3m1 (expanded 2-layer cell) (a=3.160, c=18.800 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "hexagonal",
+        "space_group": "P-3m1 (expanded 2-layer cell)",
+        "a": 3.16,
+        "b": 3.16,
+        "c": 18.8,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 9.401,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 2",
+          "d_spacing": 9.4,
+          "meaning": "Primary identification peak for 1T-MoS2 (expanded)."
+        },
+        {
+          "two_theta": 18.8659,
+          "relative_intensity": 35.0,
+          "hkl": "0 0 4",
+          "d_spacing": 4.7,
+          "meaning": "Supporting reflection for 1T-MoS2 (expanded)."
+        },
+        {
+          "two_theta": 32.6967,
+          "relative_intensity": 25.0,
+          "hkl": "1 0 0",
+          "d_spacing": 2.73664,
+          "meaning": "Supporting reflection for 1T-MoS2 (expanded)."
+        },
+        {
+          "two_theta": 34.0948,
+          "relative_intensity": 15.0,
+          "hkl": "1 0 2",
+          "d_spacing": 2.62755,
+          "meaning": "Supporting reflection for 1T-MoS2 (expanded)."
+        },
+        {
+          "two_theta": 35.7746,
+          "relative_intensity": 12.0,
+          "hkl": "1 0 3",
+          "d_spacing": 2.50793,
+          "meaning": "Supporting reflection for 1T-MoS2 (expanded)."
+        },
+        {
+          "two_theta": 58.3569,
+          "relative_intensity": 15.0,
+          "hkl": "1 1 0",
+          "d_spacing": 1.58,
+          "meaning": "Supporting reflection for 1T-MoS2 (expanded)."
+        },
+        {
+          "two_theta": 59.2565,
+          "relative_intensity": 8.0,
+          "hkl": "1 1 2",
+          "d_spacing": 1.55814,
+          "meaning": "Supporting reflection for 1T-MoS2 (expanded)."
+        }
+      ]
+    },
+    {
+      "phase_id": "binder_ptfe",
+      "name": "PTFE (Binder)",
+      "formula": "CF2",
+      "category": "polymer binder",
+      "notes": "PTFE dry-electrode / cathode binder (semicrystalline; dominant (100) chain-packing line ~18.1 deg, weak broad higher-order lines). Lattice: hexagonal P3_1 (15/7 helix, phase IV packing) (a=5.660, c=19.500 A). Peak positions are exact Cu Kalpha1 (1.5406 A) Bragg angles computed from this lattice; relative intensities are representative literature-style values (no structure-factor refinement).",
+      "source_name": "nextgen-battery-curated",
+      "lattice": {
+        "system": "hexagonal",
+        "space_group": "P3_1 (15/7 helix, phase IV packing)",
+        "a": 5.66,
+        "b": 5.66,
+        "c": 19.5,
+        "alpha": 90.0,
+        "beta": 90.0,
+        "gamma": 120.0
+      },
+      "peaks": [
+        {
+          "two_theta": 18.083,
+          "relative_intensity": 100.0,
+          "hkl": "1 0 0",
+          "d_spacing": 4.9017,
+          "meaning": "Primary identification peak for PTFE (Binder)."
+        },
+        {
+          "two_theta": 31.5893,
+          "relative_intensity": 8.0,
+          "hkl": "1 1 0",
+          "d_spacing": 2.83,
+          "meaning": "Supporting reflection for PTFE (Binder)."
+        },
+        {
+          "two_theta": 36.637,
+          "relative_intensity": 6.0,
+          "hkl": "2 0 0",
+          "d_spacing": 2.45085,
+          "meaning": "Supporting reflection for PTFE (Binder)."
+        },
+        {
+          "two_theta": 37.0905,
+          "relative_intensity": 5.0,
+          "hkl": "1 0 7",
+          "d_spacing": 2.42192,
+          "meaning": "Supporting reflection for PTFE (Binder)."
+        },
+        {
+          "two_theta": 41.3342,
+          "relative_intensity": 5.0,
+          "hkl": "1 0 8",
+          "d_spacing": 2.18254,
+          "meaning": "Supporting reflection for PTFE (Binder)."
+        },
+        {
+          "two_theta": 49.1367,
+          "relative_intensity": 5.0,
+          "hkl": "2 1 0",
+          "d_spacing": 1.85267,
+          "meaning": "Supporting reflection for PTFE (Binder)."
+        }
+      ]
+    }
+  ]
+}

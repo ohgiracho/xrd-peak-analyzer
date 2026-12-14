@@ -11,7 +11,7 @@ Selection model: every element is in at most one of ``required`` / ``allowed`` /
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping, MutableMapping
 
 # ----------------------------------------------------------------------------- layout data
 _SYMBOLS: tuple[str, ...] = (
@@ -176,24 +176,64 @@ def summarize_element_selection(
 
 
 # ----------------------------------------------------------------------------- Streamlit glue
+EL_GEN_KEY = "_el_gen"
+
+
+def current_element_gen(session_state: Mapping[str, Any]) -> int:
+    return int(session_state.get(EL_GEN_KEY, 0) or 0)
+
+
 def dialog_state_key(preset_key: str) -> str:
     return f"_pt_sel_{preset_key}"
 
 
-def widget_keys(preset_key: str) -> dict[str, str]:
+def widget_keys(preset_key: str, gen: int = 0) -> dict[str, str]:
     """Sidebar multiselect keys that the dialog reads from / writes to."""
+    suffix = f"_{gen}" if gen > 0 else ""
     return {
-        MODE_REQUIRED: f"req_{preset_key}",
-        MODE_ALLOWED: f"allow_{preset_key}",
-        MODE_EXCLUDED: f"excl_{preset_key}",
+        MODE_REQUIRED: f"req_{preset_key}{suffix}",
+        MODE_ALLOWED: f"allow_{preset_key}{suffix}",
+        MODE_EXCLUDED: f"excl_{preset_key}{suffix}",
     }
+
+
+def reset_element_filter_state(
+    session_state: MutableMapping[str, Any],
+    preset_keys: Iterable[str],
+    langs: Iterable[str],
+    default_preset: str = "all",
+) -> bool:
+    """Clear chemistry/periodic-table filter state on sample change. Returns True if any filter was active."""
+    preset_list = list(preset_keys)
+    gen = current_element_gen(session_state)
+    was_active = session_state.get("_chem", default_preset) != default_preset
+    for pk in preset_list:
+        for wk in widget_keys(pk, gen).values():
+            if session_state.get(wk):
+                was_active = True
+        d_sel = session_state.get(dialog_state_key(pk))
+        if isinstance(d_sel, dict) and any(d_sel.get(m) for m in (MODE_REQUIRED, MODE_ALLOWED, MODE_EXCLUDED)):
+            was_active = True
+
+    session_state["_chem"] = default_preset
+    for lang in langs:
+        session_state.pop(f"chem_preset_{lang}", None)
+        session_state.pop(f"chem_preset_{lang}_{gen}", None)
+    for pk in preset_list:
+        for wk in widget_keys(pk, gen).values():
+            session_state.pop(wk, None)
+        session_state.pop(dialog_state_key(pk), None)
+        session_state.pop(f"pt_mode_{pk}", None)
+    if was_active:
+        session_state[EL_GEN_KEY] = gen + 1
+    return was_active
 
 
 def seed_dialog_state(preset_key: str) -> None:
     """Copy the current sidebar selection into the dialog's scratch state (button ``on_click``)."""
     import streamlit as st
 
-    keys = widget_keys(preset_key)
+    keys = widget_keys(preset_key, current_element_gen(st.session_state))
     req, allow, excl = normalize_element_selection(
         st.session_state.get(keys[MODE_REQUIRED]) or [],
         st.session_state.get(keys[MODE_ALLOWED]) or [],
@@ -239,7 +279,7 @@ def _on_apply(preset_key: str, available: tuple[str, ...]) -> None:
     import streamlit as st
 
     req, allow, excl = _read_dialog_state(preset_key)
-    keys = widget_keys(preset_key)
+    keys = widget_keys(preset_key, current_element_gen(st.session_state))
     # Keep the multiselect option order (same as ``available``) so the sidebar reads naturally.
     st.session_state[keys[MODE_REQUIRED]] = [s for s in available if s in req]
     st.session_state[keys[MODE_ALLOWED]] = [s for s in available if s in allow]

@@ -103,6 +103,9 @@ class PhaseMatch:
     # Impurity search only: reference peaks hidden under an already-assigned primary peak.
     overlapped_primary_peaks: list[ReferencePeak] = field(default_factory=list)
     role: str = "primary"  # "primary" | "impurity"
+    # SNR-aware completeness: in-range reference peaks whose expected intensity in this pattern falls
+    # below the local noise floor. They are not judged (excluded from coverage / major-peak counts).
+    noise_buried_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self, dict_factory=_json_dict_factory)

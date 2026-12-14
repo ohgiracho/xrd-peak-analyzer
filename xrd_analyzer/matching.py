@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from bisect import bisect_left
 import math
+from typing import Iterable
 
 from .models import Peak, PeakAlignment, PeakInterpretation, Phase, PhaseMatch, ReferencePeak
 
@@ -68,19 +69,74 @@ def _evaluated_reference_peaks(
     return sorted(peaks, key=lambda peak: peak.relative_intensity, reverse=True)
 
 
+NoiseCurve = tuple[list[float], list[float]]
+
+
+def _noise_floor_at(two_theta: float, noise_threshold_curve: NoiseCurve) -> float:
+    grid, floor = noise_threshold_curve
+    if not grid:
+        return 0.0
+    if len(grid) == 1:
+        return float(floor[0])
+    # np.interp-equivalent (grid is ascending); constant extrapolation at the edges.
+    if two_theta <= grid[0]:
+        return float(floor[0])
+    if two_theta >= grid[-1]:
+        return float(floor[-1])
+    index = bisect_left(grid, two_theta)
+    x0, x1 = grid[index - 1], grid[index]
+    y0, y1 = floor[index - 1], floor[index]
+    if x1 <= x0:
+        return float(y1)
+    return float(y0 + (y1 - y0) * (two_theta - x0) / (x1 - x0))
+
+
+def _noise_buried_indexes(
+    evaluated: list[ReferencePeak],
+    alignments_by_ref: dict[int, PeakAlignment],
+    candidate_indexes: Iterable[int],
+    noise_threshold_curve: NoiseCurve | None,
+) -> set[int]:
+    """Reference peaks (among ``candidate_indexes``) whose *expected* observed relative intensity
+    is below the local noise floor (both in % of the pattern's strongest peak).
+
+    Expected intensity scales the reference by the strongest matched reflection:
+    ``I_exp = I_ref(rp) / I_ref(strongest matched) * I_obs(strongest matched)``.
+    """
+    if noise_threshold_curve is None or not alignments_by_ref:
+        return set()
+    grid, floor = noise_threshold_curve
+    if not grid or len(grid) != len(floor):
+        return set()
+    anchor = max(alignments_by_ref.values(), key=lambda a: a.reference_relative_intensity)
+    if anchor.reference_relative_intensity <= 0:
+        return set()
+    scale = anchor.observed_relative_intensity / anchor.reference_relative_intensity
+    buried: set[int] = set()
+    for index in candidate_indexes:
+        ref_peak = evaluated[index]
+        expected = ref_peak.relative_intensity * scale
+        if expected < _noise_floor_at(ref_peak.two_theta, noise_threshold_curve):
+            buried.add(index)
+    return buried
+
+
 def _completeness_stats(
     evaluated: list[ReferencePeak],
     covered_indexes: set[int],
     major_reference_intensity: float,
+    buried_indexes: set[int] | None = None,
 ) -> tuple[int, int, list[ReferencePeak], bool]:
     """(major_total, major_matched, missing_major_peaks, strongest_matched) for in-range peaks.
 
     ``evaluated`` is sorted by intensity (descending), so index 0 is the strongest in-range peak and
-    ``missing_major_peaks`` keeps that order.
+    ``missing_major_peaks`` keeps that order. ``buried_indexes`` (noise-buried, never covered) are
+    not judged at all.
     """
+    buried = buried_indexes or set()
     major_indexes = [
         index for index, peak in enumerate(evaluated)
-        if peak.relative_intensity >= major_reference_intensity
+        if peak.relative_intensity >= major_reference_intensity and index not in buried
     ]
     missing = [evaluated[index] for index in major_indexes if index not in covered_indexes]
     strongest_matched = True if not evaluated else (0 in covered_indexes)
@@ -118,15 +174,16 @@ def match_phase(
     min_reference_intensity: float = 5.0,
     obs_range: tuple[float, float] | None = None,
     major_reference_intensity: float = 20.0,
+    noise_threshold_curve: NoiseCurve | None = None,
 ) -> PhaseMatch:
     used_indexes: set[int] = set()
     covered_ref_indexes: set[int] = set()
+    alignments_by_ref: dict[int, PeakAlignment] = {}
     alignments: list[PeakAlignment] = []
-    unmatched_reference_peaks: list[ReferencePeak] = []
+    unmatched_pairs: list[tuple[int, ReferencePeak]] = []
 
     # Reference-first: only peaks the measurement could have recorded are judged.
     reference_peaks = _evaluated_reference_peaks(phase, tolerance, min_reference_intensity, obs_range)
-    total_reference_weight = _reference_weight(reference_peaks, min_reference_intensity)
     total_observed_weight = _observed_weight(experimental_peaks, min_relative_intensity)
 
     matched_reference_weight = 0.0
@@ -141,7 +198,7 @@ def match_phase(
             tolerance=tolerance,
         )
         if best_match is None:
-            unmatched_reference_peaks.append(reference_peak)
+            unmatched_pairs.append((ref_index, reference_peak))
             continue
 
         observed_index, observed_peak = best_match
@@ -153,17 +210,34 @@ def match_phase(
         matched_reference_weight += reference_peak.relative_intensity * (0.5 + 0.5 * closeness)
         matched_observed_weight += observed_peak.relative_intensity
         matched_closeness_total += closeness
-        alignments.append(_make_alignment(observed_peak, reference_peak, phase, delta, closeness))
+        alignment = _make_alignment(observed_peak, reference_peak, phase, delta, closeness)
+        alignments_by_ref[ref_index] = alignment
+        alignments.append(alignment)
+
+    buried_indexes = _noise_buried_indexes(
+        reference_peaks,
+        alignments_by_ref,
+        (idx for idx, _ in unmatched_pairs),
+        noise_threshold_curve,
+    )
+    unmatched_reference_peaks = [
+        ref_peak for idx, ref_peak in unmatched_pairs if idx not in buried_indexes
+    ]
+    total_reference_weight = sum(
+        peak.relative_intensity
+        for idx, peak in enumerate(reference_peaks)
+        if peak.relative_intensity >= min_reference_intensity and idx not in buried_indexes
+    )
 
     matched_peak_count = len(alignments)
-    reference_peak_count = len(reference_peaks)
+    reference_peak_count = max(0, len(reference_peaks) - len(buried_indexes))
     coverage = matched_reference_weight / total_reference_weight if total_reference_weight else 0.0
     observed_support = matched_observed_weight / total_observed_weight if total_observed_weight else 0.0
     mean_closeness = matched_closeness_total / matched_peak_count if matched_peak_count else 0.0
     intensity_corr = _intensity_cosine_similarity(alignments)
 
     major_total, major_matched, missing_major, strongest_matched = _completeness_stats(
-        reference_peaks, covered_ref_indexes, major_reference_intensity
+        reference_peaks, covered_ref_indexes, major_reference_intensity, buried_indexes=buried_indexes
     )
     # The strongest in-range reference peak must be present (soft penalty here, hard gate in analysis).
     primary_peak_factor = 1.0 if strongest_matched else 0.74
@@ -218,6 +292,7 @@ def match_phase(
         strongest_ref_matched=strongest_matched,
         missing_major_peaks=missing_major,
         role="primary",
+        noise_buried_count=len(buried_indexes),
     )
 
 
@@ -237,6 +312,7 @@ def rank_phases(
     min_reference_intensity: float = 5.0,
     obs_range: tuple[float, float] | None = None,
     major_reference_intensity: float = 20.0,
+    noise_threshold_curve: NoiseCurve | None = None,
 ) -> list[PhaseMatch]:
     phase_matches = [
         match_phase(
@@ -247,6 +323,7 @@ def rank_phases(
             min_reference_intensity=min_reference_intensity,
             obs_range=obs_range,
             major_reference_intensity=major_reference_intensity,
+            noise_threshold_curve=noise_threshold_curve,
         )
         for phase in phases
     ]
@@ -264,6 +341,7 @@ def match_impurity_phase(
     min_reference_intensity: float = 5.0,
     obs_range: tuple[float, float] | None = None,
     major_reference_intensity: float = 20.0,
+    noise_threshold_curve: NoiseCurve | None = None,
 ) -> PhaseMatch:
     """Score ``phase`` as a minor phase against the residual (primary-subtracted) peaks only.
 
@@ -295,11 +373,11 @@ def match_impurity_phase(
 
     used_residual_indexes: set[int] = set()
     covered_ref_indexes: set[int] = set()
+    alignments_by_ref: dict[int, PeakAlignment] = {}
     alignments: list[PeakAlignment] = []
     overlapped_primary_peaks: list[ReferencePeak] = []
-    unmatched_reference_peaks: list[ReferencePeak] = []
+    unmatched_pairs: list[tuple[int, ReferencePeak]] = []
 
-    total_ref_weight = sum(peak.relative_intensity for peak in evaluated)
     total_residual_weight = _observed_weight(residual_peaks, min_relative_intensity)
     matched_ref_weight = 0.0
     matched_obs_weight = 0.0
@@ -316,17 +394,32 @@ def match_impurity_phase(
             matched_ref_weight += ref_peak.relative_intensity * (0.5 + 0.5 * closeness)
             matched_obs_weight += observed_peak.relative_intensity
             matched_closeness_total += closeness
-            alignments.append(_make_alignment(observed_peak, ref_peak, phase, delta, closeness))
+            alignment = _make_alignment(observed_peak, ref_peak, phase, delta, closeness)
+            alignments_by_ref[ref_index] = alignment
+            alignments.append(alignment)
         elif any(abs(pos - ref_peak.two_theta) <= tolerance for pos in hidden_positions):
             overlapped_primary_peaks.append(ref_peak)
             covered_ref_indexes.add(ref_index)
             matched_ref_weight += ref_peak.relative_intensity * 0.75
         else:
-            unmatched_reference_peaks.append(ref_peak)
+            unmatched_pairs.append((ref_index, ref_peak))
 
     residual_hits = len(alignments)
     if residual_hits == 0:
         return _empty()
+
+    buried_indexes = _noise_buried_indexes(
+        evaluated,
+        alignments_by_ref,
+        (idx for idx, _ in unmatched_pairs),
+        noise_threshold_curve,
+    )
+    unmatched_reference_peaks = [
+        ref_peak for idx, ref_peak in unmatched_pairs if idx not in buried_indexes
+    ]
+    total_ref_weight = sum(
+        peak.relative_intensity for idx, peak in enumerate(evaluated) if idx not in buried_indexes
+    )
 
     coverage = min(1.0, matched_ref_weight / total_ref_weight) if total_ref_weight else 0.0
     residual_support = (
@@ -335,7 +428,7 @@ def match_impurity_phase(
     mean_closeness = matched_closeness_total / residual_hits
     intensity_corr = _intensity_cosine_similarity(alignments)
     major_total, major_matched, missing_major, strongest_matched = _completeness_stats(
-        evaluated, covered_ref_indexes, major_reference_intensity
+        evaluated, covered_ref_indexes, major_reference_intensity, buried_indexes=buried_indexes
     )
     major_ratio = major_matched / major_total if major_total else 1.0
     primary_peak_factor = 1.0 if strongest_matched else 0.74
@@ -384,13 +477,14 @@ def match_impurity_phase(
         observed_support=residual_support,
         matched_peaks=alignments,
         unmatched_reference_peaks=unmatched_reference_peaks,
-        in_range_ref_count=len(evaluated),
+        in_range_ref_count=max(0, len(evaluated) - len(buried_indexes)),
         major_ref_total=major_total,
         major_ref_matched=major_matched,
         strongest_ref_matched=strongest_matched,
         missing_major_peaks=missing_major,
         overlapped_primary_peaks=overlapped_primary_peaks,
         role="impurity",
+        noise_buried_count=len(buried_indexes),
     )
 
 
@@ -404,6 +498,7 @@ def rank_impurity_phases(
     min_reference_intensity: float = 5.0,
     obs_range: tuple[float, float] | None = None,
     major_reference_intensity: float = 20.0,
+    noise_threshold_curve: NoiseCurve | None = None,
 ) -> list[PhaseMatch]:
     """Rank phases against the residual peaks; phases with no residual hit are dropped early."""
     if not residual_peaks:
@@ -433,6 +528,7 @@ def rank_impurity_phases(
             min_reference_intensity=min_reference_intensity,
             obs_range=obs_range,
             major_reference_intensity=major_reference_intensity,
+            noise_threshold_curve=noise_threshold_curve,
         )
         if match.score > 0.0 and match.matched_peaks:
             matches.append(match)

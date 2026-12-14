@@ -19,6 +19,7 @@ CURATED_LIBRARY_FILENAMES = (
     "reference_library.curated_extended.json",
     "reference_library.battery_extended.json",
     "reference_library.chalcogenide_oxide_curated.json",
+    "reference_library.nextgen_battery_curated.json",
 )
 JADE_EXPORT_FILENAME = "reference_library.jade_local_exports.json"
 

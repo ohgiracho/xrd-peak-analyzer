@@ -43,6 +43,12 @@ EXCLUDED_COLOR = "#A1A1AA"   # masked substrate/carbon peaks: muted zinc, not a 
 EXCLUDED_LINE = INK_2
 GRID_COLOR = "#F4F4F5"
 SPIKE_COLOR = "#A1A1AA"
+NOISE_BAND_FILL = "rgba(217, 119, 6, 0.11)"
+NOISE_BAND_LINE = "#D97706"
+NOISE_LABEL_COLOR = "#B45309"
+HALO_FILL = "rgba(113, 113, 122, 0.08)"
+REJECTED_COLOR = "#A1A1AA"
+MAX_REJECTED_MARKERS = 400
 
 # Plotly config shared by every chart in the app (quiet modebar, no lasso/select noise).
 PLOTLY_CONFIG: dict[str, Any] = {
@@ -192,6 +198,64 @@ def _empty_figure(message: str, height: int = 260) -> go.Figure:
     return fig
 
 
+def _add_noise_band(
+    fig: go.Figure,
+    report: AnalysisReport,
+    net_mode: bool,
+    ref_max: float,
+    y_scale: str,
+    lang: str,
+) -> tuple[float | None, float | None, float | None, float | None]:
+    """Amber ``k·σ`` detection band on row 1; returns ``(band_top, right_x, right_y, snr_k)``.
+
+    Rows of ``noise_threshold_points`` are ``[two_theta, background, k_sigma]``. Net mode draws
+    ``[0, kσ]``, raw mode ``[bg, bg + kσ]``; both bounds use the curve's own ``ref_max``.
+    """
+    rows = report.metadata.get("noise_threshold_points") or []
+    if not rows or ref_max <= 0:
+        return None, None, None, None
+    pts = np.asarray([[float(r[0]), float(r[1]), float(r[2])] for r in rows if len(r) >= 3], dtype=float)
+    if pts.size == 0:
+        return None, None, None, None
+    tt, bg, k_sigma = pts[:, 0], pts[:, 1], pts[:, 2]
+    if net_mode:
+        lower = np.zeros_like(k_sigma)
+        upper = k_sigma
+    else:
+        lower = bg
+        upper = bg + k_sigma
+    lower_t = _transform(lower * 100.0 / ref_max, y_scale)
+    upper_t = _transform(upper * 100.0 / ref_max, y_scale)
+    sq = report.metadata.get("signal_quality") or {}
+    params = report.metadata.get("analysis_params") or {}
+    raw_snr_k = sq.get("snr_k") if sq.get("snr_k") is not None else params.get("snr_k")
+    snr_k = float(raw_snr_k) if raw_snr_k is not None else None
+    name = t(lang, "ch_noise_band")
+    hover_label = f"{name} ({snr_k:.1f}σ)" if snr_k is not None else name
+    fig.add_trace(
+        go.Scatter(
+            x=tt, y=lower_t, mode="lines", line=dict(width=0, color=NOISE_BAND_LINE),
+            legendgroup="noise_band", showlegend=False, hoverinfo="skip", name=name,
+        ),
+        row=1, col=1,
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=tt, y=upper_t, mode="lines", fill="tonexty", fillcolor=NOISE_BAND_FILL,
+            line=dict(color=NOISE_BAND_LINE, width=1.6, dash="dash"),
+            legendgroup="noise_band", name=name,
+            hovertemplate=f"{hover_label}<br>2θ %{{x:.3f}}°<br>%{{y:.2f}}<extra></extra>",
+        ),
+        row=1, col=1,
+    )
+    finite_mask = np.isfinite(upper_t)
+    if not np.any(finite_mask):
+        return None, None, None, snr_k
+    band_top = float(np.max(upper_t[finite_mask]))
+    right_idx = int(np.where(finite_mask)[0][-1])
+    return band_top, float(tt[right_idx]), float(upper_t[right_idx]), snr_k
+
+
 # --------------------------------------------------------------------------- 1. diffraction
 def build_diffraction_figure(
     report: AnalysisReport,
@@ -200,11 +264,19 @@ def build_diffraction_figure(
     show_background: bool = True,
     y_scale: str = "linear",
     lang: str = "ko",
+    show_noise_band: bool = True,
+    show_rejected: bool = True,
 ) -> go.Figure:
-    """Measured pattern + role-coded peak markers (row 1) and reference stick overlay (row 2)."""
+    """Measured pattern + role-coded peak markers (row 1) and reference stick overlay (row 2).
+
+    Noise-aware overlays (profile input only): the ``k·σ`` detection band, the amorphous halo
+    window and the suppressed noise candidates, all in the same normalization as the curve.
+    """
     y_scale = y_scale if y_scale in _SCALE_KEYS else "linear"
     vm = build_dashboard_view_model(report)
     peak_rows = vm["peak_rows"]  # same order as report.matching_peaks
+    sq = vm.get("signal_quality") or {}
+    skipped_reason = vm.get("matching_skipped_reason")
 
     fig = make_subplots(
         rows=2, cols=1, shared_xaxes=True, row_heights=[0.70, 0.30], vertical_spacing=0.06,
@@ -214,15 +286,29 @@ def build_diffraction_figure(
     is_profile = bool(report.raw_profile_points)
     curve_x: np.ndarray | None = None
     curve_y: np.ndarray | None = None
+    band_top: float | None = None
+    band_right_x: float | None = None
+    band_right_y: float | None = None
+    band_snr_k: float | None = None
     measured = t(lang, "ch_measured")
     if is_profile:
         x, y, bg = _profile_arrays(report)
-        if not show_raw and bg is not None:
+        net_mode = not show_raw and bg is not None
+        if net_mode:
+            net = np.maximum(0.0, y - bg)
+            ref_max = float(np.max(net)) if net.size else 0.0
+        else:
+            ref_max = float(np.max(y)) if y.size else 0.0
+        if show_noise_band:
+            band_top, band_right_x, band_right_y, band_snr_k = _add_noise_band(
+                fig, report, net_mode, ref_max, y_scale, lang,
+            )
+        if net_mode:
             curve_x, norm = _net_normalized_curve(report)
             curve_y = _transform(norm, y_scale)
             curve_name = t(lang, "ch_measured_bg")
         else:
-            y_max = float(np.max(y)) if y.size else 1.0
+            y_max = ref_max if y.size else 1.0
             curve_x = x
             curve_y = _transform(_normalize_100(y, y_max), y_scale)
             curve_name = t(lang, "ch_measured_raw")
@@ -337,6 +423,53 @@ def build_diffraction_figure(
             row=1, col=1,
         )
 
+    # ---- Row 1: suppressed noise candidates — small muted markers, never matched ---
+    rejected = list(vm.get("rejected_noise_peaks") or [])
+    if is_profile and show_rejected and rejected and not sq.get("coarse_grid"):
+        if len(rejected) > MAX_REJECTED_MARKERS:
+            rejected = sorted(rejected, key=lambda r: float(r.get("snr") or 0.0), reverse=True)[:MAX_REJECTED_MARKERS]
+        i_ref = max(float(sq.get("i_ref") or 0.0), 1e-12)
+        reason_word = t(lang, "ch_rejected_reason")
+        rejected_name = t(lang, "ch_rejected_noise")
+        fig.add_trace(
+            go.Scatter(
+                x=[float(r["two_theta"]) for r in rejected],
+                y=[
+                    _marker_y(float(r["two_theta"]), 100.0 * float(r.get("intensity") or 0.0) / i_ref)
+                    for r in rejected
+                ],
+                mode="markers",
+                name=rejected_name,
+                marker=dict(color=REJECTED_COLOR, symbol="x-thin", size=6,
+                            line=dict(color=REJECTED_COLOR, width=1.0)),
+                customdata=[
+                    [float(r.get("snr") or 0.0), float(r.get("fwhm_deg") or 0.0),
+                     t(lang, f"rej_reason_{r.get('reason', 'snr')}")]
+                    for r in rejected
+                ],
+                hovertemplate=(
+                    f"<b>{rejected_name}</b><br>2θ %{{x:.3f}}°<br>SNR %{{customdata[0]:.1f}}<br>"
+                    f"FWHM %{{customdata[1]:.3f}}°<br>{reason_word}: %{{customdata[2]}}<extra></extra>"
+                ),
+            ),
+            row=1, col=1,
+        )
+
+    # ---- Row 1: amorphous halo window -------------------------------------------
+    halo = sq.get("halo") or None
+    if is_profile and halo:
+        center = float(halo.get("center_2theta") or 0.0)
+        half = float(halo.get("fwhm_deg") or 0.0) / 2.0
+        lo = float(halo.get("lo_2theta") or (center - half))
+        hi = float(halo.get("hi_2theta") or (center + half))
+        if hi > lo:
+            fig.add_vrect(
+                x0=lo, x1=hi, fillcolor=HALO_FILL, line_width=0, layer="below", row=1, col=1,
+                annotation_text=f"{t(lang, 'ch_amorphous_halo')} ~{center:.1f}°",
+                annotation_position="top left",
+                annotation_font=dict(family=FONT_FAMILY, size=11, color=INK_3),
+            )
+
     # ---- Row 1: collision-free annotations on a label rail above the data --------
     all_y = [p["y"] for p in peak_points]
     floor = float(_transform(np.array([0.0]), y_scale)[0])  # 0 (linear/sqrt) or -1 (log10 of 0.1)
@@ -346,6 +479,11 @@ def build_diffraction_figure(
     else:
         y_top = max(all_y) if all_y else 100.0
         y_bottom = floor
+    if band_top is not None and np.isfinite(band_top):
+        if y_scale in ("linear", "sqrt") and y_top > 0:
+            y_top = max(y_top, min(band_top, y_top * 1.45))
+        else:
+            y_top = max(y_top, band_top)
     span = max(y_top - y_bottom, 1e-6)
 
     strongest = sorted(peak_points, key=lambda p: p["rel"], reverse=True)[:LABEL_COUNT]
@@ -365,6 +503,26 @@ def build_diffraction_figure(
             bgcolor="rgba(255,255,255,0.94)", borderpad=1,
         )
     y_range_top = rail_base + max(level_count - 1, 0) * rail_step + span * 0.09
+    if (
+        show_noise_band
+        and band_snr_k is not None
+        and band_right_x is not None
+        and band_right_y is not None
+        and np.isfinite(band_right_y)
+    ):
+        fig.add_annotation(
+            x=band_right_x,
+            y=min(band_right_y, y_range_top * 0.96),
+            xref="x", yref="y",
+            xanchor="right", yanchor="bottom",
+            text=f"{band_snr_k:.1f}σ",
+            showarrow=False,
+            font=dict(family=FONT_FAMILY, size=11, color=NOISE_LABEL_COLOR),
+            bgcolor="rgba(255, 251, 235, 0.92)",
+            bordercolor=NOISE_BAND_LINE,
+            borderwidth=1,
+            borderpad=2,
+        )
     fig.update_yaxes(
         title_text=t(lang, _SCALE_KEYS[y_scale]), range=[y_bottom - span * 0.02, y_range_top],
         row=1, col=1,
@@ -423,7 +581,7 @@ def build_diffraction_figure(
         )
     if drawn == 0:
         fig.add_annotation(
-            text=t(lang, "ch_select_ref"),
+            text=t(lang, "ch_matching_skipped") if skipped_reason else t(lang, "ch_select_ref"),
             x=0.5, y=0.13, xref="paper", yref="paper", showarrow=False,
             font=dict(family=FONT_FAMILY, size=12, color=INK_2),
         )

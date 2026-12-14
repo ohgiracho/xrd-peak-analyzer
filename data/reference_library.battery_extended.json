@@ -3,9 +3,127 @@
     "name": "Battery & ceramic materials extended reference library",
     "wavelength_angstrom": 1.5406,
     "notes": "Curated Cu Kalpha reference library for lithium/sodium cathodes, anodes, Li-S interlayers, ceramic dopants, and surface impurities.",
-    "phase_count": 12
+    "phase_count": 16
   },
   "phases": [
+    {
+      "phase_id": "fepo4_heterosite",
+      "name": "FePO4-heterosite (delithiated LFP)",
+      "formula": "FePO4",
+      "category": "battery cathode",
+      "notes": "Olivine-derived orthorhombic FePO4 (heterosite, Pnma) formed on LiFePO4 delithiation; a=9.814, b=5.789, c=4.782 A. 2theta computed from 1/d^2 = h^2/a^2 + k^2/b^2 + l^2/c^2 (Cu Kalpha1 1.5406 A).",
+      "source_name": "battery-curated-manual",
+      "peaks": [
+        {
+          "two_theta": 18.0633,
+          "relative_intensity": 33.0,
+          "hkl": "2 0 0",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 20.645,
+          "relative_intensity": 72.0,
+          "hkl": "1 0 1",
+          "meaning": "Strong supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 23.7512,
+          "relative_intensity": 12.0,
+          "hkl": "2 1 0",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 25.793,
+          "relative_intensity": 92.0,
+          "hkl": "1 1 1",
+          "meaning": "Primary identification peak for FePO4-heterosite."
+        },
+        {
+          "two_theta": 25.9967,
+          "relative_intensity": 20.0,
+          "hkl": "2 0 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 30.2986,
+          "relative_intensity": 25.0,
+          "hkl": "2 1 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 30.8677,
+          "relative_intensity": 62.0,
+          "hkl": "0 2 0",
+          "meaning": "Strong supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 33.1531,
+          "relative_intensity": 14.0,
+          "hkl": "3 0 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 36.596,
+          "relative_intensity": 18.0,
+          "hkl": "4 0 0",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 36.6976,
+          "relative_intensity": 100.0,
+          "hkl": "3 1 1",
+          "meaning": "Primary identification peak for FePO4-heterosite."
+        },
+        {
+          "two_theta": 37.4261,
+          "relative_intensity": 14.0,
+          "hkl": "1 2 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 37.588,
+          "relative_intensity": 10.0,
+          "hkl": "0 0 2",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 39.8748,
+          "relative_intensity": 11.0,
+          "hkl": "4 1 0",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 40.7843,
+          "relative_intensity": 16.0,
+          "hkl": "2 2 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 45.9276,
+          "relative_intensity": 12.0,
+          "hkl": "3 2 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 50.994,
+          "relative_intensity": 15.0,
+          "hkl": "0 3 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 52.4598,
+          "relative_intensity": 10.0,
+          "hkl": "4 2 1",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        },
+        {
+          "two_theta": 53.0235,
+          "relative_intensity": 36.0,
+          "hkl": "2 2 2",
+          "meaning": "Supporting reflection for FePO4-heterosite."
+        }
+      ]
+    },
     {
       "phase_id": "fes2_pyrite",
       "name": "FeS2-pyrite",
@@ -91,6 +209,100 @@
           "relative_intensity": 13.53,
           "hkl": "4 2 2",
           "meaning": "Supporting reflection for FeS2-pyrite."
+        }
+      ]
+    },
+    {
+      "phase_id": "li2mno3_monoclinic",
+      "name": "Li2MnO3 (C2/m superlattice)",
+      "formula": "Li2MnO3",
+      "category": "battery cathode",
+      "notes": "Monoclinic C2/m Li2MnO3 (honeycomb LiMn2 layers); experimental Cu Kalpha reflections after Strobel & Lambert-Andron (1988), a=4.929, b=8.532, c=5.025 A, beta=109.34 deg. Monoclinic hkl indexing.",
+      "source_name": "battery-curated-manual",
+      "peaks": [
+        {
+          "two_theta": 18.71,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 1",
+          "meaning": "Primary identification peak for Li2MnO3."
+        },
+        {
+          "two_theta": 20.82,
+          "relative_intensity": 19.5,
+          "hkl": "0 2 0",
+          "meaning": "C2/m honeycomb superlattice reflection."
+        },
+        {
+          "two_theta": 21.75,
+          "relative_intensity": 33.1,
+          "hkl": "1 1 0",
+          "meaning": "C2/m honeycomb superlattice reflection."
+        },
+        {
+          "two_theta": 24.24,
+          "relative_intensity": 23.8,
+          "hkl": "1 1 -1",
+          "meaning": "C2/m honeycomb superlattice reflection."
+        },
+        {
+          "two_theta": 28.14,
+          "relative_intensity": 15.1,
+          "hkl": "0 2 1",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 32.85,
+          "relative_intensity": 7.7,
+          "hkl": "1 1 1",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 36.92,
+          "relative_intensity": 11.0,
+          "hkl": "2 0 -1",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 37.04,
+          "relative_intensity": 22.4,
+          "hkl": "1 3 0",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 44.55,
+          "relative_intensity": 33.4,
+          "hkl": "2 0 -2",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 44.81,
+          "relative_intensity": 65.9,
+          "hkl": "1 3 1",
+          "meaning": "Strong supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 48.81,
+          "relative_intensity": 6.2,
+          "hkl": "1 3 -2",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 59.0,
+          "relative_intensity": 9.3,
+          "hkl": "1 3 2",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 64.52,
+          "relative_intensity": 17.2,
+          "hkl": "1 3 -3",
+          "meaning": "Supporting reflection for Li2MnO3."
+        },
+        {
+          "two_theta": 65.54,
+          "relative_intensity": 16.9,
+          "hkl": "3 3 -1",
+          "meaning": "Supporting reflection for Li2MnO3."
         }
       ]
     },
@@ -555,6 +767,194 @@
           "relative_intensity": 6.92,
           "hkl": "1 1 3",
           "meaning": "Supporting reflection for LiOH."
+        }
+      ]
+    },
+    {
+      "phase_id": "lmr_ncm_olo",
+      "name": "LMR-NCM (OLO)",
+      "formula": "Li1.2Mn0.54Ni0.13Co0.13O2",
+      "category": "battery cathode",
+      "notes": "Li-/Mn-rich layered oxide (xLi2MnO3-(1-x)LiMO2, OLO). R-3m host a=2.852 A, c=14.235 A (hexagonal hkl); 20-25 deg superlattice reflections indexed on the C2/m Li2MnO3-like domain (a=4.9292, b=8.5315, c=5.0251 A, beta=109.337 deg). Superlattice intensities kept < 20% (minor) because stacking faults broaden them.",
+      "source_name": "battery-curated-manual",
+      "peaks": [
+        {
+          "two_theta": 18.6854,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 3",
+          "meaning": "R-3m (003) basal reflection of the layered host."
+        },
+        {
+          "two_theta": 20.8068,
+          "relative_intensity": 9.0,
+          "hkl": "0 2 0",
+          "meaning": "C2/m Li2MnO3-type honeycomb (LiMn6) superlattice reflection (monoclinic indexing)."
+        },
+        {
+          "two_theta": 21.7455,
+          "relative_intensity": 5.5,
+          "hkl": "1 1 0",
+          "meaning": "C2/m Li2MnO3-type honeycomb (LiMn6) superlattice reflection (monoclinic indexing)."
+        },
+        {
+          "two_theta": 24.2599,
+          "relative_intensity": 3.5,
+          "hkl": "1 1 -1",
+          "meaning": "C2/m Li2MnO3-type honeycomb (LiMn6) superlattice reflection (monoclinic indexing)."
+        },
+        {
+          "two_theta": 36.9069,
+          "relative_intensity": 32.0,
+          "hkl": "1 0 1",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 37.8922,
+          "relative_intensity": 4.5,
+          "hkl": "0 0 6",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 38.552,
+          "relative_intensity": 11.0,
+          "hkl": "0 1 2",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 44.6213,
+          "relative_intensity": 58.0,
+          "hkl": "1 0 4",
+          "meaning": "R-3m (104) reflection; I(003)/I(104) tracks Li/Ni mixing."
+        },
+        {
+          "two_theta": 48.772,
+          "relative_intensity": 9.0,
+          "hkl": "0 1 5",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 58.7682,
+          "relative_intensity": 6.5,
+          "hkl": "1 0 7",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 64.4908,
+          "relative_intensity": 13.0,
+          "hkl": "0 1 8",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 65.3921,
+          "relative_intensity": 15.0,
+          "hkl": "1 1 0",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 68.6725,
+          "relative_intensity": 10.0,
+          "hkl": "1 1 3",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        },
+        {
+          "two_theta": 78.5537,
+          "relative_intensity": 6.0,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for LMR-NCM (OLO)."
+        }
+      ]
+    },
+    {
+      "phase_id": "lmr_nm_cofree",
+      "name": "LMR-NM (Co-free OLO)",
+      "formula": "Li1.2Mn0.6Ni0.2O2",
+      "category": "battery cathode",
+      "notes": "Co-free Li-/Mn-rich layered oxide (OLO). R-3m host a=2.862 A, c=14.255 A (hexagonal hkl); 20-25 deg superlattice reflections indexed on the C2/m domain (a=4.9404, b=8.5509, c=5.0365 A, beta=109.337 deg). Superlattice intensities kept < 20% (minor).",
+      "source_name": "battery-curated-manual",
+      "peaks": [
+        {
+          "two_theta": 18.659,
+          "relative_intensity": 100.0,
+          "hkl": "0 0 3",
+          "meaning": "R-3m (003) basal reflection of the layered host."
+        },
+        {
+          "two_theta": 20.7592,
+          "relative_intensity": 10.5,
+          "hkl": "0 2 0",
+          "meaning": "C2/m Li2MnO3-type honeycomb (LiMn6) superlattice reflection (monoclinic indexing)."
+        },
+        {
+          "two_theta": 21.6956,
+          "relative_intensity": 6.5,
+          "hkl": "1 1 0",
+          "meaning": "C2/m Li2MnO3-type honeycomb (LiMn6) superlattice reflection (monoclinic indexing)."
+        },
+        {
+          "two_theta": 24.2041,
+          "relative_intensity": 4.0,
+          "hkl": "1 1 -1",
+          "meaning": "C2/m Li2MnO3-type honeycomb (LiMn6) superlattice reflection (monoclinic indexing)."
+        },
+        {
+          "two_theta": 36.7757,
+          "relative_intensity": 30.0,
+          "hkl": "1 0 1",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 37.837,
+          "relative_intensity": 4.5,
+          "hkl": "0 0 6",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 38.421,
+          "relative_intensity": 10.5,
+          "hkl": "0 1 2",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 44.489,
+          "relative_intensity": 60.0,
+          "hkl": "1 0 4",
+          "meaning": "R-3m (104) reflection; I(003)/I(104) tracks Li/Ni mixing."
+        },
+        {
+          "two_theta": 48.6372,
+          "relative_intensity": 9.0,
+          "hkl": "0 1 5",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 58.6232,
+          "relative_intensity": 6.0,
+          "hkl": "1 0 7",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 64.3379,
+          "relative_intensity": 12.5,
+          "hkl": "0 1 8",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 65.1353,
+          "relative_intensity": 14.5,
+          "hkl": "1 1 0",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 68.4128,
+          "relative_intensity": 10.0,
+          "hkl": "1 1 3",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
+        },
+        {
+          "two_theta": 78.2324,
+          "relative_intensity": 6.0,
+          "hkl": "2 0 2",
+          "meaning": "Supporting reflection for LMR-NM (Co-free OLO)."
         }
       ]
     },

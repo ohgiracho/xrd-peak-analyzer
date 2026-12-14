@@ -24,7 +24,9 @@ from xrd_analyzer.periodic_table import (
     MODE_ALLOWED,
     MODE_EXCLUDED,
     MODE_REQUIRED,
+    current_element_gen,
     open_periodic_table_dialog,
+    reset_element_filter_state,
     seed_dialog_state,
     summarize_element_selection,
     widget_keys as element_widget_keys,
@@ -101,6 +103,8 @@ ELEMENT_PRESETS: dict[str, list[str] | None] = {
     "sulfide": ["Mo", "Ni", "Ru", "Co", "Fe", "Cu", "W", "Sn", "Ti", "V", "Mn", "Zn", "Bi", "Sb", "S"],
     "selenide": ["Mo", "Ni", "Ru", "Co", "Fe", "Cu", "W", "Sn", "Ti", "V", "Mn", "Zn", "Bi", "Sb", "Se"],
     "oxide": ["Ni", "Co", "Mn", "Fe", "Mo", "Ru", "V", "W", "Ti", "Cu", "Zn", "Sn", "Al", "Cr", "Zr", "Ce", "Si", "O", "H"],
+    "sse": ["Li", "Na", "La", "Zr", "Ti", "Al", "Ge", "Si", "P", "S", "Cl", "Br", "I", "In", "Y", "Sc", "O", "Ga", "Ta"],
+    "sib": ["Na", "Ni", "Fe", "Mn", "V", "Cr", "C", "N", "P", "F", "O", "Ti"],
     "si": ["Si", "C"],
     "lfp": ["Li", "Fe", "P", "O"],
     "custom": None,
@@ -117,11 +121,22 @@ MASK_PRESETS: dict[str, tuple[float, ...]] = {
 MASK_CHIP_LIMIT = 24
 
 SCREENING_PRESETS: dict[str, dict[str, float]] = {
-    "balanced": dict(tolerance=0.25, min_rel=5.0, min_prom=3.0, min_sep=0.25, max_peaks=30, top=5),
-    "strict": dict(tolerance=0.20, min_rel=8.0, min_prom=5.0, min_sep=0.30, max_peaks=20, top=5),
-    "broad_shift": dict(tolerance=0.40, min_rel=8.0, min_prom=4.0, min_sep=0.40, max_peaks=20, top=6),
-    "sensitive": dict(tolerance=0.30, min_rel=2.0, min_prom=1.5, min_sep=0.20, max_peaks=40, top=8),
+    "balanced": dict(tolerance=0.25, min_rel=5.0, min_prom=3.0, min_sep=0.25, max_peaks=30, top=5,
+                     snr_k=3.0, bg_w_half=1.25),
+    "strict": dict(tolerance=0.20, min_rel=8.0, min_prom=5.0, min_sep=0.30, max_peaks=20, top=5,
+                   snr_k=4.0, bg_w_half=1.25),
+    "broad_shift": dict(tolerance=0.40, min_rel=8.0, min_prom=4.0, min_sep=0.40, max_peaks=20, top=6,
+                        snr_k=3.0, bg_w_half=2.5),
+    "low_crystallinity": dict(tolerance=0.40, min_rel=3.0, min_prom=2.0, min_sep=0.40, max_peaks=20, top=6,
+                              snr_k=3.0, bg_w_half=4.0),
+    "sensitive": dict(tolerance=0.30, min_rel=2.0, min_prom=1.5, min_sep=0.20, max_peaks=40, top=8,
+                      snr_k=2.5, bg_w_half=1.25),
 }
+FORCE_MATCH_KEY = "force_match_amorphous"
+REGIME_BADGES = {"crystalline": "green", "low_crystallinity": "orange", "amorphous": "gray"}
+SNR_K_MIN = 1.0
+SNR_K_MAX = 15.0
+SNR_K_STEP = 0.5
 WAVELENGTHS: dict[str, float | None] = {
     "Cu Kα 1.5406 Å": 1.5406,
     "Co Kα 1.7889 Å": 1.7889,
@@ -144,7 +159,7 @@ def decode_upload(raw: bytes) -> str:
 
 
 @st.cache_data(show_spinner=False, max_entries=48)
-def cached_analysis(text: str, source_name: str, params: dict[str, Any], _schema: str = "v7") -> AnalysisReport:
+def cached_analysis(text: str, source_name: str, params: dict[str, Any], _schema: str = "v10") -> AnalysisReport:
     return run_analysis_from_text(text=text, source_name=source_name, reference_path=REFERENCE_PATH, **params)
 
 
@@ -228,6 +243,75 @@ def quiet_note(text: str, key: str) -> None:
         st.markdown(text)
 
 
+def enable_force_match() -> None:
+    """on_click for the 'force phase matching' card button (runs before the checkbox is re-created)."""
+    st.session_state[FORCE_MATCH_KEY] = True
+
+
+def _sync_snr_k_for_preset(screening_key: str) -> float:
+    """Keep ``_snr_k`` and the sidebar widget key ``snr_{screening_key}`` synchronized."""
+    default_k = float(SCREENING_PRESETS[screening_key]["snr_k"])
+    widget_key = f"snr_{screening_key}"
+    if st.session_state.get("_snr_k_preset") != screening_key:
+        st.session_state["_snr_k_preset"] = screening_key
+        st.session_state["_snr_k"] = default_k
+        st.session_state[widget_key] = default_k
+    elif widget_key not in st.session_state:
+        st.session_state[widget_key] = float(st.session_state.get("_snr_k", default_k))
+    else:
+        st.session_state["_snr_k"] = float(st.session_state[widget_key])
+    return float(st.session_state["_snr_k"])
+
+
+def _on_sidebar_snr_change(screening_key: str) -> None:
+    st.session_state["_snr_k"] = float(st.session_state[f"snr_{screening_key}"])
+
+
+def _step_snr_k(delta: float, screening_key: str) -> None:
+    default_k = float(SCREENING_PRESETS.get(screening_key, SCREENING_PRESETS["balanced"])["snr_k"])
+    cur = float(st.session_state.get("_snr_k", default_k))
+    new_val = round(min(SNR_K_MAX, max(SNR_K_MIN, cur + delta)), 2)
+    st.session_state["_snr_k"] = new_val
+    st.session_state["_snr_k_preset"] = screening_key
+    st.session_state[f"snr_{screening_key}"] = new_val
+    st.session_state["show_noise_band"] = True
+
+
+def _reset_snr_k(screening_key: str) -> None:
+    default_k = float(SCREENING_PRESETS.get(screening_key, SCREENING_PRESETS["balanced"])["snr_k"])
+    st.session_state["_snr_k"] = default_k
+    st.session_state["_snr_k_preset"] = screening_key
+    st.session_state[f"snr_{screening_key}"] = default_k
+
+
+def _file_sig(uploaded_file: Any) -> tuple[Any, str, Any]:
+    return (
+        getattr(uploaded_file, "file_id", None),
+        str(getattr(uploaded_file, "name", "")),
+        getattr(uploaded_file, "size", None),
+    )
+
+
+def _build_input_signature(
+    mode: str,
+    source: str,
+    demo: str | None,
+    upload: Any,
+    uploads: list[Any],
+) -> tuple[Any, ...] | None:
+    if mode == MODE_SINGLE:
+        if source == SRC_DEMO and demo:
+            return (MODE_SINGLE, SRC_DEMO, demo)
+        if source == SRC_UPLOAD and upload is not None:
+            return (MODE_SINGLE, SRC_UPLOAD, _file_sig(upload))
+        return None
+    if source == CMP_DEMO:
+        return (MODE_COMPARE, CMP_DEMO, COMPARE_DEMO)
+    if uploads:
+        return (MODE_COMPARE, CMP_UPLOAD, tuple(_file_sig(u) for u in uploads[:4]))
+    return None
+
+
 def start_compare_demo() -> None:
     """Callback for the 1-click comparison button (runs before widgets are re-instantiated).
 
@@ -298,6 +382,9 @@ def render_sidebar(lang: str) -> dict[str, Any]:
     # ---- 2. Input data ----
     sb_heading(t(lang, "sb_input"))
     inputs: list[tuple[str, str]] = []  # (label, text)
+    demo: str | None = None
+    upload: Any = None
+    uploads: list[Any] = []
     if mode == MODE_SINGLE:
         source = segmented(
             t(lang, "sb_input"), [SRC_DEMO, SRC_UPLOAD], state_key="_single_src",
@@ -336,12 +423,25 @@ def render_sidebar(lang: str) -> dict[str, Any]:
             for up in uploads[:4]:
                 inputs.append((up.name, decode_upload(up.getvalue())))
 
+    # Reset chemistry/periodic-table filter automatically when the active sample/file changes.
+    input_sig = _build_input_signature(mode, source, demo, upload, uploads)
+    if "_last_input_sig" not in st.session_state:
+        st.session_state["_last_input_sig"] = input_sig
+    else:
+        prev_sig = st.session_state["_last_input_sig"]
+        if prev_sig is not None and input_sig != prev_sig:
+            if reset_element_filter_state(st.session_state, ELEMENT_PRESETS.keys(), LANGS, default_preset="all"):
+                st.toast(t(lang, "el_reset_toast"), icon=":material/restart_alt:")
+        st.session_state["_last_input_sig"] = input_sig
+
     # ---- 3. Chemistry filter ----
     sb_heading(t(lang, "sb_chem"))
+    el_gen = current_element_gen(st.session_state)
     chem_opts = list(ELEMENT_PRESETS)
+    chem_key = f"chem_preset_{lang}" if el_gen == 0 else f"chem_preset_{lang}_{el_gen}"
     preset_key = sb.selectbox(
         t(lang, "chem_preset"), chem_opts, index=_canon_idx(chem_opts, "_chem", chem_opts[0]),
-        key=f"chem_preset_{lang}", label_visibility="collapsed",
+        key=chem_key, label_visibility="collapsed",
         format_func=lambda v: t(lang, f"chem_{v}"),
     )
     st.session_state["_chem"] = preset_key
@@ -349,7 +449,7 @@ def render_sidebar(lang: str) -> dict[str, Any]:
     is_custom = preset_allowed is None
     # The multiselects are seeded through Session State (no ``default=``) so the periodic-table
     # dialog can write the same keys on Apply without triggering Streamlit's duplicate-value warning.
-    el_keys = element_widget_keys(preset_key)
+    el_keys = element_widget_keys(preset_key, el_gen)
     for group, initial in ((MODE_REQUIRED, []), (MODE_ALLOWED, list(preset_allowed or [])), (MODE_EXCLUDED, [])):
         if el_keys[group] not in st.session_state:
             st.session_state[el_keys[group]] = initial
@@ -427,6 +527,19 @@ def render_sidebar(lang: str) -> dict[str, Any]:
         min_sep = st.number_input(t(lang, "p_min_sep"), 0.05, 2.0, float(sp["min_sep"]), 0.05, key=f"sep_{k}")
         max_peaks = st.number_input(t(lang, "p_max_peaks"), 5, 80, int(sp["max_peaks"]), 1, key=f"maxp_{k}")
         top = st.number_input(t(lang, "p_top"), 1, 15, int(sp["top"]), 1, key=f"top_{k}")
+        _sync_snr_k_for_preset(k)
+        snr_k = st.number_input(
+            t(lang, "p_snr_k"), SNR_K_MIN, SNR_K_MAX, step=SNR_K_STEP, key=f"snr_{k}",
+            on_change=_on_sidebar_snr_change, args=(k,), help=t(lang, "p_snr_k_help"),
+        )
+        st.session_state["_snr_k"] = float(snr_k)
+        bg_w_half = st.number_input(
+            t(lang, "p_bg_w_half"), 0.5, 6.0, float(sp["bg_w_half"]), 0.25, key=f"bgw_{k}",
+            help=t(lang, "p_bg_w_half_help"),
+        )
+        # Seeded through Session State (no ``value=``) so the phase-tab button can flip it via on_click.
+        st.session_state.setdefault(FORCE_MATCH_KEY, False)
+        force_match = st.checkbox(t(lang, "force_match_toggle"), key=FORCE_MATCH_KEY, help=t(lang, "force_match_help"))
         scherrer_k = st.number_input(t(lang, "p_scherrer_k"), 0.6, 1.2, 0.9, 0.01, key="scherrer_k")
         instr_fwhm = st.number_input(
             t(lang, "p_instr_fwhm"), 0.0, 0.5, 0.08, 0.005, format="%.3f", key="instr_fwhm",
@@ -458,6 +571,9 @@ def render_sidebar(lang: str) -> dict[str, Any]:
         scherrer_k=float(scherrer_k),
         instrumental_fwhm_deg=float(instr_fwhm),
         completeness_mode=str(completeness_mode),
+        snr_k=float(snr_k),
+        bg_w_half_deg=float(bg_w_half),
+        force_match_amorphous=bool(force_match),
     )
     sb.caption(t(lang, "sb_footer"))
     return {"mode": mode, "inputs": inputs, "params": params, "scope": "all",
@@ -477,7 +593,33 @@ def battery_readout(report: AnalysisReport, vm: dict[str, Any], lang: str) -> tu
                      f"a {lat['a_angstrom']:.3f} · c {lat['c_angstrom']:.3f} Å"]
         else:
             lines = [t(lang, "bat_no_lattice")]
+        sl = diag.get("superlattice") or {}
+        if sl.get("detected") and sl.get("peak_two_theta") is not None:
+            pos = f"{float(sl['peak_two_theta']):.2f}"
+            pct = sl.get("i_super_over_003_pct")
+            lines.append(
+                t(lang, "ro_superlattice_on", pos=pos, pct=f"{float(pct):.1f}") if pct is not None
+                else t(lang, "ro_superlattice_on_nopct", pos=pos)
+            )
         return t(lang, "ro_ratio_label"), f"{ratio:.2f}", [esc(x) for x in lines]
+    lfp = diag.get("lfp") or {}
+    if lfp.get("detected"):
+        lfp_lat = lfp.get("lattice") or None
+        state_text = t(lang, f"ro_lfp_state_{lfp.get('phase_state') or 'other_olivine'}")
+        lfp_ratio = lfp.get("i020_i200_ratio")
+        ratio_line = f"I(020)/I(200) {float(lfp_ratio):.2f}" if lfp_ratio is not None else state_text
+        if lfp_lat:
+            value = f"{float(lfp_lat['volume_a3']):.1f} Å³"
+            lines = [
+                f"a {float(lfp_lat['a_angstrom']):.3f} · b {float(lfp_lat['b_angstrom']):.3f} · "
+                f"c {float(lfp_lat['c_angstrom']):.3f} Å",
+                ratio_line,
+            ]
+        else:
+            value = state_text
+            # value already shows the state, so the sub-line names the olivine card instead of repeating it
+            lines = [ratio_line if lfp_ratio is not None else str(lfp.get("olivine_phase") or "—")]
+        return t(lang, "ro_lfp_label"), esc(value), [esc(x) for x in lines]
     sizes = [r["crystallite_size_nm"] for r in report.metadata.get("peak_fwhm_metrics") or []
              if r.get("crystallite_size_nm") is not None]
     if sizes:
@@ -501,8 +643,9 @@ def render_readout(report: AnalysisReport, vm: dict[str, Any], lang: str) -> Non
             esc(t(lang, "quality_line2", cov=f"{primary.coverage:.2f}", sup=f"{primary.observed_support:.2f}")),
         ]
     else:
+        no_match_sub = t(lang, "ch_matching_skipped") if vm.get("matching_skipped_reason") else t(lang, "no_match_sub")
         cell_primary = readout_cell_html(
-            t(lang, "ro_primary"), esc(t(lang, "no_match")), [esc(t(lang, "no_match_sub"))],
+            t(lang, "ro_primary"), esc(t(lang, "no_match")), [esc(no_match_sub)],
             title=t(lang, "no_match"), name=True,
         )
         quality_lines = ["—"]
@@ -520,6 +663,40 @@ def render_readout(report: AnalysisReport, vm: dict[str, Any], lang: str) -> Non
         readout_cell_html(bat_label, bat_value, bat_lines),
     ]
     st.markdown(readout_strip_html(cells), unsafe_allow_html=True)
+    render_signal_quality_line(vm, lang)
+
+
+def _md_safe(text: str) -> str:
+    return text.replace("[", "\\[").replace("]", "\\]")
+
+
+def signal_quality_summary(sq: dict[str, Any], lang: str) -> list[str]:
+    """Compact, localized signal-quality facts (shared by the readout line and the amorphous card)."""
+    parts = [
+        t(lang, "sq_noise_line", snr=f"{float(sq.get('max_peak_snr') or 0.0):.1f}",
+          sigma=f"{float(sq.get('noise_sigma') or 0.0):.3g}"),
+        t(lang, "sq_suppressed", n=int(sq.get("n_suppressed_noise_peaks") or 0)),
+    ]
+    halo = sq.get("halo") or None
+    if halo:
+        parts.append(t(lang, "sq_halo_line", tt=f"{float(halo.get('center_2theta') or 0.0):.1f}",
+                       d=f"{float(halo.get('d_spacing') or 0.0):.2f}",
+                       fwhm=f"{float(halo.get('fwhm_deg') or 0.0):.1f}"))
+    if sq.get("ci_apparent") is not None:
+        parts.append(t(lang, "sq_ci_line", ci=f"{float(sq['ci_apparent']):.2f}"))
+    return parts
+
+
+def render_signal_quality_line(vm: dict[str, Any], lang: str) -> None:
+    """One quiet line under the readout: crystallinity badge, max SNR, noise σ, suppressed, halo, CI."""
+    sq = vm.get("signal_quality") or {}
+    regime = sq.get("crystallinity_regime")
+    if not regime or regime == "n/a":
+        return
+    color = REGIME_BADGES.get(regime, "gray")
+    badge = f":{color}-badge[{_md_safe(t(lang, f'regime_{regime}'))}]"
+    facts = " · ".join(_md_safe(p) for p in signal_quality_summary(sq, lang))
+    st.caption(f"{t(lang, 'ro_crystallinity')} {badge} · {facts}")
 
 
 # =============================================================================== diffraction section
@@ -558,7 +735,7 @@ def default_overlay_ids(options: list[tuple[str, str, str]]) -> list[str]:
     return primaries[:3]
 
 
-def render_diffraction(report: AnalysisReport, state_key: str, lang: str) -> None:
+def render_diffraction(report: AnalysisReport, state_key: str, lang: str, screening_key: str = "balanced") -> None:
     st.markdown(f"### {t(lang, 'diff_title')}")
     options = overlay_options(report, lang)
     labels = {pid: label for pid, label, _ in options}
@@ -570,7 +747,7 @@ def render_diffraction(report: AnalysisReport, state_key: str, lang: str) -> Non
         default=default_overlay_ids(options), format_func=lambda pid: labels.get(pid, pid),
         max_selections=5, key=f"overlay_{state_key}", width="stretch",
     )
-    # Row 2 — one horizontal toolbar: Y scale | curve | baseline.
+    # Row 2 — one horizontal toolbar: Y scale | curve | baseline | noise band.
     with st.container(key="xrd_chart_toolbar", horizontal=True, vertical_alignment="center", gap="medium"):
         scale = segmented(
             t(lang, "y_scale_short"), list(Y_SCALES), state_key="_y_scale", widget_key=f"y_scale_{lang}",
@@ -585,10 +762,49 @@ def render_diffraction(report: AnalysisReport, state_key: str, lang: str) -> Non
             t(lang, "baseline"), value=True, key="show_baseline",
             disabled=(not is_profile or curve_mode != "raw"), help=t(lang, "baseline_help"),
         )
+        has_noise_overlay = bool(report.metadata.get("noise_threshold_points"))
+        show_noise_band = st.checkbox(
+            t(lang, "noise_band_toggle"), value=True, key="show_noise_band",
+            disabled=(not is_profile or not has_noise_overlay), help=t(lang, "noise_band_help"),
+        )
+    if is_profile and has_noise_overlay:
+        default_k = float(SCREENING_PRESETS.get(screening_key, SCREENING_PRESETS["balanced"])["snr_k"])
+        cur_k = float(st.session_state.get("_snr_k", (report.metadata.get("analysis_params") or {}).get("snr_k", default_k)))
+        n_det = len(report.matching_peaks)
+        n_rej = int((report.metadata.get("signal_quality") or {}).get("n_suppressed_noise_peaks") or 0)
+        with st.container(key="xrd_noise_bar", horizontal=True, vertical_alignment="center", gap="small"):
+            st.markdown(
+                f'<div class="xrd-noise-chip"><span class="sw"></span>'
+                f'{esc(t(lang, "noise_bar_label"))} <b>{cur_k:.1f}σ</b></div>',
+                unsafe_allow_html=True,
+            )
+            st.button(
+                t(lang, "noise_down_btn"), key=f"noise_down_{state_key}",
+                icon=":material/arrow_downward:", on_click=_step_snr_k,
+                args=(-SNR_K_STEP, screening_key), disabled=(cur_k <= SNR_K_MIN + 1e-9),
+                help=t(lang, "noise_down_help"),
+            )
+            st.button(
+                t(lang, "noise_up_btn"), key=f"noise_up_{state_key}",
+                icon=":material/arrow_upward:", on_click=_step_snr_k,
+                args=(SNR_K_STEP, screening_key), disabled=(cur_k >= SNR_K_MAX - 1e-9),
+                help=t(lang, "noise_up_help"),
+            )
+            if abs(cur_k - default_k) > 1e-6:
+                st.button(
+                    t(lang, "noise_reset_btn"), key=f"noise_reset_{state_key}",
+                    type="tertiary", icon=":material/restart_alt:",
+                    on_click=_reset_snr_k, args=(screening_key,),
+                )
+            st.markdown(
+                f'<div class="xrd-noise-stat">{esc(t(lang, "noise_bar_stat", det=n_det, rej=n_rej))}</div>',
+                unsafe_allow_html=True,
+            )
     show_raw = curve_mode == "raw" or not report.metadata.get("background_points")
     fig = build_diffraction_figure(
         report, selected_phase_ids=selected, show_raw=show_raw and is_profile,
         show_background=show_baseline, y_scale=scale, lang=lang,
+        show_noise_band=bool(show_noise_band), show_rejected=bool(show_noise_band),
     )
     st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     if not is_profile:
@@ -656,6 +872,8 @@ def _mask_label(text: str) -> None:
 def render_peak_mask_controls(report: AnalysisReport, sample_key: str, lang: str) -> None:
     """Compact panel under the chart: substrate presets, 1-click peak chips, custom 2θ, restore bar."""
     masked = get_masked_positions(sample_key)
+    if not report.matching_peaks and not masked:
+        return  # amorphous / noise-only pattern: nothing to mask (restore bar only matters when masked)
     params = report.metadata.get("analysis_params") or {}
     tol = params.get("excluded_peak_tolerance") or max(float(params.get("tolerance", 0.25)), 0.30)
     title = t(lang, "mask_title_n", n=len(masked)) if masked else t(lang, "mask_title")
@@ -842,19 +1060,49 @@ def render_impurity_section(report: AnalysisReport, vm: dict[str, Any], lang: st
             st.success(t(lang, "unexplained_none"))
 
 
-def render_phase_tab(report: AnalysisReport, vm: dict[str, Any], lang: str, sample_key: str = "") -> None:
-    render_primary_section(report, vm, lang, sample_key)
-    st.divider()
-    render_impurity_section(report, vm, lang)
-
+def render_warnings(vm: dict[str, Any], lang: str) -> None:
     st.markdown(f"#### {t(lang, 'h_warnings')}")
     for warning in vm["warnings"]:
         st.warning(translate_warning(warning, lang))
     quiet_note(t(lang, "disclaimer"), "disclaimer")
 
 
+def render_matching_skipped_card(vm: dict[str, Any], lang: str, sample_key: str) -> None:
+    """Diagnostic card shown instead of candidate tables when phase matching was skipped."""
+    sq = vm.get("signal_quality") or {}
+    reason = vm.get("matching_skipped_reason")
+    snr_k = f"{float(sq.get('snr_k') or 3.0):.1f}"
+    if reason == "no_peaks_above_noise":
+        body = t(lang, "no_peaks_card_body", k=snr_k, n=int(sq.get("n_suppressed_noise_peaks") or 0))
+    else:
+        body = t(lang, "amorphous_card_body", snr=f"{float(sq.get('max_peak_snr') or 0.0):.1f}", k=snr_k)
+    facts = "\n".join(f"- {_md_safe(p)}" for p in signal_quality_summary(sq, lang))
+    st.info(f"**{t(lang, 'amorphous_card_title')}**\n\n{body}\n\n{facts}", icon=":material/blur_on:")
+    if reason == "amorphous" and not st.session_state.get(FORCE_MATCH_KEY):
+        st.button(t(lang, "btn_force_match"), type="primary", on_click=enable_force_match,
+                  key=f"force_match_btn|{sample_key}", icon=":material/play_arrow:")
+
+
+def render_phase_tab(report: AnalysisReport, vm: dict[str, Any], lang: str, sample_key: str = "") -> None:
+    if vm.get("matching_skipped_reason"):
+        render_matching_skipped_card(vm, lang, sample_key)
+        render_warnings(vm, lang)
+        return
+    render_primary_section(report, vm, lang, sample_key)
+    st.divider()
+    render_impurity_section(report, vm, lang)
+    render_warnings(vm, lang)
+
+
 def render_peaks_tab(report: AnalysisReport, vm: dict[str, Any], lang: str) -> None:
     st.markdown(f"#### {t(lang, 'h_peak_table')}")
+    if not vm["peak_rows"]:
+        quiet_note(t(lang, "ch_matching_skipped") if vm.get("matching_skipped_reason") else t(lang, "no_candidate"),
+                   "no_peak_rows")
+        st.caption(t(lang, "peaks_used", m=0, d=len(report.detected_peaks)))
+        with st.expander(t(lang, "full_text")):
+            st.code(format_report(report), language=None)
+        return
     st.dataframe(
         pretty_df(vm["peak_rows"], lang), hide_index=True, width="stretch",
         column_config={
@@ -869,10 +1117,80 @@ def render_peaks_tab(report: AnalysisReport, vm: dict[str, Any], lang: str) -> N
         st.code(format_report(report), language=None)
 
 
+def render_superlattice_section(diag: dict[str, Any], lang: str) -> None:
+    """LMR honeycomb (C2/m Li2MnO3-type) superlattice summary under the layered-oxide panel."""
+    sl = diag.get("superlattice") or {}
+    if sl.get("detected"):
+        st.markdown(f"##### {t(lang, 'h_superlattice')}")
+        m_sl = st.columns(3)
+        m_sl[0].metric(t(lang, "superlattice_metric_label"), fmt(sl.get("i_super_over_003_pct"), 1, "%"),
+                       help=t(lang, "superlattice_help"))
+        m_sl[1].metric("2θ", fmt(sl.get("peak_two_theta"), 2, "°"))
+        m_sl[2].metric("d (Å)", fmt(sl.get("d_spacing"), 3))
+        src_key = sl.get("source")
+        src = t(lang, f"superlattice_src_{src_key}") if src_key in ("detected_peak", "profile_window") else "—"
+        st.info(t(
+            lang, "superlattice_detected_note",
+            pos=fmt(sl.get("peak_two_theta"), 2), d=fmt(sl.get("d_spacing"), 3),
+            pct=fmt(sl.get("i_super_over_003_pct"), 1), snr=fmt(sl.get("snr"), 1), src=src,
+        ))
+        extra = [float(p) for p in sl.get("peaks_two_theta") or []]
+        if len(extra) > 1:
+            st.caption(", ".join(f"{p:.2f}°" for p in sorted(extra)))
+    elif diag.get("is_lmr_match"):
+        st.markdown(f"##### {t(lang, 'h_superlattice')}")
+        quiet_note(t(lang, "superlattice_not_detected_note"), "superlattice_none")
+        st.caption(t(lang, "superlattice_help"))
+
+
+def render_lfp_panel(lfp: dict[str, Any], lang: str) -> None:
+    """Olivine LiFePO4 / FePO4 / LMFP structural panel (Pnma lattice, I(020)/I(200), phase state)."""
+    lfp_lat = lfp.get("lattice") or {}
+    state = lfp.get("phase_state") or "other_olivine"
+    st.markdown(f"#### {t(lang, 'h_lfp')}")
+    m_top = st.columns(3)
+    m_top[0].metric(t(lang, "lfp_ratio_label"), fmt(lfp.get("i020_i200_ratio"), 2), help=t(lang, "lfp_help_ratio"))
+    m_top[1].metric(f"{t(lang, 'lfp_volume_label')} (Å³)", fmt(lfp_lat.get("volume_a3"), 1),
+                    help=t(lang, "lfp_help_vol"))
+    m_top[2].metric(t(lang, "lfp_phase_state_label"), t(lang, f"ro_lfp_state_{state}"))
+    m_bot = st.columns(3)
+    m_bot[0].metric("a (Å)", fmt(lfp_lat.get("a_angstrom"), 4))
+    m_bot[1].metric("b (Å)", fmt(lfp_lat.get("b_angstrom"), 4))
+    m_bot[2].metric("c (Å)", fmt(lfp_lat.get("c_angstrom"), 4))
+
+    if state == "two_phase_lfp_fp":
+        markers = [float(p) for p in (lfp.get("fp_marker_peaks") or []) + (lfp.get("lfp_marker_peaks") or [])]
+        peaks_txt = ", ".join(f"{p:.2f}°" for p in sorted(markers)) or "—"
+        st.warning(t(lang, "lfp_two_phase_warn", peaks=peaks_txt))
+    elif state == "pure_lfp":
+        st.success(t(lang, "lfp_pure_ok"))
+    elif state == "delithiated_fp":
+        quiet_note(t(lang, "lfp_delithiated_note"), "lfp_state_note")
+    elif state == "olivine_lmfp":
+        quiet_note(t(lang, "lfp_lmfp_note"), "lfp_state_note")
+    else:
+        quiet_note(t(lang, "lfp_other_olivine_note"), "lfp_state_note")
+
+    bullets = [
+        t(lang, "lfp_peaks_note", p020=fmt(lfp.get("peak_020_two_theta"), 2, "°"),
+          p200=fmt(lfp.get("peak_200_two_theta"), 2, "°")),
+    ]
+    if lfp_lat:
+        bullets.append(t(lang, "lfp_lattice_bullet", n=lfp_lat.get("reflections_used", "—"),
+                         phase=lfp.get("olivine_phase") or "—"))
+    st.markdown("\n".join(f"- {b}" for b in bullets))
+
+    hints = [str(h) for h in lfp.get("impurity_hints") or []]
+    if hints:
+        st.warning(t(lang, "lfp_impurity_hints", hints=", ".join(hints)))
+
+
 def render_battery_tab(report: AnalysisReport, vm: dict[str, Any], lang: str) -> None:
     diag = vm["battery_diagnostics"] or {}
     lat = diag.get("lattice") or {}
-    st.markdown(f"#### {t(lang, 'h_layered')}")
+    lfp = diag.get("lfp") or {}
+    if diag.get("detected") or not lfp.get("detected"):
+        st.markdown(f"#### {t(lang, 'h_layered')}")
     if diag.get("detected"):
         ratio = diag.get("i003_i104_ratio")
         m_top = st.columns(3)
@@ -905,7 +1223,12 @@ def render_battery_tab(report: AnalysisReport, vm: dict[str, Any], lang: str) ->
         if lat:
             bullets.append(t(lang, "bullet_lattice", n=lat.get("reflections_used", "—")))
         st.markdown("\n".join(f"- {b}" for b in bullets))
-    else:
+        render_superlattice_section(diag, lang)
+
+    if lfp.get("detected"):
+        render_lfp_panel(lfp, lang)
+
+    if not diag.get("detected") and not lfp.get("detected"):
         quiet_note(t(lang, "no_layered"), "no_layered")
 
     st.markdown(f"#### {t(lang, 'h_scherrer')}")
@@ -1052,7 +1375,8 @@ def main() -> None:
     mask_sig = ",".join(f"{v:.2f}" for v in get_masked_positions(focus_label))
     active_sig = report.metadata.get("selected_primary_phase_id") or ""
     state_key = (
-        f"{focus_label}|{cfg['params']['library_scope']}|{cfg['params']['completeness_mode']}|{mask_sig}|{active_sig}"
+        f"{focus_label}|{cfg['params']['library_scope']}|{cfg['params']['completeness_mode']}|"
+        f"{cfg['params']['snr_k']:.2f}|{mask_sig}|{active_sig}"
     )
     if cfg["mode"] == MODE_COMPARE:
         tab_cmp, tab_phase, tab_bat = st.tabs(
@@ -1061,7 +1385,7 @@ def main() -> None:
         with tab_cmp:
             render_compare_tab(reports, labels, cfg["mode"], lang)
         with tab_phase:
-            render_diffraction(report, state_key, lang)
+            render_diffraction(report, state_key, lang, cfg["screening_key"])
             render_peak_mask_controls(report, focus_label, lang)
             render_phase_tab(report, vm, lang, focus_label)
             st.divider()
@@ -1069,7 +1393,7 @@ def main() -> None:
         with tab_bat:
             render_battery_tab(report, vm, lang)
     else:
-        render_diffraction(report, state_key, lang)
+        render_diffraction(report, state_key, lang, cfg["screening_key"])
         render_peak_mask_controls(report, focus_label, lang)
         tab_phase, tab_peaks, tab_bat, tab_cmp = st.tabs(
             [t(lang, "tab_phase"), t(lang, "tab_peaks"), t(lang, "tab_battery"), t(lang, "tab_compare")]

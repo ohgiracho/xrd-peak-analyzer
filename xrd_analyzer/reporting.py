@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .battery_metrics import analyze_layered_oxide
 from .models import AnalysisReport, PhaseMatch
 from .view_model import format_peak_hints, resolve_active_primary
 
@@ -62,6 +63,98 @@ def _format_phase_header(title: str, phase_match: PhaseMatch) -> list[str]:
     return lines
 
 
+def _format_signal_quality(report: AnalysisReport) -> list[str]:
+    sq = report.metadata.get("signal_quality") or {}
+    regime = sq.get("crystallinity_regime")
+    if not regime or regime == "n/a":
+        return []
+    lines = [
+        "",
+        "Signal quality:",
+        f"- Regime: {regime}",
+        f"- Max SNR: {float(sq.get('max_peak_snr') or 0.0):.1f} (threshold {float(sq.get('snr_k') or 0.0):.1f} sigma)",
+        f"- Noise sigma: {float(sq.get('noise_sigma') or 0.0):.4g} ({sq.get('noise_model', 'n/a')})",
+        f"- Suppressed noise peaks: {int(sq.get('n_suppressed_noise_peaks') or 0)}",
+    ]
+    halo = sq.get("halo") or None
+    if halo:
+        lines.append(
+            f"- Amorphous halo: center {float(halo.get('center_2theta') or 0.0):.2f} deg | "
+            f"d {float(halo.get('d_spacing') or 0.0):.3f} A | FWHM {float(halo.get('fwhm_deg') or 0.0):.2f} deg"
+        )
+    if sq.get("ci_apparent") is not None:
+        lines.append(f"- Apparent CI: {float(sq['ci_apparent']):.3f}")
+    skipped = report.metadata.get("matching_skipped_reason")
+    if skipped:
+        lines.append(f"- Matching skipped reason: {skipped}")
+    return lines
+
+
+def _num(value: object, digits: int) -> str:
+    try:
+        return f"{float(value):.{digits}f}"  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return "n/a"
+
+
+def _format_battery_diagnostics(report: AnalysisReport) -> list[str]:
+    diag = report.metadata.get("battery_diagnostics")
+    if diag is None:
+        diag = analyze_layered_oxide(report)
+    diag = diag or {}
+    sl = diag.get("superlattice") or {}
+    lfp = diag.get("lfp") or {}
+
+    lines = ["", "Battery diagnostics:"]
+    if diag.get("detected"):
+        lat = diag.get("lattice") or {}
+        layered = f"- Layered oxide: I(003)/I(104) = {_num(diag.get('i003_i104_ratio'), 2)}"
+        if lat:
+            layered += (
+                f" | a = {_num(lat.get('a_angstrom'), 4)} A, c = {_num(lat.get('c_angstrom'), 4)} A, "
+                f"c/a = {_num(lat.get('c_over_a'), 4)}"
+            )
+        lines.append(layered)
+
+    if sl.get("detected"):
+        pct = sl.get("i_super_over_003_pct")
+        lines.append(
+            f"- LMR honeycomb superlattice (20-25 deg): detected at {_num(sl.get('peak_two_theta'), 2)} deg "
+            f"(d = {_num(sl.get('d_spacing'), 3)} A)"
+            + (f" | I/I(003) = {_num(pct, 1)} %" if pct is not None else "")
+            + (f" | SNR {_num(sl.get('snr'), 1)}" if sl.get("snr") is not None else "")
+            + f" | source {sl.get('source') or 'n/a'}"
+        )
+    elif diag.get("is_lmr_match"):
+        lines.append(f"- LMR honeycomb superlattice (20-25 deg): not resolved. {sl.get('note') or ''}".rstrip())
+
+    if lfp.get("detected"):
+        lfp_lat = lfp.get("lattice") or {}
+        olivine = (
+            f"- Olivine LFP/LMFP: {lfp.get('olivine_phase') or 'n/a'} ({lfp.get('source') or 'n/a'}) | "
+            f"state {lfp.get('phase_state') or 'n/a'}"
+        )
+        if lfp_lat:
+            olivine += (
+                f" | a = {_num(lfp_lat.get('a_angstrom'), 4)}, b = {_num(lfp_lat.get('b_angstrom'), 4)}, "
+                f"c = {_num(lfp_lat.get('c_angstrom'), 4)} A, V = {_num(lfp_lat.get('volume_a3'), 2)} A^3"
+            )
+        if lfp.get("i020_i200_ratio") is not None:
+            olivine += f" | I(020)/I(200) = {_num(lfp.get('i020_i200_ratio'), 2)}"
+        lines.append(olivine)
+        markers = list(lfp.get("fp_marker_peaks") or []) + list(lfp.get("lfp_marker_peaks") or [])
+        if lfp.get("two_phase_fp_detected"):
+            marker_text = ", ".join(_num(p, 2) for p in markers) if markers else "impurity match"
+            lines.append(f"  LiFePO4/FePO4 two-phase coexistence (markers: {marker_text})")
+        hints = lfp.get("impurity_hints") or []
+        if hints:
+            lines.append(f"  Possible synthesis impurities: {', '.join(str(h) for h in hints)}")
+
+    if len(lines) == 2:
+        lines.append("- No layered-oxide or olivine signature for the active candidates.")
+    return lines
+
+
 def format_report(report: AnalysisReport) -> str:
     params = report.metadata.get("analysis_params") or {}
     tolerance = float(params.get("tolerance", 0.25))
@@ -92,6 +185,8 @@ def format_report(report: AnalysisReport) -> str:
                 f"allow={params.get('allowed_elements') or []}, "
                 f"excl={params.get('excluded_elements') or []}"
             )
+
+    lines.extend(_format_signal_quality(report))
 
     warnings = report.metadata.get("warnings") or []
     if warnings:
@@ -189,6 +284,8 @@ def format_report(report: AnalysisReport) -> str:
             )
     else:
         lines.append("- None among the major matching peaks.")
+
+    lines.extend(_format_battery_diagnostics(report))
 
     lines.append("")
     lines.append("Primary phase candidates (Stage 1, completeness-gated):")

@@ -87,6 +87,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "chem_sulfide": "황화물·촉매 (Mo, Ni, Ru, Co, Fe, Cu, S 등)",
         "chem_selenide": "셀렌화물 (Mo, Ni, Ru, Co, Fe, Cu, Se 등)",
         "chem_oxide": "산화물·수산화물 (Ni, Co, Mn, Fe, Mo, V, O, H 등)",
+        "chem_sse": "전고체 전해질 SSE (LLZO·LPSCl·LATP·할라이드)",
+        "chem_sib": "소듐이온 양극 SIB (P2/O3·NVP·NFPP·PBA)",
         "chem_si": "Si / 흑연 음극 (Si, C)",
         "chem_lfp": "LFP (Li, Fe, P, O)",
         "chem_custom": "직접 지정",
@@ -190,6 +192,56 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
             "1순위 후보에서 층상 산화물(R-3m) 신호가 확인되지 않아 I(003)/I(104), 이중선 분리폭, "
             "육방정 격자상수는 표시하지 않습니다."
         ),
+        # ---- LMR honeycomb superlattice ----
+        "ro_superlattice_on": "초격자 {pos}° · {pct}%",
+        "ro_superlattice_on_nopct": "초격자 {pos}° 검출",
+        "h_superlattice": "LMR 허니콤 초격자 (20–25°)",
+        "superlattice_metric_label": "초격자 I(20–25°)/I(003)",
+        "superlattice_help": (
+            "Cu Kα 환산 20–25° (d ≈ 4.4–3.6 Å) 구간의 약한 반사는 Li-rich 층상 산화물(LMR/OLO)에서 "
+            "전이금속층 안의 Li⁺와 Mn⁴⁺이 LiMn₆ 허니콤으로 정렬된 C2/m (Li₂MnO₃형) 초격자에서 나옵니다. "
+            "적층 결함이 많으면 넓어지고 약해지므로, 강도는 정렬 정도의 상대 지표로만 사용하세요."
+        ),
+        "superlattice_detected_note": (
+            "{pos}° (d = {d} Å)에서 C2/m 허니콤 초격자 반사가 확인됐습니다 · I/I(003) = {pct}% · "
+            "SNR {snr} · 검출 경로: {src}."
+        ),
+        "superlattice_not_detected_note": (
+            "LMR 후보이지만 20–25° 허니콤 초격자 반사가 뚜렷하게 분리되지 않았습니다. 적층 결함으로 넓어져 "
+            "노이즈에 묻혔거나 Li₂MnO₃형 정렬이 약할 수 있습니다."
+        ),
+        "superlattice_src_detected_peak": "피크 검출 목록",
+        "superlattice_src_profile_window": "프로파일 창 탐색 (피크 임계값 미만의 약한 언덕)",
+        # ---- olivine LFP / LMFP ----
+        "ro_lfp_label": "올리빈 LFP 격자 부피 V",
+        "ro_lfp_state_pure_lfp": "단일상 LiFePO₄",
+        "ro_lfp_state_two_phase_lfp_fp": "LiFePO₄ + FePO₄ 2상",
+        "ro_lfp_state_delithiated_fp": "탈리튬 FePO₄",
+        "ro_lfp_state_olivine_lmfp": "올리빈 LMFP",
+        "ro_lfp_state_other_olivine": "부상 올리빈",
+        "h_lfp": "올리빈 LFP / LMFP 구조 진단 (Pnma)",
+        "lfp_ratio_label": "I(020)/I(200)",
+        "lfp_volume_label": "단위세포 부피 V",
+        "lfp_phase_state_label": "상 상태 (LiFePO₄ / FePO₄)",
+        "lfp_help_ratio": (
+            "(020)과 (200) 반사의 강도비입니다. 기준 카드 값과 크게 다르면 판상 입자의 b축 우선 배향을 "
+            "의심할 수 있습니다 (Li⁺ 확산 채널은 [010] 방향)."
+        ),
+        "lfp_help_vol": (
+            "사방정 Pnma 격자의 V = a·b·c 입니다. LiFePO₄는 약 291 Å³, FePO₄(heterosite)는 약 272 Å³이며, "
+            "Mn 치환(LMFP)이 늘면 V가 커집니다."
+        ),
+        "lfp_lattice_bullet": "격자 피팅에는 지수화된 반사 {n}개를 사용했습니다 (1/d² 최소제곱, 사방정 Pnma). 기준 상: {phase}.",
+        "lfp_peaks_note": "(020) 위치 {p020} · (200) 위치 {p200} (2θ)",
+        "lfp_pure_ok": "FePO₄ 표지 반사가 보이지 않습니다. 단일상 올리빈 LiFePO₄와 일치합니다.",
+        "lfp_two_phase_warn": (
+            "LiFePO₄/FePO₄(heterosite) 2상 공존 신호입니다 (반대 상 표지 반사: {peaks}). 부분 충전 또는 "
+            "불완전한 리튬화 상태일 수 있습니다."
+        ),
+        "lfp_delithiated_note": "주상이 탈리튬된 FePO₄(heterosite)입니다. 완전 충전 상태이거나 화학적 탈리튬 시료일 수 있습니다.",
+        "lfp_lmfp_note": "Mn이 포함된 올리빈(LMFP)으로 판정했습니다. Mn/Fe 비에 따라 격자 부피가 달라집니다.",
+        "lfp_other_olivine_note": "올리빈 상이 주상이 아니라 부상(불순물 후보)으로만 확인됐습니다. 상 상태 판정은 참고용입니다.",
+        "lfp_impurity_hints": "합성 불순물 가능성: {hints}",
         "h_scherrer": "Scherrer 결정립 크기 · FWHM (반치폭)",
         "scherrer_caption": (
             "D = Kλ / (β cos θ), K = {k}, λ = {wl} Å, 장비 FWHM {instr}° 보정. 변형(strain)에 의한 "
@@ -338,6 +390,52 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "missing_major_note": "측정 범위 안에서 관측되지 않은 주요 기준 피크: {peaks}",
         "overlay_role_primary": "[주 상]",
         "overlay_role_impurity": "[불순물]",
+        # ---- noise / amorphous engine ----
+        "scr_low_crystallinity": "나노·저결정성 (고노이즈 · 넓음)",
+        "p_snr_k": "SNR 임계값 k (σ 배수)",
+        "p_snr_k_help": "배경 위 높이가 k·σ(노이즈 표준편차)를 넘어야 피크로 인정합니다. 낮출수록 약한 피크와 노이즈가 함께 늘어납니다.",
+        "p_bg_w_half": "배경 추정 창 반폭 (° 2θ)",
+        "p_bg_w_half_help": "SNIP 배경 추정 창의 반폭입니다. 넓은 피크나 나노 결정 시료는 값을 키우세요.",
+        "force_match_toggle": "비정질 판정이어도 상 매칭 강행",
+        "force_match_help": "비정질·노이즈 패턴으로 판정돼도 상 매칭을 실행합니다. 결과는 오탐 가능성이 크니 참고용으로만 보세요.",
+        "ro_crystallinity": "결정성",
+        "regime_crystalline": "결정질",
+        "regime_low_crystallinity": "저결정성",
+        "regime_amorphous": "비정질",
+        "regime_na": "해당 없음",
+        "sq_noise_line": "최대 SNR {snr} · 노이즈 바닥 σ {sigma}",
+        "sq_suppressed": "제거된 노이즈 후보 {n}개",
+        "sq_halo_line": "비정질 할로 ~{tt}° (d {d} Å, FWHM {fwhm}°)",
+        "sq_ci_line": "겉보기 결정화도 CI {ci}",
+        "sq_halo_title": "비정질 할로",
+        "ch_noise_band": "노이즈 임계 밴드 (k·σ)",
+        "ch_rejected_noise": "제거된 노이즈 후보",
+        "ch_rejected_reason": "제외 사유",
+        "ch_amorphous_halo": "비정질 할로",
+        "ch_matching_skipped": "비정질·노이즈 패턴이라 상 매칭을 건너뛰었습니다",
+        "rej_reason_snr": "SNR 미달",
+        "rej_reason_width": "폭 부적합 (단일점 스파이크)",
+        "rej_reason_halo": "지나치게 넓음 (비정질 할로)",
+        "noise_band_toggle": "노이즈 밴드",
+        "noise_band_help": "피크 검출에 쓴 k·σ 노이즈 임계 밴드와 제거된 노이즈 후보를 표시합니다.",
+        "amorphous_card_title": "비정질 또는 노이즈 지배 패턴",
+        "amorphous_card_body": (
+            "결정질 Bragg 피크가 노이즈 바닥과 뚜렷이 구별되지 않습니다 (최대 SNR {snr}, 임계값 {k}σ). "
+            "엉뚱한 광물 후보가 나오지 않도록 상 매칭을 건너뛰었습니다."
+        ),
+        "no_peaks_card_body": (
+            "노이즈 임계값({k}σ)을 넘는 피크가 없습니다 (제거된 노이즈 후보 {n}개). SNR 임계값을 낮추거나 "
+            "상 매칭을 강행해 약한 신호를 확인할 수 있습니다."
+        ),
+        "btn_force_match": "그래도 상 매칭 강행",
+        "noise_bar_label": "노이즈 임계선",
+        "noise_down_btn": "내리기 (-0.5)",
+        "noise_up_btn": "올리기 (+0.5)",
+        "noise_down_help": "노이즈 임계선을 0.5σ 낮춥니다. 더 약한 피크까지 검출하지만 노이즈도 함께 잡힐 수 있습니다.",
+        "noise_up_help": "노이즈 임계선을 0.5σ 올립니다. 노이즈 스파이크를 더 강하게 차단합니다.",
+        "noise_reset_btn": "기본값",
+        "noise_bar_stat": "검출 {det}개 · 제거 {rej}개",
+        "el_reset_toast": "새 파일로 변경되어 원소 필터를 초기화했습니다.",
     },
     "en": {
         "page_title": "XRD Peak Analyzer — Battery Materials Screening",
@@ -409,6 +507,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "chem_sulfide": "Sulfides & Catalysts (Mo, Ni, Ru, S, etc.)",
         "chem_selenide": "Selenides (Mo, Ni, Ru, Se, etc.)",
         "chem_oxide": "Oxides & Oxyhydroxides (Ni, Mo, V, O, H, etc.)",
+        "chem_sse": "Solid Electrolytes SSE (LLZO, LPSCl, LATP, Halide)",
+        "chem_sib": "Na-Ion Cathodes SIB (P2/O3, NVP, NFPP, PBA)",
         "chem_si": "Si / Graphite Anode (Si, C)",
         "chem_lfp": "LFP (Li, Fe, P, O)",
         "chem_custom": "Custom",
@@ -507,6 +607,56 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
             "No layered-oxide (R-3m) signature detected for the primary candidate, so I(003)/I(104), "
             "doublet splitting and hexagonal lattice estimates are not reported."
         ),
+        # ---- LMR honeycomb superlattice ----
+        "ro_superlattice_on": "Superlattice {pos}° · {pct}%",
+        "ro_superlattice_on_nopct": "Superlattice at {pos}°",
+        "h_superlattice": "LMR Honeycomb Superlattice (20–25°)",
+        "superlattice_metric_label": "Superlattice I(20–25°)/I(003)",
+        "superlattice_help": (
+            "Weak reflections at Cu Kα-equivalent 20–25° (d ≈ 4.4–3.6 Å) in Li-rich layered oxides (LMR/OLO) "
+            "come from C2/m (Li₂MnO₃-type) honeycomb ordering of Li⁺ and Mn⁴⁺ (LiMn₆) within the transition-metal "
+            "layers. Stacking faults broaden and weaken them, so treat the intensity as a relative ordering indicator."
+        ),
+        "superlattice_detected_note": (
+            "C2/m honeycomb superlattice reflection at {pos}° (d = {d} Å) · I/I(003) = {pct}% · "
+            "SNR {snr} · source: {src}."
+        ),
+        "superlattice_not_detected_note": (
+            "LMR candidate, but no clear 20–25° honeycomb superlattice was resolved: stacking faults may broaden it "
+            "below the noise floor, or Li₂MnO₃-type ordering is weak."
+        ),
+        "superlattice_src_detected_peak": "detected peak list",
+        "superlattice_src_profile_window": "profile-window search (weak hump below the peak threshold)",
+        # ---- olivine LFP / LMFP ----
+        "ro_lfp_label": "Olivine LFP cell volume V",
+        "ro_lfp_state_pure_lfp": "Single-phase LiFePO₄",
+        "ro_lfp_state_two_phase_lfp_fp": "LiFePO₄ + FePO₄ two-phase",
+        "ro_lfp_state_delithiated_fp": "Delithiated FePO₄",
+        "ro_lfp_state_olivine_lmfp": "Olivine LMFP",
+        "ro_lfp_state_other_olivine": "Minor olivine phase",
+        "h_lfp": "Olivine LFP / LMFP Structural Panel (Pnma)",
+        "lfp_ratio_label": "I(020)/I(200)",
+        "lfp_volume_label": "Unit-cell volume V",
+        "lfp_phase_state_label": "Phase state (LiFePO₄ / FePO₄)",
+        "lfp_help_ratio": (
+            "Intensity ratio of the (020) and (200) reflections. A large deviation from the reference card suggests "
+            "b-axis preferred orientation of platelet particles (Li⁺ diffuses along [010])."
+        ),
+        "lfp_help_vol": (
+            "Orthorhombic Pnma cell volume V = a·b·c. LiFePO₄ ≈ 291 Å³, FePO₄ (heterosite) ≈ 272 Å³; "
+            "Mn substitution (LMFP) expands V."
+        ),
+        "lfp_lattice_bullet": "Lattice fit used {n} indexed reflections (least squares on 1/d², orthorhombic Pnma). Reference phase: {phase}.",
+        "lfp_peaks_note": "(020) at {p020} · (200) at {p200} 2θ.",
+        "lfp_pure_ok": "No FePO₄ marker reflections: consistent with single-phase olivine LiFePO₄.",
+        "lfp_two_phase_warn": (
+            "LiFePO₄/FePO₄ (heterosite) two-phase coexistence (second-phase marker reflections: {peaks}) — "
+            "partial charge or incomplete lithiation."
+        ),
+        "lfp_delithiated_note": "The primary phase is delithiated FePO₄ (heterosite): fully charged or chemically delithiated sample.",
+        "lfp_lmfp_note": "Classified as a Mn-containing olivine (LMFP); the cell volume tracks the Mn/Fe ratio.",
+        "lfp_other_olivine_note": "The olivine phase appears only as a minor (impurity) candidate, not the primary; treat the state as indicative.",
+        "lfp_impurity_hints": "Possible synthesis impurities: {hints}",
         "h_scherrer": "Scherrer Crystallite Size & FWHM",
         "scherrer_caption": (
             "D = Kλ / (β cos θ) with K = {k}, λ = {wl} Å, instrumental FWHM = {instr}° removed. Strain broadening "
@@ -646,6 +796,51 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "missing_major_note": "Major reference peaks not observed inside the measured range: {peaks}",
         "overlay_role_primary": "[Primary]",
         "overlay_role_impurity": "[Impurity]",
+        "scr_low_crystallinity": "Nanocrystalline / Low-Crystallinity",
+        "p_snr_k": "SNR threshold k (× σ)",
+        "p_snr_k_help": "A peak must rise more than k·σ (noise standard deviation) above the background. Lower values admit weaker peaks and more noise.",
+        "p_bg_w_half": "Background window half-width (° 2θ)",
+        "p_bg_w_half_help": "Half-width of the SNIP background window. Increase it for broad or nanocrystalline peaks.",
+        "force_match_toggle": "Force phase matching on amorphous patterns",
+        "force_match_help": "Runs phase matching even when the pattern is classified as amorphous / noise-only. Treat any hit as a likely false positive.",
+        "ro_crystallinity": "Crystallinity",
+        "regime_crystalline": "Crystalline",
+        "regime_low_crystallinity": "Low-crystallinity",
+        "regime_amorphous": "Amorphous",
+        "regime_na": "n/a",
+        "sq_noise_line": "Max SNR {snr} · noise floor σ {sigma}",
+        "sq_suppressed": "{n} noise candidate(s) suppressed",
+        "sq_halo_line": "Amorphous halo ~{tt}° (d {d} Å, FWHM {fwhm}°)",
+        "sq_ci_line": "Apparent CI {ci}",
+        "sq_halo_title": "Amorphous halo",
+        "ch_noise_band": "Noise threshold band (k·σ)",
+        "ch_rejected_noise": "Suppressed noise candidates",
+        "ch_rejected_reason": "Reason",
+        "ch_amorphous_halo": "Amorphous halo",
+        "ch_matching_skipped": "Amorphous / noise-only pattern — phase matching skipped",
+        "rej_reason_snr": "below SNR threshold",
+        "rej_reason_width": "too narrow (single-point spike)",
+        "rej_reason_halo": "too broad (amorphous halo)",
+        "noise_band_toggle": "Noise band",
+        "noise_band_help": "Show the k·σ detection band used for peak picking and the suppressed noise candidates.",
+        "amorphous_card_title": "Amorphous or noise-dominated pattern",
+        "amorphous_card_body": (
+            "No crystalline Bragg peak stands clearly above the noise floor (max SNR {snr}, threshold {k}σ). "
+            "Phase matching was skipped to avoid false mineral hits."
+        ),
+        "no_peaks_card_body": (
+            "No peak cleared the noise threshold ({k}σ; {n} noise candidate(s) suppressed). Lower the SNR "
+            "threshold or force phase matching to inspect weak features."
+        ),
+        "btn_force_match": "Force phase matching anyway",
+        "noise_bar_label": "Noise threshold",
+        "noise_down_btn": "Lower (-0.5)",
+        "noise_up_btn": "Raise (+0.5)",
+        "noise_down_help": "Lower the noise threshold by 0.5σ to admit weaker peaks (may include more noise).",
+        "noise_up_help": "Raise the noise threshold by 0.5σ to suppress more noise spikes.",
+        "noise_reset_btn": "Reset",
+        "noise_bar_stat": "{det} peaks · {rej} suppressed",
+        "el_reset_toast": "Element filter reset for the new file.",
     },
 }
 
@@ -867,6 +1062,21 @@ _WARNING_PATTERNS_KO: list[tuple[re.Pattern[str], str]] = [
                 r"reference peaks were missing in (-?[\d.]+)–(-?[\d.]+) deg\..*$"),
      "부분 일치 후보 {0}개가 모두 '{1}' 완전성 검사에서 제외되었습니다. 측정 범위 {2}–{3}° 안의 주요 기준 "
      "피크가 패턴에 없었기 때문입니다. 후보 완전성 검사를 균형/완화로 바꾸거나 허용 오차를 넓혀 보세요."),
+    (re.compile(r"^Amorphous or noise-dominated XRD pattern detected \(max SNR ([\d.]+), halo ~([\d.]+) deg, "
+                r"(\d+) noise fluctuation\(s\) suppressed\)\..*$"),
+     "비정질 또는 노이즈가 지배하는 XRD 패턴입니다 (최대 SNR {0}, 비정질 할로 ~{1}°, 노이즈 요동 {2}개 제거). "
+     "엉뚱한 광물 후보가 나오지 않도록 상 매칭을 건너뛰었습니다."),
+    (re.compile(r"^Amorphous or noise-dominated XRD pattern detected \(max SNR ([\d.]+), "
+                r"(\d+) noise fluctuation\(s\) suppressed\)\..*$"),
+     "비정질 또는 노이즈가 지배하는 XRD 패턴입니다 (최대 SNR {0}, 노이즈 요동 {1}개 제거). "
+     "엉뚱한 광물 후보가 나오지 않도록 상 매칭을 건너뛰었습니다."),
+    (re.compile(r"^No peaks cleared the SNR threshold \(([\d.]+) sigma; (\d+) noise fluctuation\(s\) "
+                r"suppressed\)\..*$"),
+     "SNR 임계값({0}σ)을 넘은 피크가 없습니다 (노이즈 요동 {1}개 제거). SNR 임계값을 낮추거나 상 매칭 강행을 "
+     "켜서 약한 신호를 확인해 보세요."),
+    (re.compile(r"^Low-crystallinity or noisy XRD pattern \(max SNR ([\d.]+)\)\..*$"),
+     "저결정성이거나 노이즈가 많은 XRD 패턴입니다 (최대 SNR {0}). SNR 때문에 관측되지 않는 기준 피크가 있을 수 "
+     "있으니 후보 상은 신중하게 해석하세요."),
 ]
 
 
